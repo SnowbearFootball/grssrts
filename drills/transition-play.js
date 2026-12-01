@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Transition Play (Defending · transition)
- * From the owner's own plan "Transition Play" (U12+). draft: true keeps it off the site until approved (index.html?drafts#transition-play).
+ * SESSION: Transition Play (Defending · transition)
+ * From the owner's own plan "Transition Play" (U12+).
  *
  * A narrow box (about 25 x 10 yds; to suit numbers, age and ability). 4 attackers stay OUTSIDE the box, on its long sides, and play
  * across it; 4 defenders inside; 3 floaters: one at each end, one in the middle of the box.
@@ -41,7 +41,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'transition-play',
-    draft: true,
     title: 'Transition Play',
     subtitle: 'Win it, lose it: switch on straight away',
     type: 'Tactical',
