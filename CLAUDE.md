@@ -124,6 +124,12 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   small goal central each end; coach calls two numbers: press + cover, swap jobs when the ball moves), Defend as a Unit (4 v 4 + keepers,
   floaters; stop the shot and forward pass, sideways or back = job done, squeeze, quick switch = travel as the ball travels as a unit,
   recovery runs)). Engine: long intro titles shrink to fit.
+  Transition Play (defending, Tactical, U12+, owner's own plan; narrow box about 25 x 10 yds (adjust for numbers, age, ability), 4 greens stay
+  OUTSIDE the box on the long sides and play across it, 4 blues inside, 3 floaters (one each end outside, one in the middle; can add a 2nd middle
+  floater); end floater to end floater = a point, must go into the middle floater once, then any route (middle floater turns and plays up, bounce
+  off one outside player, or outside straight in), not everyone has to touch it; sharp one and two touch, wait for the killer pass, play with intent;
+  everyone moves along their line to make angles; defenders cut off lanes, force an error, win it = drive out with the ball and become attackers,
+  attackers quickly get into the box and defend; 3 teams of 4 rotate. 2 clips: Floater to Floater, Win It, Switch On).
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.

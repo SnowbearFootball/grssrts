@@ -556,6 +556,7 @@
     'AROUND THE CORNER': { bg: '#16351f', fg: '#fff' },
     BACK: { bg: '#16351f', fg: '#fff' },
     'FIRST TIME': { get bg() { return C.accent; }, fg: '#fff' },
+    'KILLER PASS': { get bg() { return C.accent; }, fg: '#fff' },
     OUT: { bg: '#16351f', fg: '#fff' },
     ATTACKER: { get bg() { return C.accent; }, fg: '#fff' },
     READY: { bg: '#16351f', fg: '#fff' },
