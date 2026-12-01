@@ -42,6 +42,7 @@ players are circles (green = attackers, blue = defenders), each step shows the
 | Defending: Matched Up (defending, U10+) | 1. Travel as the Ball Travels · 2. Pressure and Cover · 3. Defend as a Unit |
 | Transition Play (defending, U12+) | 1. Floater to Floater · 2. Win It, Switch On |
 | Diamond Passing (attacking, U12+) | 1. Round the Diamond · 2. The Other Way · 3. Add a One-Two · 4. Add a Through Ball (ends in real time, no arrows) |
+| Combination Play: 4 v 4 in the Box (attacking, U15+) | 1. Combine to Shoot · 2. Win It, Play Out · 3. Winners Stay On |
 
 ## Brand
 

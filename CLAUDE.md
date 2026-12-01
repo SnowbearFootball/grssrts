@@ -141,6 +141,13 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   the second wide player who starts higher and outside; touch below the cone, back to the start; the clip ends with the whole go in real time, no
   arrows or labels). Engine: `turnToPass: true` on a clip puts the ball on the side the player is passing to (`face: { id: [x, y] }` per step
   to turn by hand); `noArrows: true` on a step plays it straight through with no arrows).
+  Combination Play: 4 v 4 in the Box (attacking, Game, U15+, owner's own plan; id `combine-to-shoot`): penalty box (44 yds wide, 18 deep: the 18 is the
+  DEPTH) + a 5 yd channel round the three open sides; 1 GK, 3 teams of 4: 4 v 4 in the box attacking one goal, 4 feeders in the channel play for the
+  team with the ball (two touch, 2 seconds, move along the channel to show); small combinations to open a shooting angle; win it = play out to a
+  feeder before you can score; 3 minute bursts, winners stay on, losers swap with the feeders; change the size to suit age and numbers; look for
+  variety (passes, movements, finishes). 3 clips: Combine to Shoot, Win It, Play Out, Winners Stay On. Owner wanted it fluid (everyone moving
+  every step, feeders sliding) and smaller players (`playerScale: 0.75`); the shooter's own defender isn't "dragged" by another run: he steps out
+  to press the ball and the set goes into the space he left.
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
