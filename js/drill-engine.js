@@ -644,6 +644,10 @@
     'TOUCH AND PASS': { get bg() { return C.accent; }, fg: '#fff' },
     'SHORT PASS': { bg: '#16351f', fg: '#fff' },
     TARGET: { bg: '#6b7280', fg: '#fff' },
+    FEEDER: { bg: '#6b7280', fg: '#fff' },
+    'PLAY OUT': { get bg() { return C.accent; }, fg: '#fff' },
+    'STAY ON': { bg: '#16351f', fg: '#fff' },
+    SWAP: { get bg() { return C.accent; }, fg: '#fff' },
   };
 
   function drawTag(ctx, p, text, alpha, below) {
