@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Combination Play: 4 v 4 in the Box (Attacking · game)
- * From the owner's own plan. draft: true keeps it off the site until approved (index.html?drafts#combine-to-shoot).
+ * SESSION: Combination Play: 4 v 4 in the Box (Attacking · game)
+ * From the owner's own plan.
  *
  * U15+. Change the size to suit the age group and numbers (smaller for younger groups). 1 GK, 3 teams of 4. A 5 yd channel around the 18 yd box.
  * 4 v 4 in the box: small combinations to open up shooting angles. The 4 feeders in the channel play for the team with the
@@ -49,7 +49,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'combine-to-shoot',
-    draft: true,
     title: 'Combination Play: 4 v 4 in the Box',
     subtitle: 'Quick combinations to open up a shot, with feeders round the edge',
     type: 'Game',
