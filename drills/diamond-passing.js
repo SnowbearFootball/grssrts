@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Diamond Passing: Timing of Movements (Attacking · passing)
- * From the owner's own session plan. draft: true keeps it off the site until approved (index.html?drafts#diamond-passing).
+ * SESSION: Diamond Passing: Timing of Movements (Attacking · passing)
+ * From the owner's own session plan.
  *
  * A diamond of cones (start, middle, left, top, right) with a player on each and a queue at the start. The middle player
  * comes short and bounces it back with the foot furthest from the cone, moves high, receives on the back foot and plays
@@ -246,7 +246,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'diamond-passing',
-    draft: true,
     title: 'Diamond Passing',
     subtitle: 'Timing of movements and back-foot control',
     type: 'Technical',
