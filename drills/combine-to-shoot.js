@@ -80,6 +80,15 @@
         ],
         phrase: { big: 'WIN IT, PLAY OUT', small: 'Out to a feeder before you can score' },
       },
+      {
+        title: 'Look for variety',
+        lead: 'Don\'t repeat the same move: *mix it up*.',
+        columns: [
+          { heading: 'Passes and movement', items: ['*Passes*: set, bounce, one-two, through ball', '*Movements*: double movement, spin, near and far post runs'] },
+          { heading: 'Finishing', items: ['*First time* or a touch first', '*Placed*, *power* or *side foot*'] },
+        ],
+        phrase: { big: 'MIX IT UP', small: 'Passes, movements, finishes' },
+      },
     ],
 
     keywords: [
@@ -98,6 +107,7 @@
       setup: [
         '4 v 4 in the box, one goal and a keeper. Both teams attack the same goal.',
         'Change the size to suit the age group and numbers: smaller for younger groups or fewer players.',
+        'Look for variety: different passes (set, bounce, one-two, through ball), movements (double movement, spin, near and far post runs) and finishes (first time, placed, power, side foot).',
         'The third team are feeders in the channel, one on each side and two along the top. They play for the team with the ball.',
         'Feeders: two touch, 2 seconds, then feed it back in as quickly as possible.',
         'In the box: small combinations (set, bounce, one-two) to work a shooting angle.',
@@ -108,6 +118,7 @@
 
     questions: [
       'What combination got you the shooting angle?',
+      'Can you find a different pass, run or finish next time?',
       'When was it right to use a feeder?',
       'Feeders: were you quick enough? Did you time it with a run?',
       'You won it: who did you play out to? How fast did you get it back in?',
@@ -415,7 +426,7 @@
             ],
           },
         ],
-        summary: ['*3 minute* bursts, flat out.', '*Winners stay on*.', 'Losers swap with the *feeders*.', 'Everyone gets a turn in the box.'],
+        summary: ['*3 minute* bursts, flat out.', '*Winners stay on*.', 'Losers swap with the *feeders*.', 'Look for *variety*: passes, movements, finishes.'],
       }),
     ],
   });
