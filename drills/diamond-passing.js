@@ -188,6 +188,25 @@
       ],
     });
 
+    // the final clip ends with the whole go again at match speed: no arrows, no labels, everyone moving in real time.
+    // After FOLLOW YOUR PASS every player has moved one role on, so the same steps are replayed with the roles shifted.
+    if (kind === 'full') {
+      const ROLE = { s1: 's2', s2: 's3', s3: 'w2', m: 's1', w1: 'm', t: 'w1', w2: 't' };
+      const RT = ['Now *in real time*.', 'Watch the *timing* of every movement.', 'Back foot, *nice weight*, follow your pass.'];
+      const remap = obj => Object.fromEntries(Object.entries(obj).map(([k, v]) => [ROLE[k], v]));
+      steps.slice(1).forEach(st => {
+        const d = st.timing || {};
+        steps.push({
+          title: 'IN REAL TIME', text: RT, noArrows: true,
+          timing: { stepIn: 0.01, arrows: 0, read: 0, hold: 0, move: (d.move || 2.6) * 0.55 },
+          face: st.face ? remap(st.face) : undefined,
+          moves: (st.moves || []).map(m => Object.assign({}, m, { id: ROLE[m.id], arrow: false })),
+          passes: st.passes ? st.passes.map(ps => Object.assign({}, ps, { to: ROLE[ps.to] })) : undefined,
+        });
+      });
+      steps[steps.length - 1].timing.hold = 2;
+    }
+
     const META = {
       basic1: { n: 1, id: 'round-the-diamond', kicker: 'Clip 1', title: 'Round the Diamond', tagline: 'Come short, bounce, move high, back foot.',
         intro: ['Middle player *comes short*: bounce it back.', 'Then *moves high* and receives on the *back foot*.', 'Round the diamond with *timing* and *nice weight*.'] },

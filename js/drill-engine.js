@@ -137,7 +137,8 @@
         state.ball2 = { owner: def.ball2.give };
         if (!state.used.includes(def.ball2.give)) state.used.push(def.ball2.give);
       }
-      const hasArrows = moves.some(m => m.arrow !== false) || (def.ball && def.ball.arrow !== false) || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length);
+      // def.noArrows: play the step straight through with no arrows (e.g. a real-time run-through at the end)
+      const hasArrows = !def.noArrows && (moves.some(m => m.arrow !== false) || (def.ball && def.ball.arrow !== false) || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length));
       const hasMotion = moves.length > 0 || !!def.ball || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length);
       const phases = {
         stepIn: d.stepIn,
@@ -1476,7 +1477,7 @@
     }
 
     // arrows
-    if (showStepFx) {
+    if (showStepFx && !def.noArrows) {
       const arrows = [];
       (def.moves || []).forEach(m => {
         if (m.arrow === false) return;
