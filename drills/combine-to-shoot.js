@@ -2,7 +2,7 @@
  * SESSION (DRAFT): Combination Play: 4 v 4 in the Box (Attacking · game)
  * From the owner's own plan. draft: true keeps it off the site until approved (index.html?drafts#combine-to-shoot).
  *
- * U15+ (works for younger groups on a smaller area). 1 GK, 3 teams of 4. A 5 yd channel around the 18 yd box.
+ * U15+. Change the size to suit the age group and numbers (smaller for younger groups). 1 GK, 3 teams of 4. A 5 yd channel around the 18 yd box.
  * 4 v 4 in the box: small combinations to open up shooting angles. The 4 feeders in the channel play for the team with the
  * ball: two touch, 2 seconds, feed it back in quickly. Win it? You must play out to a feeder before you can score.
  * 3 minute bursts: winners stay on, losers swap with the feeders.
@@ -28,7 +28,8 @@
     ],
     dims: [
       { a: [BOX.x + BOX.w, 44], b: [BOX.x + BOX.w + CH, 44], label: '5 yds' },
-      { a: [BOX.x, 50], b: [BOX.x + BOX.w, 50], label: '18 yd box' },
+      { a: [BOX.x, 44], b: [BOX.x + BOX.w, 44], label: '44 yds' },
+      { a: [98, 0], b: [98, BOX.h], label: '18 yds' },
     ],
     teamColors: { f1: Y, f2: Y, f3: Y },
     facing: { a: -1, d: 1, f1: 'right', f2: -1, f3: 'left' },
@@ -66,7 +67,7 @@
         lead: '*Small combinations* open up the *shooting angle*.',
         columns: [
           { heading: 'On the ball', items: ['*Set it*, *bounce it*, *one-two*', 'Use a *feeder* when it is tight', 'See the angle? *Shoot*: on target'] },
-          { heading: 'Off the ball', items: ['*Double movement* to lose your man', '*Drag* a defender to make a gap', '*Follow up* every shot'] },
+          { heading: 'Off the ball', items: ['*Double movement* to lose your man', 'Run into the *space* a defender leaves', '*Follow up* every shot'] },
         ],
         phrase: { big: 'COMBINE TO OPEN THE ANGLE', small: 'Set, bounce, one-two, shoot' },
       },
@@ -91,11 +92,12 @@
     ],
 
     training: {
-      area: 'The 18 yard box with a 5 yard channel round the three open sides (coned). For younger groups, make the area smaller.',
+      area: 'The penalty box (44 yards wide, 18 yards deep) with a 5 yard channel round the three open sides (coned). Change the size to suit the age group and numbers: smaller for younger groups or fewer players.',
       players: '13: a keeper and three teams of 4.',
       equipment: 'A goal, cones, bibs in three colours, plenty of balls.',
       setup: [
         '4 v 4 in the box, one goal and a keeper. Both teams attack the same goal.',
+        'Change the size to suit the age group and numbers: smaller for younger groups or fewer players.',
         'The third team are feeders in the channel, one on each side and two along the top. They play for the team with the ball.',
         'Feeders: two touch, 2 seconds, then feed it back in as quickly as possible.',
         'In the box: small combinations (set, bounce, one-two) to work a shooting angle.',
@@ -132,7 +134,7 @@
         steps: [
           {
             title: 'THE SET-UP',
-            text: ['*4 v 4* in the 18 yard box.', '*Feeders* in a 5 yard channel round the edge.', 'Fast and *game like*: everyone moving.'],
+            text: ['*4 v 4* in the penalty box.', '*Feeders* in a 5 yard channel round the edge.', 'Change the size to suit *age and numbers*.', 'Fast and *game like*: everyone moving.'],
             tags: { F1: 'FEEDER', F3: 'FEEDER', F4: 'FEEDER' },
             halves: channelLabels,
           },
@@ -163,8 +165,8 @@
               { id: 'F3', to: [55, 34.8], start: 0, end: 0.3 },
               { id: 'G4', path: [[72, 9], [67, 20]], start: 0.05, end: 0.72 },
               { id: 'B4', to: [64, 15], start: 0.35, end: 0.85, arrow: false },
-              { id: 'G2', to: [49, 27], start: 0.1, end: 0.7, arrow: false },
-              { id: 'B2', to: [51, 22], start: 0.2, end: 0.8, arrow: false },
+              { id: 'G2', to: [48, 26], start: 0.1, end: 0.7, arrow: false },
+              { id: 'B2', to: [60, 21], start: 0.5, end: 1, arrow: false },
               { id: 'G1', to: [30, 24], start: 0.1, end: 0.8, arrow: false },
               { id: 'B1', to: [30, 18.5], start: 0.2, end: 0.9, arrow: false },
               { id: 'G3', to: [37, 14], start: 0.2, end: 0.8, arrow: false },
@@ -175,14 +177,13 @@
           },
           {
             title: 'SET IT',
-            text: ['*Set it* first time for a runner.', 'Team-mate *drags* a defender away.', 'The *angle* opens up.'],
-            tags: { G4: 'SET', G2: 'RUN ONTO IT', G3: 'DRAG' }, timing: { move: 2.8 },
+            text: ['His defender *steps out* to press the striker.', '*Set it* first time, into the *space he left*.', 'The *angle* opens up.'],
+            tags: { G4: 'SET', G2: 'RUN ONTO IT', G3: 'BACK POST' }, timing: { move: 2.8 },
             moves: [
-              { id: 'G2', path: [[52, 26], [55, 22.5]], start: 0, end: 0.6 },
-              { id: 'G3', to: [34, 9], start: 0, end: 0.6 },
-              { id: 'B3', to: [39.5, 12.5], start: 0.2, end: 0.8, arrow: false },
-              { id: 'B2', to: [47, 18], start: 0.4, end: 0.9, arrow: false },
-              { id: 'B4', to: [63, 17], start: 0.4, end: 0.9, arrow: false },
+              { id: 'G2', path: [[50, 25], [52, 21]], start: 0, end: 0.6 },
+              { id: 'G3', to: [35, 8], start: 0, end: 0.7 },
+              { id: 'B3', to: [39, 11], start: 0.2, end: 0.8, arrow: false },
+              { id: 'B2', to: [59, 20], start: 0.6, end: 1, arrow: false },
               { id: 'G1', to: [34, 23], start: 0.1, end: 0.8, arrow: false },
               { id: 'F3', to: [58, 34.8], start: 0.2, end: 0.8, arrow: false },
               { id: 'F4', to: [91.7, 16], start: 0.2, end: 0.8, arrow: false },
@@ -191,13 +192,13 @@
           },
           {
             title: 'FIRST TIME, ON TARGET',
-            text: ['*First time*, low across the keeper.', '*On target*.', 'Team-mate *follows up*.'],
+            text: ['*First time*, low into the corner.', '*On target*.', 'Team-mate *follows up*.'],
             tags: { G2: 'FIRST TIME', G1: 'FOLLOW UP' }, timing: { move: 2.4 },
-            shot: [45, -2],
-            ball: { to: [45, -2], start: 0.05, end: 0.35 },
+            shot: [55.5, -2],
+            ball: { to: [55.5, -2], start: 0.05, end: 0.35 },
             moves: [
-              { id: 'gk', to: [53, 4], start: 0.05, end: 0.35, arrow: false },
-              { id: 'G1', to: [39, 18], start: 0.2, end: 0.9 },
+              { id: 'gk', to: [47, 4], start: 0.05, end: 0.35, arrow: false },
+              { id: 'G1', to: [43, 16], start: 0.2, end: 0.9 },
               { id: 'B1', to: [32, 13], start: 0.2, end: 0.9, arrow: false },
               { id: 'G4', to: [62, 11], start: 0.2, end: 0.9, arrow: false },
             ],
