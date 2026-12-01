@@ -137,7 +137,8 @@
         state.ball2 = { owner: def.ball2.give };
         if (!state.used.includes(def.ball2.give)) state.used.push(def.ball2.give);
       }
-      const hasArrows = moves.some(m => m.arrow !== false) || (def.ball && def.ball.arrow !== false) || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length);
+      // def.noArrows: play the step straight through with no arrows (e.g. a real-time run-through at the end)
+      const hasArrows = !def.noArrows && (moves.some(m => m.arrow !== false) || (def.ball && def.ball.arrow !== false) || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length));
       const hasMotion = moves.length > 0 || !!def.ball || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length);
       const phases = {
         stepIn: d.stepIn,
@@ -147,6 +148,21 @@
         hold: d.hold,
       };
       const total = phases.stepIn + phases.arrows + phases.read + phases.move + phases.hold;
+      // clip.turnToPass: the ball sits on the side the player is passing to (they open up / turn before the pass).
+      // A step can also turn players by hand: face: { id: [x, y] } (the point they face).
+      if (clip.turnToPass || def.face) {
+        state.face = state.face || {};
+        const endOf = id => { const m = moves.find(mm => mm.id === id); return m ? (m.path || [m.to]).slice(-1)[0] : state.pos[id]; };
+        const look = (id, pt) => {
+          const a = state.pos[id], dx = pt[0] - a[0], dy = pt[1] - a[1], l = Math.hypot(dx, dy);
+          if (l > 0.01) state.face[id] = [dx / l, dy / l];
+        };
+        if (clip.turnToPass && def.passes && def.passes.length && state.ball.owner) {
+          const ps = def.passes[0];
+          look(state.ball.owner, endOf(ps.to));
+        }
+        Object.keys(def.face || {}).forEach(id => look(id, def.face[id]));
+      }
       const startState = JSON.parse(JSON.stringify(state));
       const endState = JSON.parse(JSON.stringify(state));
       moves.forEach(m => { const path = m.path || [m.to]; endState.pos[m.id] = path[path.length - 1].slice(); });
@@ -176,7 +192,9 @@
     return alongPath([from].concat(m.path || [m.to]), k);
   }
 
-  function ballOffset(cp, id) {
+  function ballOffset(cp, id, step) {
+    const fc = step && step.startState.face && step.startState.face[id];
+    if (fc) return [fc[0] * (R_U + 1.3), fc[1] * (R_U + 1.3)];
     // attackers face down the pitch, defenders face up it (a clip can override with facing: { a: -1 })
     const f = cp.clip.facing && cp.clip.facing[cp.team[id]];
     if (f === 'right' || f === 'left') return [(f === 'right' ? 1 : -1) * (R_U + 1.3), 0];   // sideways pitches
@@ -186,7 +204,7 @@
 
   function attached(cp, step, id, u) {
     const p = playerPos(step, id, u);
-    const o = ballOffset(cp, id);
+    const o = ballOffset(cp, id, step);
     return [p[0] + o[0], p[1] + o[1]];
   }
 
@@ -511,6 +529,10 @@
     TURN: { get bg() { return C.accent; }, fg: '#fff' },
     'DOUBLE MOVE': { bg: '#16351f', fg: '#fff' },
     'TIME IT': { bg: '#16351f', fg: '#fff' },
+    'MOVE HIGH': { bg: '#16351f', fg: '#fff' },
+    'LEFT FOOT': { bg: '#16351f', fg: '#fff' },
+    'RIGHT FOOT': { bg: '#16351f', fg: '#fff' },
+    'NICE WEIGHT': { bg: '#16351f', fg: '#fff' },
     'RUN ONTO IT': { get bg() { return C.accent; }, fg: '#fff' },
     CALL: { get bg() { return C.accent; }, fg: '#fff' },
     BOUNCE: { bg: '#16351f', fg: '#fff' },
@@ -1455,7 +1477,7 @@
     }
 
     // arrows
-    if (showStepFx) {
+    if (showStepFx && !def.noArrows) {
       const arrows = [];
       (def.moves || []).forEach(m => {
         if (m.arrow === false) return;
