@@ -20,7 +20,7 @@
       cones: { B: P(50, 60), C: P(50, 38), W1: P(25, 46), T: P(50, 16), W2: P(75, 46) },
       at: {
         s1: P(50, 64), s2: P(54.5, 67.5), s3: P(59, 71),
-        m: P(53, 34.5), w1: P(20.5, 49), t: P(50, 11), w2: kind === 'through' ? P(83, 27) : P(79, 49),
+        m: P(53, 34.5), w1: P(20.5, 49), t: P(50, 11), w2: kind === 'full' ? P(80, 41) : P(79, 49),
       },
     };
   }
@@ -39,7 +39,7 @@
       { id: 's2', to: at.s1, start: 0.4, end: 0.9, arrow: false },
       { id: 's3', to: at.s2, start: 0.4, end: 0.9, arrow: false },
     ];
-    const w1Spot = kind === 'onetwo' ? P(19, 40) : P(22, 53.5);   // where the first wide player gets it (after the one-two: the star)
+    const w1Spot = kind !== 'basic' ? P(19, 40) : P(22, 53.5);   // where the first wide player gets it (after the one-two: the star)
 
     const steps = [
       {
@@ -75,7 +75,7 @@
       },
     ];
 
-    if (kind === 'onetwo') {
+    if (kind !== 'basic') {
       steps.push(
         {
           title: 'SHOW FOR THE ONE-TWO',
@@ -129,25 +129,25 @@
       );
     }
 
-    if (kind === 'through') {
+    if (kind === 'full') {
       steps.push(
         {
           title: 'BACK FOOT, THROUGH BALL',
-          text: ['*Back-foot* touch across, *above the cone*.', 'Wide player *times the run* down the outside.', '*Through ball* into the space, not to feet.'],
+          text: ['*Back-foot* touch across, *above the cone*.', 'Wide player *times the run* inside the cone.', '*Through ball* into the space, not to feet.'],
           tags: { t: 'THROUGH BALL', w2: 'RUN ONTO IT' }, timing: { move: 3.8 },
           face: { t: P(56, 9) },
           moves: [
             { id: 't', to: P(52.5, 11.5), end: 0.3 },
-            { id: 'w2', path: [P(84, 36), P(80.5, 48)], start: 0.3, end: 0.95, ease: 'in' },
+            { id: 'w2', path: [P(81.5, 37.5), P(70.5, 50)], start: 0.3, end: 0.95, ease: 'in' },
           ],
           passes: [{ to: 'w2', start: 0.45, end: 0.95 }],
         },
         {
           title: 'BACK TO THE START',
-          text: ['*Back-foot* touch *in behind the cone*.', 'Play it *back to the start*.', 'The next player is ready.'],
+          text: ['*Back-foot* touch on, *below the cone*.', 'Play it *back to the start*.', 'The next player is ready.'],
           tags: { w2: 'BACK FOOT', s2: 'NICE WEIGHT' }, timing: { move: 3 },
-          face: { w2: P(70, 58) },
-          moves: [{ id: 'w2', to: P(76, 53), end: 0.3 }],
+          face: { w2: P(64, 58) },
+          moves: [{ id: 'w2', to: P(68, 54.5), end: 0.3 }],
           passes: [{ to: 's2', start: 0.4, end: 0.95 }],
         }
       );
@@ -195,8 +195,8 @@
         intro: ['*Alternate* the direction each go.', 'Bounce with the *right foot*, receive on the *left*.', 'Play to the *right cone* first.'] },
       onetwo1: { n: 3, id: 'add-a-one-two', kicker: 'Progression 1', title: 'Add a One-Two', tagline: 'A one-two at the first wide cone.',
         intro: ['Same start: *come short*, bounce, move high.', 'Then a *one-two* at the first wide cone.', '*Mix up the direction* each go.'] },
-      through2: { n: 4, id: 'add-a-through-ball', kicker: 'Progression 2', title: 'Add a Through Ball', tagline: 'A through ball for the second wide player.',
-        intro: ['Same start, this time *to the right*.', 'The top player plays a *through ball*...', '...into the run of the second wide player. *Mix up the direction*.'] },
+      full1: { n: 4, id: 'add-a-through-ball', kicker: 'Progression 2', title: 'Add a Through Ball', tagline: 'Bounce, one-two, pass, through ball.',
+        intro: ['*Bounce*, then a *one-two* at the first wide cone.', 'Pass up to the top...', '...and a *through ball* into the run of the second wide player.'] },
     }[kind + (dir === 1 ? 1 : 2)];
 
     return {
@@ -220,7 +220,7 @@
         ? ['*Come short*: bounce with the foot furthest from the cone.', '*Move high*, receive on the *back foot*.', 'Double movement, *timing*, nice weight. Alternate.']
         : kind === 'onetwo'
           ? ['*Show short*, set it back with the foot furthest from the cone.', '*Spin out*: play it *into the run*.', 'Mix up the direction each go.']
-          : ['Wide player *times the run*.', '*Through ball* into space, not to feet.', 'Mix up the direction each go.'],
+          : kind === 'full' ? ['*Bounce*, *one-two*, pass up.', 'Wide player *times the run*: *through ball* into space.', 'Mix up the direction each go.'] : [],
     };
   }
 
@@ -276,7 +276,7 @@
         'Every other cone: a little double movement, back-foot control behind the cone, then pass with nice weight.',
         'Follow your pass. Alternate the direction each go.',
         'Progression 1: a one-two at the first wide cone (show short, set it back, spin round the outside, play it into the run).',
-        'Progression 2: the top player plays a through ball into the run of the second wide player.',
+        'Progression 2: put it all together: bounce, one-two at the first wide cone, pass up, then the top player plays a through ball inside the cone into the run of the second wide player.',
         'In the progressions, mix up the direction each go.',
       ],
     },
@@ -287,6 +287,6 @@
       'Was your pass easy for your team-mate to control?',
     ],
 
-    clips: [clip(1, 'basic'), clip(-1, 'basic'), clip(1, 'onetwo'), clip(-1, 'through')],
+    clips: [clip(1, 'basic'), clip(-1, 'basic'), clip(1, 'onetwo'), clip(1, 'full')],
   });
 })();
