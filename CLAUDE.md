@@ -156,6 +156,12 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   (a red cone at A (by the lower-right cone) and B (by the upper-left) makes a gate: receive outside the red cone, set back, one-two through the
   gate; then up, set back inside, through to the top player, who plays straight to gate B (no set back); up, back, through to the base).
   Every clip ends in real time. Engine: real-time (`noArrows`) steps count as one step dot, labelled "In real time".
+  Shooting and Rebounds (attacking, Technical, U8+, owner's own plan; id `shooting-rebounds`; ONE clip: owner said a simple drill doesn't need
+  several videos): front cones 1 to 4 (1 higher, 2 and 3 level, spread out), back cones 5 to 8 for waiting; keeper added. Pair 1 (cones 1 & 3):
+  nice pass, good first touch towards goal, shot on target; the passer follows in AS THE BALL TRAVELS (not straight after the pass), saved, rebound.
+  Out the way: away from goal on your own side, back to your own cone. Then pair 2 (cones 2 & 4): longer pass down the line, winger ideally touches
+  down the line and crosses (shoots only if the pass is under-hit or the touch goes inside; partner then follows in); the partner never gets ahead of
+  the ball, times it and moves onto the cross. Then reset: next four step up; rotate roles and cones (text only). Engine: `cones: [{ at, label }]` numbers a cone.
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.

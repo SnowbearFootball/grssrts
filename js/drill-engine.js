@@ -647,6 +647,9 @@
     'GET LOW': { bg: '#16351f', fg: '#fff' },
     PIVOT: { get bg() { return C.accent; }, fg: '#fff' },
     SUPPORT: { bg: '#16351f', fg: '#fff' },
+    'FIRST TOUCH': { bg: '#16351f', fg: '#fff' },
+    REBOUND: { get bg() { return C.accent; }, fg: '#fff' },
+    'OUT THE WAY': { bg: '#6b7280', fg: '#fff' },
     'TOUCH AND PASS': { get bg() { return C.accent; }, fg: '#fff' },
     'SHORT PASS': { bg: '#16351f', fg: '#fff' },
     TARGET: { bg: '#6b7280', fg: '#fff' },
@@ -1362,7 +1365,13 @@
     (clip.cones || []).forEach(c => {
       const [cx, cy] = toPx(c.at);
       ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx + 7, cy + 6); ctx.lineTo(cx - 7, cy + 6); ctx.closePath();
-      ctx.fillStyle = c.color || '#e5b52b'; ctx.fill(); ctx.restore();
+      ctx.fillStyle = c.color || '#e5b52b'; ctx.fill();
+      // optional number / letter beside the cone: cones: [{ at, label: '1' }]
+      if (c.label) {
+        ctx.font = '700 15px ' + FONT; ctx.fillStyle = 'rgba(22,53,31,0.75)'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(c.label), cx - 10, cy + 1);
+      }
+      ctx.restore();
     });
     // mannequins (training dummies) to play around or through: clip.mannequins = [[x, y], ...]
     (clip.mannequins || []).forEach(([mx, my]) => {
