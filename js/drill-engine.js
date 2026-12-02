@@ -602,6 +602,7 @@
     'GATE': { bg: '#16351f', fg: '#fff' },
     'JOIN IN': { get bg() { return C.accent; }, fg: '#fff' },
     'CHECK OFF': { bg: '#16351f', fg: '#fff' },
+    FOLLOW: { bg: '#16351f', fg: '#fff' },
     STAYS: { bg: '#16351f', fg: '#fff' },
     'CROSS OVER': { bg: '#16351f', fg: '#fff' },
     'WHO?': { bg: '#6b7280', fg: '#fff' },
