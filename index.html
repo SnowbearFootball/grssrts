@@ -245,6 +245,9 @@
   .btn.cream { background: var(--cream); color: var(--forest); border-color: var(--cream); }
   .btn.green { background: var(--forest); color: var(--cream); border-color: var(--forest); }
   .who { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 34px; }
+  .who.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who .w.n { background: var(--paper); border: 2px solid var(--accent); box-shadow: 0 8px 20px rgba(217,98,43,.15); }
+  .who .w.n small { color: var(--accent-ink); } .who .w.n li::before { color: var(--accent); }
   .who .w { border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start; }
   .who .w.c { background: var(--forest); color: var(--cream); }
   .who .w.p { background: linear-gradient(180deg, #f07a3d, #d9622b); color: #fff; box-shadow: 0 8px 20px rgba(217,98,43,.25); }
@@ -702,6 +705,9 @@
       <div class="w c"><small>For coaches</small><h3>Run better sessions, faster</h3>
         <ul><li>Players arrive already knowing the drill</li><li>One link for your squad, parents and co-coaches</li><li>A printable plan for the touchline</li><li>Your own sessions animated, free</li></ul>
         <a class="btn primary" href="#sections" data-goto="sections">Browse sessions</a></div>
+      <div class="w n newcoach" hidden><small>New to coaching?</small><h3>Your first season, sorted</h3>
+        <ul><li>Ready-made sessions for your age group</li><li>What to set up, what to say, what to look for</li><li>A one-page plan to print or keep on your phone</li><li>Share it with players and parents in one tap</li></ul>
+        <a class="btn primary" href="#sections" data-goto="sections">Find a session for my age group</a></div>
       <div class="w p"><small>For players</small><h3>Know what to do before you step on the pitch</h3>
         <ul><li>See where to run and why</li><li>Watch it again any time</li><li>Practise at home with Home Ground</li></ul>
         <a class="btn cream" href="#home-ground">Practise at home</a></div>
@@ -843,45 +849,45 @@
 </div>
 
 <div id="print-plan" aria-hidden="true"></div>
-<script src="js/vendor/qrcode.js?v=202612021330"></script>
-<script src="js/logo-data.js?v=202612021330"></script>
-<script src="js/drill-engine.js?v=202612021330"></script>
-<script src="js/categories.js?v=202612021330"></script>
-<script src="js/mascots.js?v=202612021330"></script>
-<script src="js/home-clip.js?v=202612021330"></script>
+<script src="js/vendor/qrcode.js?v=202612021535"></script>
+<script src="js/logo-data.js?v=202612021535"></script>
+<script src="js/drill-engine.js?v=202612021535"></script>
+<script src="js/categories.js?v=202612021535"></script>
+<script src="js/mascots.js?v=202612021535"></script>
+<script src="js/home-clip.js?v=202612021535"></script>
 <!-- Sessions: add one script tag per session file -->
-<script src="drills/splash-and-ripple.js?v=202612021330"></script>
-<script src="drills/shoot-and-recover.js?v=202612021330"></script>
-<script src="drills/transfer-rondo.js?v=202612021330"></script>
-<script src="drills/set-position.js?v=202612021330"></script>
-<script src="drills/ball-mastery.js?v=202612021330"></script>
-<script src="drills/long-range-shooting.js?v=202612021330"></script>
-<script src="drills/rotation-of-positions.js?v=202612021330"></script>
-<script src="drills/combination-play.js?v=202612021330"></script>
-<script src="drills/switching-play-square.js?v=202612021330"></script>
-<script src="drills/switch-of-play.js?v=202612021330"></script>
-<script src="drills/intercepting.js?v=202612021330"></script>
-<script src="drills/blocking-shots.js?v=202612021330"></script>
-<script src="drills/y-passing.js?v=202612021330"></script>
-<script src="drills/diamond-passing.js?v=202612021330"></script>
-<script src="drills/penetration-dribbling.js?v=202612021330"></script>
-<script src="drills/midfield-three.js?v=202612021330"></script>
-<script src="drills/defending-442.js?v=202612021330"></script>
-<script src="drills/five-a-side-shape.js?v=202612021330"></script>
-<script src="drills/dribbling.js?v=202612021330"></script>
-<script src="drills/dribbling-1v1.js?v=202612021330"></script>
-<script src="drills/dribbling-space-overload.js?v=202612021330"></script>
-<script src="drills/defending-outnumbered.js?v=202612021330"></script>
-<script src="drills/short-passing.js?v=202612021330"></script>
-<script src="drills/long-range-passing.js?v=202612021330"></script>
-<script src="drills/close-range-finishing.js?v=202612021330"></script>
-<script src="drills/long-range-finishing.js?v=202612021330"></script>
-<script src="drills/creating-space.js?v=202612021330"></script>
-<script src="drills/defending-matched-up.js?v=202612021330"></script>
-<script src="drills/transition-play.js?v=202612021330"></script>
-<script src="drills/combine-to-shoot.js?v=202612021330"></script>
-<script src="drills/up-back-through.js?v=202612021330"></script>
-<script src="drills/shooting-rebounds.js?v=202612021330"></script>
+<script src="drills/splash-and-ripple.js?v=202612021535"></script>
+<script src="drills/shoot-and-recover.js?v=202612021535"></script>
+<script src="drills/transfer-rondo.js?v=202612021535"></script>
+<script src="drills/set-position.js?v=202612021535"></script>
+<script src="drills/ball-mastery.js?v=202612021535"></script>
+<script src="drills/long-range-shooting.js?v=202612021535"></script>
+<script src="drills/rotation-of-positions.js?v=202612021535"></script>
+<script src="drills/combination-play.js?v=202612021535"></script>
+<script src="drills/switching-play-square.js?v=202612021535"></script>
+<script src="drills/switch-of-play.js?v=202612021535"></script>
+<script src="drills/intercepting.js?v=202612021535"></script>
+<script src="drills/blocking-shots.js?v=202612021535"></script>
+<script src="drills/y-passing.js?v=202612021535"></script>
+<script src="drills/diamond-passing.js?v=202612021535"></script>
+<script src="drills/penetration-dribbling.js?v=202612021535"></script>
+<script src="drills/midfield-three.js?v=202612021535"></script>
+<script src="drills/defending-442.js?v=202612021535"></script>
+<script src="drills/five-a-side-shape.js?v=202612021535"></script>
+<script src="drills/dribbling.js?v=202612021535"></script>
+<script src="drills/dribbling-1v1.js?v=202612021535"></script>
+<script src="drills/dribbling-space-overload.js?v=202612021535"></script>
+<script src="drills/defending-outnumbered.js?v=202612021535"></script>
+<script src="drills/short-passing.js?v=202612021535"></script>
+<script src="drills/long-range-passing.js?v=202612021535"></script>
+<script src="drills/close-range-finishing.js?v=202612021535"></script>
+<script src="drills/long-range-finishing.js?v=202612021535"></script>
+<script src="drills/creating-space.js?v=202612021535"></script>
+<script src="drills/defending-matched-up.js?v=202612021535"></script>
+<script src="drills/transition-play.js?v=202612021535"></script>
+<script src="drills/combine-to-shoot.js?v=202612021535"></script>
+<script src="drills/up-back-through.js?v=202612021535"></script>
+<script src="drills/shooting-rebounds.js?v=202612021535"></script>
 <script>
 (function () {
   // draft: true sessions stay off the site until approved; open index.html?drafts to see them
@@ -906,6 +912,7 @@
   const isFree = s => FREE[s.category] === s.id;
   const NEWHOME = !!FLAGS.newHome || DRAFTS;
   document.body.classList.toggle('v2home', NEWHOME);
+  const NEWCOACH = !!FLAGS.newCoachCard || DRAFTS;   // "New to coaching?" card (preview with ?drafts)
   document.body.classList.toggle('members', SHELVES);
   const locked = s => MEMBERS && !member && CATS.some(c => c.id === s.category) && !isFree(s) && s.id !== sharedId;
   const $ = id => document.getElementById(id);
@@ -1185,6 +1192,8 @@
 
   // ---------- home ----------
   function renderHome() {
+    document.querySelectorAll('.newcoach').forEach(el => { el.hidden = !NEWCOACH; });
+    document.querySelectorAll('.who').forEach(el => el.classList.toggle('four', NEWCOACH));
     $('mains').innerHTML = CATS.map(c => {
       const n = SESSIONS.filter(s => s.category === c.id).length;
       return `<a class="main-tile" href="#${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>
