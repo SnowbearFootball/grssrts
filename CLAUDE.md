@@ -256,8 +256,9 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   audience cards (Browse sessions scrolls to the section tiles; Practise at home opens Home Ground, which splits Minis / Juniors);
   "New to coaching?" card (LIVE, SITE_FLAGS.newCoachCard = true): "Your first season, sorted", cream with orange border,
   cards then sit 2 x 2 on a computer. Its button opens an age pop-up (preview, SITE_FLAGS.agePopup; ?drafts): "Which age group do you
-  coach?" U6–U16 + All ages (slides up on phones, centred box on computers); picking one remembers the age, the home tiles read
-  "Sessions for U9" with counts per section and Change age, and the section pages open filtered to that age.
+  coach?" U6–U16 + All ages (slides up on phones, centred box on computers); picking one remembers the age and goes straight to #sessions:
+  "Sessions for U9", every session from all three sections in the usual grid (pills, age line, Show more). Owner: jumping to the
+  section tiles felt like nothing happened. Home tiles also read "Sessions for U9" with counts.
   the three Sessions tiles kept (route into sections); quote; Join band (email carries over to the Join page).
   Hides the USP cards, the Dugout promo box and "More from" tiles (still in the menu). Computer: benefit line on one line, sized to
   the tagline width. Phones: tagline bigger (stagger kept: owner likes it), order: tagline, benefit in a green pill (cream + orange words, two centred lines), the clip full width, then Find a session / Join free; the lede line is hidden on phones. (Owner felt option B read as "one long title".) Pill centred under the tagline (phone and computer).
