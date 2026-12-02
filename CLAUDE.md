@@ -254,7 +254,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   a real Burgess Hill coach quote later). Benefit line chosen: "Less time explaining. More time coaching."
   Built as a preview (SITE_FLAGS.newHome = false; ?drafts shows it): hero keeps the moving clip; buttons Find a session / Join free;
   audience cards (Browse sessions scrolls to the section tiles; Practise at home opens Home Ground, which splits Minis / Juniors);
-  "New to coaching?" card (preview, SITE_FLAGS.newCoachCard; ?drafts): "Your first season, sorted", cream with orange border,
+  "New to coaching?" card (LIVE, SITE_FLAGS.newCoachCard = true): "Your first season, sorted", cream with orange border,
   cards then sit 2 x 2 on a computer; button scrolls to the section tiles.
   the three Sessions tiles kept (route into sections); quote; Join band (email carries over to the Join page).
   Hides the USP cards, the Dugout promo box and "More from" tiles (still in the menu). Computer: benefit line on one line, sized to
