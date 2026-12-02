@@ -37,7 +37,12 @@ brand, plain UK English replies). The README explains the engine and clip format
    `summary`, `keyPhrase`, `cards`, `keywords`, `training` (area, players, equipment, setup), `questions`, `clips`.
 3. Add `<script src="drills/<id>.js"></script>` to `index.html` after the other drill scripts.
 4. New tag words (pills) go in `TAG_STYLE` in `js/drill-engine.js`.
-5. Respect the corrections in CLAUDE.md (e.g. shots on target, never an empty box, middle player only bounces it back,
+5. **Every clip ends with a real-time run-through** once the explanation is complete: the whole pattern again at match
+   speed, no arrows or labels, everyone moving in flow (steps with `noArrows: true` and short timing, see `diamond-passing.js`
+   or `up-back-through.js`). The step dots count the run-through as one step ("In real time").
+6. Movement in flow: players follow their pass (or move on) as the ball leaves, at a realistic jog that can carry on through
+   the next pass; never hold everyone and move them at the end. Keep a queue at the base so no cone is ever empty.
+7. Respect the corrections in CLAUDE.md (e.g. shots on target, never an empty box, middle player only bounces it back,
    crosses attacked as a team, pass up to the opposite side).
 
 ## 3. Check before sending
