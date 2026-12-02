@@ -14,6 +14,7 @@ window.CATEGORIES = [
 // Switches for parts of the site still being checked. While false, they only show with ?drafts in the address.
 window.SITE_FLAGS = {
   minis: true,    // the Minis part of Home Ground, and Grass and Roots on the Minis clips
+  agePopup: false, // New coaches card button opens an age pop-up; home tiles show counts for that age. Preview with ?drafts
   newCoachCard: true,  // "New to coaching?" card on the home page. Preview with ?drafts
   newHome: true,  // the lean, benefit-led home page. Preview with ?drafts
   shelves: true,  // neat section pages (type pills, my age group, rows). Preview with ?drafts
