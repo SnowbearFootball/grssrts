@@ -148,6 +148,14 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   variety (passes, movements, finishes). 3 clips: Combine to Shoot, Win It, Play Out, Winners Stay On. Owner wanted it fluid (everyone moving
   every step, feeders sliding) and smaller players (`playerScale: 0.75`); the shooter's own defender isn't "dragged" by another run: he steps out
   to press the ball and the set goes into the space he left.
+  Up, Back, Through (attacking, Technical, U11+, owner's own plan; id `up-back-through`): six cones in a hexagon (base at the bottom), a player
+  on each + 2 queuing at the base; rhythm and tempo of passing, timing of movements. 3 clips: Pass and Follow (receiver checks then a sharp move
+  off the cone, opens up to see passer and next player, back foot; follow your pass as the ball leaves, wait beside the next cone; last passer
+  joins the back of the base queue), Up, Back, Through (receive outside the cone, soft set inside, a team-mate joins in and plays a firm pass
+  that misses a player out, who stays wide then joins in; after your firm pass move on one cone; the chain keeps going round), One-Two Gates
+  (a red cone at A (by the lower-right cone) and B (by the upper-left) makes a gate: receive outside the red cone, set back, one-two through the
+  gate; then up, set back inside, through to the top player, who plays straight to gate B (no set back); up, back, through to the base).
+  Every clip ends in real time. Engine: real-time (`noArrows`) steps count as one step dot, labelled "In real time".
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.

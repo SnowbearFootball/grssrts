@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Up, Back, Through (Attacking · passing)
- * From the owner's own session plan. draft: true keeps it off the site until approved (index.html?drafts#up-back-through).
+ * SESSION: Up, Back, Through (Attacking · passing)
+ * From the owner's own session plan.
  *
  * Six cones in a hexagon, a player on each, extra players queue at the start (base) cone.
  * Clip 1: pass round the layout and follow your pass (to the next cone; at the base, the back of the queue).
@@ -335,7 +335,7 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'up-back-through',
-    draft: true,
+
     title: 'Up, Back, Through',
     subtitle: 'Rhythm and tempo of passing',
     type: 'Technical',
