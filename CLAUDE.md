@@ -255,7 +255,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   Built as a preview (SITE_FLAGS.newHome = false; ?drafts shows it): hero keeps the moving clip; buttons Find a session / Join free;
   audience cards (Browse sessions scrolls to the section tiles; Practise at home opens Home Ground, which splits Minis / Juniors);
   "New to coaching?" card (LIVE, SITE_FLAGS.newCoachCard = true): "Your first season, sorted", cream with orange border,
-  cards then sit 2 x 2 on a computer. Its button opens an age pop-up (preview, SITE_FLAGS.agePopup; ?drafts): "Which age group do you
+  cards then sit 2 x 2 on a computer. Its button opens an age pop-up (LIVE, SITE_FLAGS.agePopup = true): "Which age group do you
   coach?" U6–U16 + All ages (slides up on phones, centred box on computers); picking one remembers the age and goes straight to #sessions:
   "Sessions for U9", every session from all three sections in the usual grid (pills, age line, Show more). Owner: jumping to the
   section tiles felt like nothing happened. Home tiles also read "Sessions for U9" with counts.
