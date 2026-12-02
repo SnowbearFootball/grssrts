@@ -1,5 +1,5 @@
 /*
- * SESSION (DRAFT): Shooting and Rebounds (Attacking · technical)
+ * SESSION: Shooting and Rebounds (Attacking · technical)
  * From the owner's own plan "Shooting and rebound drill" (U8+).
  *
  * Four front cones (1 to 4) and four back cones (5 to 8) for waiting players. Two pairs: cones 1 & 3, cones 2 & 4.
@@ -172,7 +172,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'shooting-rebounds',
-    draft: true,
     title: 'Shooting and Rebounds',
     subtitle: 'Pass, touch, shoot, and always follow it in',
     type: 'Technical',
