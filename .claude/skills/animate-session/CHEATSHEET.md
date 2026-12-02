@@ -43,6 +43,7 @@ Read this instead of `js/drill-engine.js`. Start from `starter.js` (same folder)
 | `dim: { id: true/false }` | Fade players in/out (waves, rotations). |
 | `lanes: [{ from, to, blocked? }]` | Passing lane line (✕ if blocked). |
 | `zones: [{ at:[x,y], r }]` | Circle highlight. |
+| `noArrows: true` | Real-time run-through step (no arrows or labels). Every clip ends with these, timing `{ stepIn: 0.01, arrows: 0, read: 0, hold: 0, move: ~1.6 }`; they count as one step dot. |
 
 ## Common tags (already exist)
 SHOOT, SCORE, PRESS, COVER, BALANCE, SHIFT, TUCK IN, STEP UP, DROP, SET, ONE-TWO, BOUNCE, CALL, FREE MAN, FIRST TIME,

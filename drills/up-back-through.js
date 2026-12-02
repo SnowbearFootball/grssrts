@@ -100,7 +100,8 @@
 
   function build(seq, st, realTime) {
     const steps = [];
-    seq.forEach(e => {
+    seq.forEach(e0 => {
+      const e = e0.atFn ? Object.assign({}, e0, { at: e0.atFn(st) }) : e0;
       const w = WEIGHT[e.kind];
       const moves = [], moved = {};
       const tags = {};
@@ -279,40 +280,42 @@
     const beyondGate = (red, green, fromPos) => { const m = lerp(red, green, 0.5); return r1(add(m, mul(unit(sub(m, fromPos)), 6.5))); };
     const A1 = outsideRed(RED.A, CONES.LR), A2 = beyondGate(RED.A, CONES.LR, stand('B'));
     const B1 = outsideRed(RED.B, CONES.UL);
-    const seq = [
+    const beyondA = st2 => beyondGate(RED.A, CONES.LR, st2.pos[st2.occ.B[0]]);
+    const beyondB = st2 => beyondGate(RED.B, CONES.UL, st2.pos[st2.occ.T[0]]);
+    // one full lap: one-two at gate A, up / back / through to the top, one-two at gate B, up / back / through to the base.
+    // Everyone moves on one cone once they have done their bit (in flow, not at the end).
+    const lap = () => [
       { f: 'B', t: 'LR', kind: 'pass', at: A1, tags: { LR: 'OUTSIDE' },
         title: 'GATE A', text: ['The red cone makes a *gate*.', 'Receiver moves *outside the red cone*.'], timing: { move: 3.4 } },
       { f: 'LR', t: 'B', kind: 'set', recv: 'stay',
         title: 'SET IT BACK', text: ['*Soft set* back...'], timing: { move: 3.2 } },
-      { f: 'B', t: 'LR', kind: 'firm', at: A2, done: true, tags: { LR: 'RUN ONTO IT', B: 'ONE-TWO' },
-        title: 'ONE-TWO THROUGH THE GATE', text: ['...then the one-two: *through the gate*.', 'Receiver *spins round* onto it.', 'Passer follows on.'], timing: { move: 3.6 } },
+      { f: 'B', t: 'LR', kind: 'firm', atFn: beyondA, done: true, tags: { LR: 'RUN ONTO IT', B: 'ONE-TWO' },
+        title: 'ONE-TWO THROUGH THE GATE', text: ['...then the one-two *through the gate*.', 'Receiver *spins round* onto it.', 'Passer follows on.'], timing: { move: 3.6 } },
       { f: 'LR', t: 'UR', kind: 'pass',
-        title: 'NOW AS PROGRESSION 1', text: ['*Up*: receive outside the cone.'], timing: { move: 3.2 } },
-      { f: 'UR', t: 'LR', kind: 'set', next: CONES.T,
-        title: 'SOFT SET INSIDE', text: ['*Soft set inside*.', 'Team-mate *joins in* onto it.'], timing: { move: 3.6 } },
-      { f: 'LR', t: 'T', kind: 'firm', done: true, tags: { UR: 'STAY WIDE' },
-        title: 'FIRM THROUGH', text: ['*Firm pass*: miss a player out.', 'The player missed out *stays wide*.'], timing: { move: 3.2 } },
-      { f: 'T', t: 'UR', kind: 'set', next: CONES.UL, done: true,
-        title: 'SOFT SET INSIDE', text: ['*Soft set inside*.', 'Join in: next is *gate B*.'], timing: { move: 3.6 } },
-      { f: 'UR', t: 'UL', kind: 'pass', at: B1, tags: { UL: 'OUTSIDE' },
-        title: 'GATE B', text: ['Receiver moves *outside the red cone*.'], timing: { move: 3.4 } },
-      { f: 'UL', t: 'UR', kind: 'set', recv: 'stay',
+        title: 'UP', text: ['Pass *up*: receive *outside* the cone.'], timing: { move: 3.2 } },
+      { f: 'UR', t: 'LR', kind: 'set', next: CONES.T, done: true,
+        title: 'SET BACK INSIDE', text: ['*Soft set inside*.', 'Team-mate *joins in* onto it.'], timing: { move: 3.6 } },
+      { f: 'LR', t: 'T', kind: 'firm', done: true,
+        title: 'THROUGH TO THE TOP', text: ['*Firm pass* to the top player.'], timing: { move: 3.2 } },
+      { f: 'T', t: 'UL', kind: 'pass', at: B1, tags: { UL: 'OUTSIDE' },
+        title: 'GATE B', text: ['Top player plays to the *next gate*.', 'Receiver moves *outside the red cone*.'], timing: { move: 3.4 } },
+      { f: 'UL', t: 'T', kind: 'set', recv: 'stay',
         title: 'SET IT BACK', text: ['*Soft set* back...'], timing: { move: 3.2 } },
-      { f: 'UR', t: 'UL', kind: 'firm', done: true, tags: { UL: 'RUN ONTO IT', UR: 'ONE-TWO' }, atFn: true,
+      { f: 'T', t: 'UL', kind: 'firm', atFn: beyondB, done: true, tags: { UL: 'RUN ONTO IT', T: 'ONE-TWO' },
         title: 'ONE-TWO THROUGH THE GATE', text: ['...the one-two *through the gate*.', 'Spin round onto it.'], timing: { move: 3.6 } },
       { f: 'UL', t: 'LL', kind: 'pass',
-        title: 'AND CARRY ON', text: ['*Up*, *back*, *through*...', '...round to the base. Keep it flowing.'], timing: { move: 3.2 } },
+        title: 'UP', text: ['Pass *up*: receive *outside* the cone.'], timing: { move: 3.2 } },
+      { f: 'LL', t: 'UL', kind: 'set', next: CONES.B, done: true,
+        title: 'SET BACK INSIDE', text: ['*Soft set inside*.', 'Team-mate *joins in*.'], timing: { move: 3.6 } },
+      { f: 'UL', t: 'B', kind: 'firm', done: true,
+        title: 'THROUGH TO THE BASE', text: ['*Firm pass* to the base.', 'The next player goes again.'], timing: { move: 3.2 } },
     ];
-    // gate B: the spot beyond the gate depends on where the passer is when he plays it
     const steps = [{
       title: 'THE SET-UP',
-      text: ['Same layout, plus two *red cones*: A and B.', 'With the green cone, each makes a *gate*.', 'One-two *through the gate*, then carry on.'],
+      text: ['Same layout, plus two *red cones*: A and B.', 'With the green cone, each makes a *gate*.', 'One-two *through the gate*, then up, back, through.'],
       zones: [{ at: lerp(RED.A, CONES.LR, 0.5), r: 7 }, { at: lerp(RED.B, CONES.UL, 0.5), r: 7 }],
-    }];
-    seq.forEach(e => {
-      if (e.atFn) e.at = beyondGate(RED.B, CONES.UL, st.pos[st.occ.UR[0]]);
-      steps.push.apply(steps, build([e], st));
-    });
+    }].concat(build(lap(), st));
+    steps.push.apply(steps, build(lap(), st, ['Now *in real time*.', 'One-two through the gate, *up, back, through*.', 'Follow on: keep it *flowing*.']));
 
     return Object.assign({}, baseClip, {
       id: 'one-two-gates',

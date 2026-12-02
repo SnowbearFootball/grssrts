@@ -1675,8 +1675,11 @@
       ctx.restore();
     }
 
-    // caption panel
-    const n = cp.steps.length;
+    // caption panel. A real-time run-through at the end (steps with noArrows) counts as one step.
+    const isRT = s => !!(s.def && s.def.noArrows);
+    const nWalk = cp.steps.filter(s => !isRT(s)).length;
+    const n = nWalk + (cp.steps.some(isRT) ? 1 : 0);
+    const dotIndex = s => (isRT(s) ? n - 1 : cp.steps.slice(0, s.index).filter(x => !isRT(x)).length);
     if (phase === 'intro') {
       drawPanel(ctx, {
         kicker: clip.kicker, title: clip.title.toUpperCase(), lines: clip.intro || [], bullet: '•',
@@ -1689,9 +1692,9 @@
       });
     } else {
       drawPanel(ctx, {
-        kicker: `${clip.title} · Step ${step.index + 1} of ${n}`, title: def.title, lines: def.text || [], bullet: '•',
-        alpha: phase === 'stepIn' ? pk : 1, keyPhrase: def.keyPhrase || clip.keyPhrase,
-        stepDots: { count: n, active: step.index },
+        kicker: isRT(step) ? `${clip.title} · In real time` : `${clip.title} · Step ${dotIndex(step) + 1} of ${n}`, title: def.title, lines: def.text || [], bullet: '•',
+        alpha: phase === 'stepIn' && !(isRT(step) && step.index > 0 && isRT(cp.steps[step.index - 1])) ? pk : 1, keyPhrase: def.keyPhrase || clip.keyPhrase,
+        stepDots: { count: n, active: dotIndex(step) },
       });
     }
 
