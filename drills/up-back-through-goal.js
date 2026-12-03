@@ -7,19 +7,22 @@
  * Up: A plays up to B (who checks off then shows). Back: B soft set into A's path. Through: A plays the long pass
  * to C, who checks off and drops into space at halfway. B runs up the middle as the ball travels; C plays it into B;
  * D times a curved run and B plays the through ball into the shooting zone; D shoots on target.
- * Rotate: A → B, B → D (shooter), the shooter collects the ball and joins the queue; the next in the queue is A.
- * Clip 1: the pattern (weight of pass). Clip 2: the other side (C and D swap wings), timing of the runs.
+ * Switch sides every go: A plays to C, D makes the run; next go A plays to D and C makes the run (C and D take turns).
+ * Rotate: A → B, B → the shooter's cone, the shooter fetches the ball and joins the queue; the next in the queue is A.
+ * Clip 1: the pattern (weight of pass), real time = the next go on the other side.
+ * Clip 2: the go to D's side (timing of the runs), real time = back to C's side.
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom).
  */
 (function () {
   const ZONE = 'rgba(217,98,43,0.13)';
 
-  // mirror: C on the top wing and D on the bottom one (clip 2)
+  // m = false: A plays to C (bottom wing), D (top wing) makes the run. m = true: A plays to D, C makes the run.
+  // S.C = the server's spot, S.D = the runner's spot (both mirror with m). A, B and the queue stay put.
   function layout(m) {
     const P = (x, y) => [x, m ? 75 - y : y];
     const S = {
-      A: P(9, 41.5), B: P(27, 37.5), C: P(62, 63.5), D: P(51, 11),
-      Q: [P(3, 50), P(3, 55), P(3, 60)],
+      A: [9, 37.5], B: [27, 37.5], C: P(55, 63.5), D: P(55, 11.5),
+      Q: [[3, 47], [3, 52], [3, 57]],
     };
     return { P, S };
   }
@@ -40,8 +43,8 @@
       ],
       areas: [{ x: 66, y: 14, w: 22, h: 47, fill: ZONE }],
       cones: [
-        { at: P(6, 46), label: 'A' }, { at: P(24, 33), label: 'B' },
-        { at: P(66, 68), label: 'C' }, { at: P(47, 6), label: 'D' },
+        { at: [6, 42.5], label: 'A' }, { at: [27, 32], label: 'B' },
+        { at: [59, 68], label: 'C' }, { at: [59, 7], label: 'D' },
       ],
       legendTeams: [{ label: 'Players', color: '#2fbf7f' }, { label: 'Shooting zone', color: '#d9622b' }],
       players: [
@@ -84,14 +87,14 @@
       return Object.assign({ title, text: T(k) }, s);
     };
     const tags = o => { const t = {}; Object.keys(o).forEach(k => { t[r[k]] = o[k]; }); return t; };
-    const B1 = P(25, 38.5), A1 = P(13, 44), B2 = P(36, 41), B3 = P(43, 42.5), C1 = P(53, 63.5);
-    const D1 = P(56, 13.5), Dend = P(75, 37), Dshot = P(78.5, 38.5);
+    const B1 = P(25, 40.5), A1 = P(13, 41), B2 = P(36, 41), B3 = P(43, 42.5), C1 = P(51, 63.5);
+    const D1 = P(58, 14), Dend = P(75, 37), Dshot = P(78.5, 38.5);
     const steps = [];
 
     steps.push(step('UP', 'up', Object.assign({
       tags: tags({ B: 'CHECK OFF', A: 'FIRM' }),
       face: { [r.B]: A1 },
-      moves: [{ id: r.B, path: [P(30.5, 36), B1], start: 0, end: 0.5 }],
+      moves: [{ id: r.B, path: [P(30, 35), B1], start: 0, end: 0.5 }],
       passes: [{ to: r.B, start: 0.42, end: 0.78 }],
     }, opts.give ? { ball: { give: r.A }, dim: { [r.A]: false } } : {}), 0.9));
 
@@ -100,7 +103,7 @@
       face: { [r.A]: C1 },
       moves: [
         { id: r.A, to: A1, start: 0, end: 0.6, ease: 'out' },
-        { id: r.C, to: P(65, 60.5), start: 0.55, end: 1 },
+        { id: r.C, to: P(58, 60.5), start: 0.55, end: 1 },
       ],
       passes: [{ to: r.A, start: 0.2, end: 0.6 }],
     }, 0.8));
@@ -166,9 +169,9 @@
   }
 
   const R1 = { A: 'p1', B: 'p2', C: 'p3', D: 'p4', Q1: 'p5', Q2: 'p6' };
-  // after the rotation: the queue's first player is A, old A is B, old B is the shooter
-  const R2 = { A: 'p5', B: 'p1', C: 'p3', D: 'p2', Q1: 'p6', Q2: 'p4' };
-  const RT_TEXT = ['Now *in real time*: the next go.', '*Firm* up, *soft* set, *weighted* through.', 'Go *as the ball travels*.'];
+  // after the rotation: the queue's first player is A, old A is B; switch sides: old B (now on the shooter's cone) plays it in, old C makes the run
+  const R2 = { A: 'p5', B: 'p1', C: 'p2', D: 'p3', Q1: 'p6', Q2: 'p4' };
+  const RT_TEXT = ['Now *in real time*: the next go, *other side*.', '*Firm* up, *soft* set, *weighted* through.', 'Go *as the ball travels*.'];
 
   const weightText = {
     up: ['*Up*: A plays it *firm* into B.', 'B checks off a couple of yards, then *shows*.'],
@@ -177,22 +180,22 @@
     middle: ['C plays it *firm* into B\'s run.', 'B *opens up* to see the goal and D.', 'D: *time it*. Start the run as B gets it.'],
     through: ['B plays the *through ball* into the zone.', '*Weight it* into D\'s path: not too hard,', 'so D can *run onto it* without breaking stride.'],
     shoot: ['D *shoots on target*: first time,', 'or a touch out of the feet and shoot.'],
-    rotate: ['*Rotate*: A → B, B → D (shooter).', 'The shooter fetches the ball and *joins the queue*.', 'Next in the queue is A.'],
+    rotate: ['*Rotate*: A \u2192 B, B \u2192 D (the shooter\'s cone).', 'The shooter fetches the ball and *joins the queue*.', 'Next go: *switch sides*. A plays to D.'],
   };
   const timingText = {
-    up: ['Other side: C and D *swap wings*.', 'B checks off, then shows *just as A is ready* to pass.'],
-    back: ['Soft set. C *checks off* as A takes it.', 'Not too early: move when the passer *can see you*.'],
-    long: ['Long pass into C\'s path.', 'B goes *as the ball travels*, not before.', 'Too early and B is stood waiting in the middle.'],
-    middle: ['C into B. D *times the run*:', 'start as B gets it, *curve* the run.', 'Too early and D arrives before the ball.'],
-    through: ['Through ball into the space in front of D.', 'D *meets it on the move* in the zone.'],
+    up: ['*Switch sides*: A plays to *D* this time,', 'and *C* makes the run.', 'B checks off, then shows *just as A is ready*.'],
+    back: ['Soft set. D *checks off* as A takes it.', 'Not too early: move when the passer *can see you*.'],
+    long: ['Long pass into D\'s path.', 'B goes *as the ball travels*, not before.', 'Too early and B is stood waiting in the middle.'],
+    middle: ['D into B. C *times the run*:', 'start as B gets it, *curve* the run.', 'Too early and C arrives before the ball.'],
+    through: ['Through ball into the space in front of C.', 'C *meets it on the move* in the zone.'],
     shoot: ['*Shoot on target*.'],
-    rotate: ['Rotate: A → B, B → D, shooter to the queue.', 'Next time, *mix up the side*.'],
+    rotate: ['Rotate: A \u2192 B, B \u2192 C (the shooter\'s cone),', 'shooter to the queue.', 'Next go: *switch sides* again.'],
   };
 
   const setupText = [
     'Whole pitch. Cones *A*, *B*, *C* and *D*, a keeper in goal.',
     'A queue waits by the goal at A, *a ball each*.',
-    'Finish in the *shooting zone*.',
+    '*Switch sides* each go: C and D take turns to make the run.',
   ];
 
   window.SESSIONS = window.SESSIONS || [];
@@ -216,7 +219,7 @@
         lead: 'Every pass has a *job*. Make it easy for the next player.',
         columns: [
           { heading: 'Up and back', items: ['*Firm* pass up into B', 'B *sets it softly* into A\'s path', 'Ball on the side of the next pass'] },
-          { heading: 'Long and through', items: ['Long pass *into C\'s run*', 'C plays it *firm* into B', 'Through ball *weighted* into D\'s path'] },
+          { heading: 'Long and through', items: ['Long pass *into the wide player\'s run*', 'Wide player plays it *firm* into B', 'Through ball *weighted* into the runner\'s path'] },
         ],
         phrase: { big: 'UP, BACK, THROUGH', small: 'Firm, soft, weighted' },
       },
@@ -225,7 +228,7 @@
         lead: 'Go *as the ball travels*: not too early, not too late.',
         columns: [
           { heading: 'Receivers', items: ['*Check off* a couple of yards, then show', 'Open up to see the next pass', 'Take it *on the move*'] },
-          { heading: 'Runners', items: ['B goes up the middle as the long pass leaves', 'D starts as B gets it, *curves* the run', '*Run onto it* and shoot on target'] },
+          { heading: 'Runners', items: ['B goes up the middle as the long pass leaves', 'The runner starts as B gets it, *curves* the run', '*Run onto it* and shoot on target'] },
         ],
         phrase: { big: 'TIME IT', small: 'Arrive with the ball, not before it' },
       },
@@ -249,8 +252,8 @@
         'Through: A plays the long pass to C, who checks off and drops to halfway.',
         'B runs up the middle as the ball travels; C plays it into B.',
         'D times a curved run; B plays the through ball into the shooting zone and D shoots on target.',
-        'Rotate: A goes to B, B goes to D (the shooter), the shooter fetches the ball and joins the queue.',
-        'Mix up the side: C and D swap wings.',
+        'Rotate: A goes to B, B goes to the shooter\'s cone, the shooter fetches the ball and joins the queue.',
+        'Switch sides every go: next time A plays to D and C makes the run. C and D take turns, so nobody is left on the same cone.',
       ],
     },
 
@@ -271,20 +274,20 @@
         intro: ['A whole-pitch *passing pattern* to a finish.', '*Up, back, through*: then a through ball to shoot.', 'Get the *weight of pass* right every time.'],
         steps: [{ title: 'THE SET-UP', text: setupText }]
           .concat(go(false, R1, weightText, { rotate: true }))
-          .concat(go(false, R2, null, { give: true, rtText: RT_TEXT })),
-        summary: ['*Firm* up, *soft* set.', 'Long pass *into the run*.', '*Weight* the through ball into D\'s path.', 'Shoot *on target*, then rotate.'],
+          .concat(go(true, R2, null, { give: true, rtText: RT_TEXT })),
+        summary: ['*Firm* up, *soft* set.', 'Long pass *into the run*.', '*Weight* the through ball into the runner\'s path.', 'Shoot *on target*, rotate, *switch sides*.'],
       }),
       Object.assign({}, clipBase(true), {
         id: 'time-your-run',
         video: 'videos/up-back-through-goal-2.mp4',
-        kicker: 'Clip 2 · the other side',
+        kicker: 'Clip 2 · switch sides',
         title: 'Time Your Run',
-        tagline: 'C and D swap wings. Go as the ball travels.',
-        intro: ['Same pattern, *the other side*.', 'Now watch the *timing of the runs*.', 'Arrive *with the ball*, not before it.'],
-        steps: [{ title: 'THE OTHER SIDE', text: ['Same pattern: *C and D swap wings*.', 'Mix up the side each go.', 'Watch *when* each player moves.'] }]
+        tagline: 'Switch sides: A plays to D, C makes the run.',
+        intro: ['Next go, *switch sides*: A plays to *D*,', 'and *C* makes the run. They take turns.', 'Watch the *timing of the runs*.'],
+        steps: [{ title: 'SWITCH SIDES', text: ['Last go, *D* shot and B moved to D.', 'Now A plays to *D*, and *C* makes the run.', 'C and D *take turns*: nobody stays on one cone.'] }]
           .concat(go(true, R1, timingText, { rotate: true }))
-          .concat(go(true, R2, null, { give: true, rtText: ['Now *in real time*.', 'Go *as the ball travels*.', 'Arrive with the ball.'] })),
-        summary: ['Check off, then *show* when the passer can see you.', 'B goes *as the long pass leaves*.', 'D starts as B gets it: *curve* the run.', '*Mix up the side* each go.'],
+          .concat(go(false, R2, null, { give: true, rtText: ['Now *in real time*: back to C\'s side.', 'Go *as the ball travels*.', 'Arrive with the ball.'] })),
+        summary: ['Check off, then *show* when the passer can see you.', 'B goes *as the long pass leaves*.', 'The runner starts as B gets it: *curve* the run.', '*Switch sides* every go: C and D take turns.'],
       }),
     ],
   });
