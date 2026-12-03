@@ -46,6 +46,7 @@ players are circles (green = attackers, blue = defenders), each step shows the
 | Up, Back, Through (attacking, U11+) | 1. Pass and Follow · 2. Up, Back, Through · 3. One-Two Gates (each ends in real time) |
 | Up, Back, Through: Variation (attacking, U11+) | One clip: whole pitch, A up to B, set back, long pass wide, into B, through ball for the runner to shoot · rotate · two goes in real time switching sides |
 | Shooting and Rebounds (attacking, U8+) | One clip: pair 1 (cones 1 & 3) pass, touch, shot, passer follows in for the rebound · out the way · pair 2 (cones 2 & 4) longer pass, winger crosses · reset, next four in real time |
+| Warm-Up: Weave, Meet, Sprint (attacking, U9+) | 4 clips in pairs: weave in, rock paper scissors (winner picks the exercise), sprint out and slow down between the red end cones · Add a Ball (toss, throw-in lunge, one-leg stand) · Dribble and Drive · Dribble, Skill, Drive; each ends with the next go the other way in real time |
 
 ## Brand
 

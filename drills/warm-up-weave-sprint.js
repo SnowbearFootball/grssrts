@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Warm-Up: Weave, Meet, Sprint (Attacking · warm-up)
- * From the owner's own plan (U11 warm-up). draft: true keeps it off the site until approved (index.html?drafts#warm-up-weave-sprint).
+ * SESSION: Warm-Up: Weave, Meet, Sprint (Attacking · warm-up)
+ * From the owner's own plan (U11 warm-up).
  *
  * Pairs. Each pair has four lanes: one partner starts at the left end, one at the right end. Both weave in and out of the cones
  * to the middle and meet. Rock, paper, scissors: the winner picks the exercise. Then each sprints out down the sprint lane on the
@@ -205,7 +205,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'warm-up-weave-sprint',
-    draft: true,
     title: 'Warm-Up: Weave, Meet, Sprint',
     subtitle: 'A partner warm-up: weave, compete, sprint, then add a ball',
     type: 'Technical',

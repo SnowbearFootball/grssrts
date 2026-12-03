@@ -169,6 +169,11 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   wide player times a curved run, through ball weighted into the zone, shot on target. Rotate: A to B, B to the shooter's cone, shooter fetches the
   ball and joins the queue. SWITCH SIDES EVERY GO: C and D take turns to make the run (otherwise someone is left on the same cone). Every receiver
   takes it on the side they are about to play to (face the next pass before it arrives); real time has no pauses: the next pass goes as the ball arrives.
+  Warm-Up: Weave, Meet, Sprint (attacking, Technical, U9+, owner's own U11 plan; id `warm-up-weave-sprint`; topics Warm-ups, Dribbling): pairs, one
+  partner each end; weave lane in, meet in the middle, rock paper scissors (winner picks: squat jumps, lateral lunges, lateral hops), sprint out down
+  the lane on the far side (swap ends), slow down between the red end cones (decelerate line). 4 clips: Weave, Meet, Sprint; Add a Ball (winner picks
+  two: medicine-ball toss, throw-in lunge, one-leg stand); Dribble and Drive (longer touches); Dribble, Skill, Drive (shoulder drop, step over,
+  stop-start, inside-outside). Real time = the next go the other way (green and blue swap roles).
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
