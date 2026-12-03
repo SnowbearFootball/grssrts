@@ -1,5 +1,5 @@
 /*
- * SESSION (DRAFT): Up, Back, Through: Variation (Attacking · passing)
+ * SESSION: Up, Back, Through: Variation (Attacking · passing)
  * From the owner's own session plan (U11).
  *
  * Whole pitch, laid sideways: start at the left goal, shoot at the right goal (keeper added).
@@ -193,7 +193,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'up-back-through-goal',
-    draft: true,
     title: 'Up, Back, Through: Variation',
     subtitle: 'Full pitch, finished with a shot',
     type: 'Technical',

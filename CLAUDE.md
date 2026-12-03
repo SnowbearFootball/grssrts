@@ -162,6 +162,13 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   Out the way: away from goal on your own side, back to your own cone. Then pair 2 (cones 2 & 4): longer pass down the line, winger ideally touches
   down the line and crosses (shoots only if the pass is under-hit or the touch goes inside; partner then follows in); the partner never gets ahead of
   the ball, times it and moves onto the cross. Then reset: next four step up; rotate roles and cones (text only). Engine: `cones: [{ at, label }]` numbers a cone.
+  Up, Back, Through: Variation (attacking, Technical, U11+, owner's own plan; id `up-back-through-goal`; ONE clip: owner said two clips of the same
+  pattern on each side showed the same thing): whole pitch laid sideways, keeper added; cones A (by own goal, queue there, a ball each), B (edge of
+  the box), C and D on each wing near halfway, shooting zone round the far box. Up: A firm into B (checks off then shows); back: soft set into A's path;
+  A plays the long pass to the wide player, who checks off and drops; B runs up the middle as the ball travels; wide player firm into B; the other
+  wide player times a curved run, through ball weighted into the zone, shot on target. Rotate: A to B, B to the shooter's cone, shooter fetches the
+  ball and joins the queue. SWITCH SIDES EVERY GO: C and D take turns to make the run (otherwise someone is left on the same cone). Every receiver
+  takes it on the side they are about to play to (face the next pass before it arrives); real time has no pauses: the next pass goes as the ball arrives.
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
