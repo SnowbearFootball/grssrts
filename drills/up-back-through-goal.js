@@ -78,7 +78,7 @@
           s.moves = (s.moves || []).map(re);
         }
         s.moves = (s.moves || []).map(x => Object.assign({}, x, { arrow: false }));
-        delete s.tags; delete s.shot;
+        delete s.tags; delete s.shot; delete s.timing;
         return Object.assign({ title: 'IN REAL TIME', text: opts.rtText, noArrows: true, timing: fast(mv) }, s);
       }
       return Object.assign({ title, text: T(k) }, s);
