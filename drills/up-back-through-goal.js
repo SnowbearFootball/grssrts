@@ -9,8 +9,8 @@
  * D times a curved run and B plays the through ball into the shooting zone; D shoots on target.
  * Switch sides every go: A plays to C, D makes the run; next go A plays to D and C makes the run (C and D take turns).
  * Rotate: A → B, B → the shooter's cone, the shooter fetches the ball and joins the queue; the next in the queue is A.
- * Clip 1: the pattern (weight of pass), real time = the next go on the other side.
- * Clip 2: the go to D's side (timing of the runs), real time = back to C's side.
+ * One clip (owner: two clips showed the same thing): the first go explained (weight of pass, timing of runs),
+ * then two goes in real time, switching sides each time, with the rotation in between.
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom).
  */
 (function () {
@@ -157,21 +157,22 @@
         dim: { [r.D]: true, [r.Q1]: false },
         moves: [
           { id: r.B, to: S.D, start: 0, end: 0.9 },
-          { id: r.D, to: S.Q[2], start: 0, end: 1, arrow: false },
+          { id: r.D, to: S.Q[1], start: 0, end: 1, arrow: false },
           { id: r.Q1, to: S.A, start: 0.1, end: 0.6 },
           { id: r.Q2, to: S.Q[0], start: 0.2, end: 0.6, arrow: false },
           { id: 'gk', to: [97, 37.5], start: 0.2, end: 0.6, arrow: false },
         ],
       }, 2));
     }
-    if (rt) steps[steps.length - 1].timing.hold = 2;
+    if (rt && !opts.rotate) steps[steps.length - 1].timing.hold = 2;
     return steps;
   }
 
   const R1 = { A: 'p1', B: 'p2', C: 'p3', D: 'p4', Q1: 'p5', Q2: 'p6' };
   // after the rotation: the queue's first player is A, old A is B; switch sides: old B (now on the shooter's cone) plays it in, old C makes the run
   const R2 = { A: 'p5', B: 'p1', C: 'p2', D: 'p3', Q1: 'p6', Q2: 'p4' };
-  const RT_TEXT = ['Now *in real time*: the next go, *other side*.', '*Firm* up, *soft* set, *weighted* through.', 'Go *as the ball travels*.'];
+  const R3 = { A: 'p6', B: 'p5', C: 'p1', D: 'p2', Q1: 'p4', Q2: 'p3' };
+  const RT_TEXT = ['Now *in real time*: two goes, *switching sides*.', '*Firm* up, *soft* set, *weighted* through.', 'Go *as the ball travels*.'];
 
   const weightText = {
     up: ['*Up*: A plays it *firm* into B.', 'B checks off a couple of yards, then *shows*.'],
@@ -180,16 +181,7 @@
     middle: ['C plays it *firm* into B\'s run.', 'B *opens up* to see the goal and D.', 'D: *time it*. Start the run as B gets it.'],
     through: ['B plays the *through ball* into the zone.', '*Weight it* into D\'s path: not too hard,', 'so D can *run onto it* without breaking stride.'],
     shoot: ['D *shoots on target*: first time,', 'or a touch out of the feet and shoot.'],
-    rotate: ['*Rotate*: A \u2192 B, B \u2192 D (the shooter\'s cone).', 'The shooter fetches the ball and *joins the queue*.', 'Next go: *switch sides*. A plays to D.'],
-  };
-  const timingText = {
-    up: ['*Switch sides*: A plays to *D* this time,', 'and *C* makes the run.', 'B checks off, then shows *just as A is ready*.'],
-    back: ['Soft set. D *checks off* as A takes it.', 'Not too early: move when the passer *can see you*.'],
-    long: ['Long pass into D\'s path.', 'B goes *as the ball travels*, not before.', 'Too early and B is stood waiting in the middle.'],
-    middle: ['D into B. C *times the run*:', 'start as B gets it, *curve* the run.', 'Too early and C arrives before the ball.'],
-    through: ['Through ball into the space in front of C.', 'C *meets it on the move* in the zone.'],
-    shoot: ['*Shoot on target*.'],
-    rotate: ['Rotate: A \u2192 B, B \u2192 C (the shooter\'s cone),', 'shooter to the queue.', 'Next go: *switch sides* again.'],
+    rotate: ['*Rotate*: A \u2192 B, B \u2192 D (the shooter\'s cone).', 'The shooter fetches the ball and *joins the queue*.', 'Next go: *switch sides*. A plays to D, C makes the run.'],
   };
 
   const setupText = [
@@ -268,26 +260,15 @@
       Object.assign({}, clipBase(false), {
         id: 'the-pattern',
         video: 'videos/up-back-through-goal-1.mp4',
-        kicker: 'Clip 1 · weight of pass',
+        kicker: 'Weight of pass · timing of the run',
         title: 'The Pattern',
         tagline: 'Up, back, long, into the middle, through, shoot.',
-        intro: ['A whole-pitch *passing pattern* to a finish.', '*Up, back, through*: then a through ball to shoot.', 'Get the *weight of pass* right every time.'],
+        intro: ['A whole-pitch *passing pattern* to a finish.', 'Get the *weight of pass* right every time,', 'and *time your run*: arrive with the ball.'],
         steps: [{ title: 'THE SET-UP', text: setupText }]
           .concat(go(false, R1, weightText, { rotate: true }))
-          .concat(go(true, R2, null, { give: true, rtText: RT_TEXT })),
-        summary: ['*Firm* up, *soft* set.', 'Long pass *into the run*.', '*Weight* the through ball into the runner\'s path.', 'Shoot *on target*, rotate, *switch sides*.'],
-      }),
-      Object.assign({}, clipBase(true), {
-        id: 'time-your-run',
-        video: 'videos/up-back-through-goal-2.mp4',
-        kicker: 'Clip 2 · switch sides',
-        title: 'Time Your Run',
-        tagline: 'Switch sides: A plays to D, C makes the run.',
-        intro: ['Next go, *switch sides*: A plays to *D*,', 'and *C* makes the run. They take turns.', 'Watch the *timing of the runs*.'],
-        steps: [{ title: 'SWITCH SIDES', text: ['Last go, *D* shot and B moved to D.', 'Now A plays to *D*, and *C* makes the run.', 'C and D *take turns*: nobody stays on one cone.'] }]
-          .concat(go(true, R1, timingText, { rotate: true }))
-          .concat(go(false, R2, null, { give: true, rtText: ['Now *in real time*: back to C\'s side.', 'Go *as the ball travels*.', 'Arrive with the ball.'] })),
-        summary: ['Check off, then *show* when the passer can see you.', 'B goes *as the long pass leaves*.', 'The runner starts as B gets it: *curve* the run.', '*Switch sides* every go: C and D take turns.'],
+          .concat(go(true, R2, null, { give: true, rotate: true, rtText: RT_TEXT }))
+          .concat(go(false, R3, null, { give: true, rtText: RT_TEXT })),
+        summary: ['*Firm* up, *soft* set, long pass *into the run*.', '*Weight* the through ball into the runner\'s path.', 'Go *as the ball travels*: arrive with it.', 'Shoot *on target*, rotate, *switch sides*.'],
       }),
     ],
   });
