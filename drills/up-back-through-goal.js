@@ -66,6 +66,17 @@
     const fast = mv => ({ stepIn: 0.01, arrows: 0, read: 0, hold: 0, move: mv });
     const step = (title, k, s, mv) => {
       if (rt) {
+        // real time: no waiting. The pass goes as the step starts and the step ends as the ball arrives,
+        // so the receiver plays it on straight away; runs are squeezed into the same window.
+        const b = (s.passes && s.passes[0]) || (s.ball && s.ball.to ? s.ball : null);
+        if (b) {
+          const s0 = b.start || 0, e0 = b.end != null ? b.end : 1;
+          const map = t => Math.max(0, Math.min(1, (t - s0) / (e0 - s0) * 0.95));
+          const re = o => Object.assign({}, o, { start: map(o.start || 0), end: Math.max(map(o.end != null ? o.end : 1), map(o.start || 0) + 0.2) });
+          if (s.passes) s.passes = s.passes.map(re);
+          if (s.ball && s.ball.to) s.ball = re(s.ball);
+          s.moves = (s.moves || []).map(re);
+        }
         s.moves = (s.moves || []).map(x => Object.assign({}, x, { arrow: false }));
         delete s.tags; delete s.shot;
         return Object.assign({ title: 'IN REAL TIME', text: opts.rtText, noArrows: true, timing: fast(mv) }, s);
@@ -79,21 +90,24 @@
 
     steps.push(step('UP', 'up', Object.assign({
       tags: tags({ B: 'CHECK OFF', A: 'FIRM' }),
+      face: { [r.B]: A1 },
       moves: [{ id: r.B, path: [P(30.5, 36), B1], start: 0, end: 0.5 }],
       passes: [{ to: r.B, start: 0.42, end: 0.78 }],
-    }, opts.give ? { ball: { give: r.A }, dim: { [r.A]: false } } : {}), 1.5));
+    }, opts.give ? { ball: { give: r.A }, dim: { [r.A]: false } } : {}), 0.9));
 
     steps.push(step('BACK', 'back', {
       tags: tags({ B: 'SOFT SET', A: 'OPEN UP', C: 'CHECK OFF' }),
+      face: { [r.A]: C1 },
       moves: [
         { id: r.A, to: A1, start: 0, end: 0.6, ease: 'out' },
         { id: r.C, to: P(65, 60.5), start: 0.55, end: 1 },
       ],
       passes: [{ to: r.A, start: 0.2, end: 0.6 }],
-    }, 1.2));
+    }, 0.8));
 
     steps.push(step('THROUGH: THE LONG PASS', 'long', {
       tags: tags({ A: 'LONG PASS', C: 'SHOW', B: 'GO!' }),
+      face: { [r.C]: B3, [r.B]: Dend },
       timing: { move: 3 },
       moves: [
         { id: r.C, to: C1, start: 0, end: 0.7 },
@@ -101,24 +115,26 @@
         { id: r.A, to: S.B, start: 0.45, end: 1, arrow: false },
       ],
       passes: [{ to: r.C, start: 0.15, end: 0.75 }],
-    }, 1.9));
+    }, 1.6));
 
     steps.push(step('INTO THE MIDDLE', 'middle', {
       tags: tags({ C: 'FIRM', B: 'OPEN UP', D: 'TIME IT' }),
+      face: { [r.B]: Dend },
       moves: [
         { id: r.B, to: B3, start: 0, end: 0.75, ease: 'out' },
         { id: r.C, to: S.C, start: 0.55, end: 1, arrow: false },
         { id: r.D, to: D1, start: 0.55, end: 1, ease: 'linear' },
       ],
       passes: [{ to: r.B, start: 0.2, end: 0.72 }],
-    }, 1.5));
+    }, 1.1));
 
     steps.push(step('THROUGH BALL', 'through', {
       tags: tags({ B: 'THROUGH BALL', D: 'RUN ONTO IT' }),
+      face: { [r.D]: [100, 37.5] },
       timing: { move: 2.8 },
       moves: [{ id: r.D, path: [P(64, 20), P(71, 29.5), Dend], start: 0, end: 0.82, ease: 'linear' }],
       passes: [{ to: r.D, start: 0.3, end: 0.82 }],
-    }, 1.8));
+    }, 1.4));
 
     steps.push(step('SHOOT', 'shoot', {
       tags: tags({ D: 'SHOOT' }),
@@ -129,7 +145,7 @@
         { id: r.D, to: Dshot, end: 0.3, arrow: false },
         { id: 'gk', to: P(97.5, 39.5), start: 0.3, end: 0.55, arrow: false },
       ],
-    }, 1.4));
+    }, 1.0));
 
     if (opts.rotate) {
       steps.push(step('ROTATE', 'rotate', {
