@@ -910,6 +910,8 @@
 <script src="drills/breakout-rondo.js?v=202612041400"></script>
 <script src="drills/inside-outside.js?v=202612041400"></script>
 <script src="drills/wall-passes.js?v=202612041400"></script>
+<script src="drills/keepy-ups-first-steps.js?v=202612041400"></script>
+<script src="drills/keepy-ups-challenge.js?v=202612041400"></script>
 <script>
 (function () {
   // draft: true sessions stay off the site until approved; open index.html?drafts to see them
@@ -990,7 +992,7 @@
   }
   // Grass and Roots alongside Minis clips
   let mascotsOn = false;
-  const useMascots = () => window.Mascots && asMinis(session) && clip.kind === 'solo';
+  const useMascots = () => window.Mascots && asMinis(session) && (clip.kind === 'solo' || clip.kind === 'juggle');
   function setupMascots() {
     mascotsOn = useMascots();
     $('mascot-panel').hidden = !mascotsOn;
