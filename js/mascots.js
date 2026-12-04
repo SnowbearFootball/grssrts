@@ -71,24 +71,50 @@
   // match), seen from the front: forward in the feet view = towards us (lower and a little bigger).
   function demo(el, S) {
     const KX = 85, KY = 34;
-    const toSvg = p => [200 + p[0] * KX, 372 + (1.35 - p[1]) * KY];
-    const b = toSvg(S.ball), sc = 1.05 * (1 + Math.max(-0.2, Math.min(0.25, (1.35 - S.ball[1]) * 0.05)));
-    part(el, 'ballR').setAttribute('transform', `translate(${b[0] - 200} ${b[1] - 412}) translate(200 412) scale(${(sc / 1.05).toFixed(3)}) translate(-200 -412)`);
+    const toSvg = p => [200 + p[0] * KX, 372 + 66 * Math.tanh((1.35 - p[1]) * KY / 66)];   // far forward (a wall pass) eases off, so the ball stays above Roots's name
+    const b = toSvg(S.ball), sc = 1 + Math.max(-0.2, Math.min(0.25, (1.35 - S.ball[1]) * 0.05));
+    const rb = 20 * 1.05 * sc;   // ball radius in Roots's drawing
+    part(el, 'ballR').setAttribute('transform', `translate(${b[0] - 200} ${b[1] - 412}) translate(200 412) scale(${sc.toFixed(3)}) translate(-200 -412)`);
+    const T = S.touch;
     ['L', 'R'].forEach(f => {
-      const ft = S.feet[f], hm = S.home[f];
-      const dx = (ft.p[0] - hm[0]) * KX, fwd = hm[1] - ft.p[1];
-      const on = S.active && S.active.foot === f;
-      // forward = down towards us; a working foot lifts a little (onto the ball for a sole touch)
-      const lift = on ? (S.active.part === 'sole' || S.active.part === 'over' ? 26 : 10) : 0;
-      // the leg swings from the hip (so it stays joined to the body) and stretches a little to reach
-      const hx = f === 'L' ? 177 : 223, hy = 322, len = 50;
-      const tx = dx, ty = len + fwd * KY * 0.6 - lift;
-      const ang = Math.atan2(-tx, Math.max(20, ty)) * 180 / Math.PI;
-      const stretch = Math.max(0.8, Math.min(1.35, Math.hypot(tx, ty) / len));
-      part(el, 'leg' + f).setAttribute('transform', `rotate(${ang.toFixed(1)} ${hx} ${hy}) translate(${hx} ${hy}) scale(1 ${stretch.toFixed(3)}) translate(${-hx} ${-hy})`);
+      const ft = S.feet[f], hm = S.home[f], hx = f === 'L' ? 177 : 223, hy = 322, len = 46;
+      const s = f === 'R' ? 1 : -1;
+      // resting: where the feet view puts the foot
+      let target = [hx + (ft.p[0] - hm[0]) * KX, 368 + (hm[1] - ft.p[1]) * KY * 0.6];
+      let hi = null, w = 0;
+      if (T && T.foot === f && T.kind !== 'rebound' && T.part !== 'over') {
+        // the working foot meets the ball with the right part: sole on top, inside / outside on the side, laces / toe behind
+        const k = T.k;
+        w = k < 0.3 ? ease(k / 0.3) : k < 0.78 ? 1 : 1 - ease((k - 0.78) / 0.22);
+        let c;
+        if (T.part === 'sole') c = [b[0], b[1] - rb - 13];
+        else if (T.part === 'inside') c = [b[0] + s * (rb + 17), b[1] - 4];
+        else if (T.part === 'outside') c = [b[0] - s * (rb + 17), b[1] - 4];
+        else c = [b[0], b[1] - rb - 2];
+        if (T.fake) c = [c[0] + s * 10, c[1] - 14];   // stops short
+        target = [target[0] + (c[0] - target[0]) * w, target[1] + (c[1] - target[1]) * w];
+        if (w > 0.5 && !T.fake) hi = T.part;
+      }
+      // the leg swings from the hip and stretches to reach; the boot keeps its shape
+      const vx = target[0] - hx, vy = target[1] - hy;
+      const ang = Math.atan2(-vx, Math.max(8, vy)) * 180 / Math.PI;
+      const stretch = Math.max(0.6, Math.min(1.6, Math.hypot(vx, vy) / len));
+      const g = part(el, 'leg' + f);
+      g.setAttribute('transform', `rotate(${ang.toFixed(1)} ${hx} ${hy}) translate(${hx} ${hy}) scale(1 ${stretch.toFixed(3)}) translate(${-hx} ${-hy})`);
+      const boot = g.querySelector('use');
+      if (boot) boot.setAttribute('transform', `translate(${hx} 368) scale(1 ${(1 / stretch).toFixed(3)}) rotate(${(-ang).toFixed(1)}) scale(1.15)`);
+      // light up the part that touches the ball
+      let h = g.querySelector('[data-hi]');
+      if (!h) { h = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); h.setAttribute('data-hi', '1'); h.setAttribute('fill', '#f8c3a6'); h.setAttribute('stroke', '#d9622b'); h.setAttribute('stroke-width', '2'); g.appendChild(h); }
+      if (hi) {
+        const spot = hi === 'sole' ? [0, 12, 16, 5] : hi === 'inside' ? [-s * 14, 0, 6, 13] : hi === 'outside' ? [s * 14, 0, 6, 13] : [0, -14, 10, 6];
+        h.setAttribute('transform', `translate(${hx} 368) scale(1 ${(1 / stretch).toFixed(3)}) rotate(${(-ang).toFixed(1)}) scale(1.15)`);
+        h.setAttribute('cx', spot[0]); h.setAttribute('cy', spot[1]); h.setAttribute('rx', spot[2]); h.setAttribute('ry', spot[3]);
+        h.style.display = '';
+      } else h.style.display = 'none';
     });
     // the body leans a touch towards the working foot
-    const lean = S.active && S.active.foot ? (S.active.foot === 'L' ? -5 : 5) : 0;
+    const lean = T && T.foot && T.kind !== 'rebound' ? (T.foot === 'L' ? -5 : 5) : 0;
     part(el, 'roots').setAttribute('transform', `translate(${lean} 0)`);
   }
 
