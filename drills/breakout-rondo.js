@@ -1,13 +1,14 @@
 /*
- * SESSION (DRAFT): 5 v 5 + 1 Breakout Rondo (Attacking · rondo into a counter-attack)
+ * SESSION (DRAFT): 5 v 4 + 1 Breakout Rondo (Attacking · rondo into a counter-attack)
  * From the owner's own plan (U14+). draft: true keeps it off the site until approved (index.html?drafts#breakout-rondo).
  *
  * 38 m area, goal + keeper each end (end to end, like a normal game). An 11 m square in the middle and a dashed offside line 21 m apart.
  * Reds (5) + the yellow +1 keep it 6 v 2 against two blues in the square; a blue striker waits at each end.
- * 6 passes, then reds can break out and score in the top goal: isolate a defender and attack quickly.
+ * 6 passes, then reds can break out and score in either goal: where's the space, where's the overload? Isolate a defender, attack quickly.
  * Blues win it = play out to either striker, who attacks the goal at his end; reds recover fast.
  * Strikers stay inside the offside lines so they can't wander far from the recovering defenders.
- * Reds win it back = reset.
+ * Reds win it back = attack the goal furthest from them. Play till the ball is dead (goal or off the pitch), then a new ball.
+ * Game like: everyone gets back and helps.
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom). About 2 units a metre.
  */
 (function () {
@@ -88,8 +89,9 @@
       ],
     },
     {
-      title: 'SIX PASSES: BREAK OUT', text: ['Six passes: now *break out and go to goal*.', 'Play it into a runner leaving the square.', 'Others *join the attack quickly*.'],
-      tags: { r2: 'BREAK OUT', r1: 'RUN' }, timing: { move: 3 },
+      title: 'SIX PASSES: WHERE\'S THE SPACE?', text: ['Six passes: break out to *either goal*.', 'Where\'s the space? *Where\'s the overload?*', 'Reds are high, one blue there: *go top*.'],
+      tags: { r2: 'BREAK OUT', r1: 'RUN' }, timing: { move: 3, read: 2.4 },
+      zones: [{ at: [52, 12], r: 9 }],
       moves: [
         { id: 'r2', path: [[59.5, 23], [61, 17]], start: 0, end: 0.7 },
         { id: 'r1', path: [[44, 22], [42, 18]], start: 0.55, end: 1 },
@@ -98,11 +100,12 @@
         { id: 'b1', to: [48, 30], start: 0.55, arrow: false },
         { id: 'b2', to: [57, 34], start: 0.55, arrow: false },
         { id: 'gkT', to: [52, 4.5], start: 0.5, arrow: false },
+        { id: 'b4', to: [57, 45.5], start: 0.3, arrow: false },
       ],
       passes: [{ to: 'r2', start: 0.4, end: 0.72 }],
     },
     {
-      title: 'ISOLATE THE DEFENDER', text: ['*2 v 1*: drive at the last blue.', 'He steps to you? *Pass* to the free man.'],
+      title: 'ISOLATE THE DEFENDER', text: ['*2 v 1*: drive at the last blue.', 'He steps to you? *Pass* to the free man.', 'Blues: *everyone gets back* and helps.'],
       tags: { r2: 'DRIVE', r1: 'FREE MAN' }, timing: { move: 2.8 },
       moves: [
         { id: 'r2', to: [58.5, 15.5], start: 0, end: 0.55 },
@@ -111,6 +114,7 @@
         { id: 'r4', to: [63, 19], start: 0, arrow: false },
         { id: 'b1', to: [48, 22], start: 0, arrow: false },
         { id: 'b2', to: [57, 25], start: 0, arrow: false },
+        { id: 'b4', to: [56.5, 31], start: 0, arrow: false },
         { id: 'gkT', to: [49.5, 5], start: 0.5, arrow: false },
       ],
       passes: [{ to: 'r1', start: 0.58, end: 0.85 }],
@@ -224,23 +228,62 @@
       ball: { pass: 'r5', start: 0.45, end: 0.62 },
     },
   ];
+  // reds win it back: attack the goal furthest away, play till the ball is dead
+  c3.push(
+    {
+      title: 'GO THE OTHER WAY', text: ['Win it back? *Attack the far goal*.', 'Bounce it off the +1, then into a runner.', 'Blues: *get back and help*.'],
+      tags: { y: 'BOUNCE', r2: 'RUN', b3: 'RECOVER' }, timing: { move: 3.4 },
+      passes: [{ to: 'y', start: 0, end: 0.28 }, { to: 'r2', start: 0.4, end: 0.72 }],
+      moves: [
+        { id: 'r2', path: [[60, 25], [61, 21]], start: 0.15, end: 0.72 },
+        { id: 'r1', to: [44, 19], start: 0.35, end: 1 },
+        { id: 'r4', to: [64, 30], start: 0.35, end: 1 },
+        { id: 'r5', to: [47, 52], start: 0.3, end: 1, arrow: false },
+        { id: 'b3', to: [53, 14], start: 0.3, end: 0.9, arrow: false },
+        { id: 'b1', to: [55, 32.5], start: 0.3, end: 1, arrow: false },
+        { id: 'b2', to: [60, 36], start: 0.3, end: 1, arrow: false },
+        { id: 'b4', path: [[41.5, 54], [45, 48]], start: 0, end: 1, arrow: false },
+        { id: 'gkT', to: [52, 4.5], start: 0.6, arrow: false },
+      ],
+    },
+    {
+      title: 'PLAY WHAT YOU SEE', text: ['He follows the runner?', '*Drive on* and shoot.'],
+      tags: { r2: 'DRIVE', r1: 'RUN' }, timing: { move: 2.8 },
+      moves: [
+        { id: 'r2', to: [57, 14], start: 0, end: 0.7 },
+        { id: 'r1', to: [43, 12], start: 0, end: 0.75 },
+        { id: 'b3', to: [47, 14], start: 0.1, end: 0.75, arrow: false },
+        { id: 'r4', to: [63, 22], start: 0, arrow: false },
+        { id: 'b1', to: [53, 25], start: 0, arrow: false },
+        { id: 'b2', to: [60, 27], start: 0, arrow: false },
+        { id: 'b4', to: [44, 31], start: 0, arrow: false },
+        { id: 'gkT', to: [51.5, 5], start: 0.4, arrow: false },
+      ],
+    },
+    {
+      title: 'SHOOT', text: ['*On target*. Play on till the ball is dead.'],
+      tags: { r2: 'SHOOT' }, shot: [52.2, -2], timing: { move: 2.2 },
+      ball: { to: [52.2, -2.5], start: 0.15, end: 0.45 },
+      moves: [{ id: 'gkT', to: [48.5, 5], start: 0.15, end: 0.45, arrow: false }],
+    },
+  );
   const reset3 = {
-    title: 'RESET', text: ['Reds won it back: *reset*.', 'Ball to the coach, everyone back to the start.'],
-    timing: { move: 3 }, passes: [{ to: 'c', start: 0, end: 0.45 }], moves: backToStart(0.1),
+    title: 'GO AGAIN', text: ['Ball dead: *new ball* from the coach.', 'Everyone back to the start.'],
+    timing: { move: 3 }, ball: { give: 'c' }, moves: backToStart(),
   };
 
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'breakout-rondo',
     draft: true,
-    title: '5 v 5 + 1 Breakout Rondo',
+    title: '5 v 4 + 1 Breakout Rondo',
     subtitle: 'Keep it, then break out and score',
     type: 'Rondo',
     category: 'attacking',
     topics: ['Passing', 'Counter-attacks'],
     squad: [12, 14],
     thumb: 'assets/thumbs/breakout-rondo.jpg',
-    summary: 'Keep it 5 + 1 v 2 in a small square, then break out and score. Lose it, and the other team counter-attacks.',
+    summary: 'Keep it 5 + 1 v 2 in a small square, then break out and score at either end. Lose it, and the other team counter-attacks.',
     keyPhrase: 'Six, then go',
     ages: { from: 14 },
 
@@ -254,7 +297,7 @@
       { title: 'Blues and the switch', lead: 'Win it, *play out*, score.',
         columns: [
           { heading: 'Blues', items: ['Two press in the square', 'Win it: play to a *striker*, either end', 'Support him and attack quickly'] },
-          { heading: 'Reds who lost it', items: ['*Recover straight away*', 'Sprint back goal-side', 'Win it back: *reset*'] },
+          { heading: 'Reds who lost it', items: ['*Recover straight away*', 'Sprint back goal-side', 'Win it back: *attack the far goal*'] },
         ],
         phrase: { big: 'LOSE IT? RECOVER', small: 'Every second counts' } },
     ],
@@ -271,9 +314,10 @@
       equipment: 'Cones for the zone and the square, bibs in 3 colours, 2 goals, plenty of balls with the coach.',
       setup: [
         'Reds and the +1 keep it 6 v 2 against two blues in the square. A blue striker waits at each end.',
-        'After 6 passes, the reds can break out and score in their goal: isolate a defender and attack quickly.',
+        'After 6 passes, the reds can break out and score in either goal. Where is the space? Where is the overload? Isolate a defender and attack quickly.',
         'If the two blues win it, they play to either striker and attack the goal at that end. Strikers stay inside the offside lines.',
-        'The reds who lost it recover quickly and stop the goal. If they win it back, reset.',
+        'The reds who lost it recover quickly and stop the goal. If they win it back, they attack the goal furthest from them.',
+        'Game like: everyone gets back and helps. Play till the ball is dead (goal or off the pitch), then a new ball from the coach.',
       ],
     },
     questions: [
@@ -289,10 +333,10 @@
         id: 'break-out', video: 'videos/breakout-rondo-1.mp4', kicker: 'Clip 1',
         title: 'Six, Then Break Out',
         tagline: 'Keep it 5 + 1 v 2, then go to goal.',
-        intro: ['Reds and the +1 keep it *6 v 2* in the square.', 'After *6 passes*, break out and score.', '*Isolate a defender* and attack quickly.'],
-        steps: [{ title: 'THE SET-UP', text: ['Square in the middle: *reds + the +1 v 2 blues*.', 'A *blue striker* at each end.', 'Strikers stay inside the *dashed offside lines*.'] }]
-          .concat(c1, [reset1], realTime(c1, ['Six passes, break out, *2 v 1*, shot.'])),
-        summary: ['*Count your passes*: six, then go.', 'Play into a runner *leaving the square*.', '*Isolate a defender* and attack quickly.'],
+        intro: ['Reds and the +1 keep it *6 v 2* in the square.', 'After *6 passes*, break out to *either goal*.', 'Where\'s the space? *Where\'s the overload?*'],
+        steps: [{ title: 'THE SET-UP', text: ['Square in the middle: *reds + the +1 v 2 blues*.', 'A *blue striker* at each end, inside the *dashed offside lines*.', 'Both teams can score at *either end*.'] }]
+          .concat(c1, [reset1], realTime(c1, ['Six passes, find the space, *2 v 1*, shot.'])),
+        summary: ['*Count your passes*: six, then go.', 'Find the *space* and the *overload*.', '*Isolate a defender* and attack quickly.'],
       }),
       Object.assign({}, common, {
         id: 'win-it-play-out', video: 'videos/breakout-rondo-2.mp4', kicker: 'Clip 2',
@@ -305,12 +349,12 @@
       }),
       Object.assign({}, common, {
         id: 'recover-reset', video: 'videos/breakout-rondo-3.mp4', kicker: 'Clip 3',
-        title: 'Recover and Reset',
+        title: 'Recover and Go Again',
         tagline: 'Lose it? Sprint back and win it back.',
-        intro: ['Reds lose it in the square.', 'React *straight away*: get back goal-side.', 'Win it back: *reset*.'],
+        intro: ['Reds lose it in the square.', 'React *straight away*: get back goal-side.', 'Win it back: *attack the far goal*.'],
         steps: [{ title: 'THE SET-UP', text: ['Same set-up. Watch the *reds react* when they lose it.'] }]
-          .concat(c3, [reset3], realTime(c3, ['Lose it, *recover*, win it back.'])),
-        summary: ['Lose it? *Recover* straight away.', 'Get *goal-side*, then tackle.', 'Win it back: *reset* and go again.'],
+          .concat(c3, [reset3], realTime(c3, ['Lose it, *recover*, win it back, *go*.'])),
+        summary: ['Lose it? *Recover* straight away.', 'Get *goal-side*, then tackle.', 'Win it back: *attack the far goal*.'],
       }),
     ],
   });
