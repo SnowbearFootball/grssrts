@@ -127,6 +127,7 @@ Optional: `ball: [x, y]` to place the ball, `feet: { L: [x, y], R: [x, y] }` for
 The arrows, labels ("1. RIGHT SOLE"), touch counter and the highlighted part of the foot are drawn automatically.
 See `drills/ball-mastery.js`.
 A step can have `labels: false` to hide the numbered labels on long patterns (the live label under the feet still names each touch).
+Keepy-ups: `kind: 'juggle'` clips (side view; pattern tokens hands / ground / RF LF RT LT RS LS H); `roots: true` draws Roots doing them (Minis). See `drills/keepy-ups-*.js`.
 Wall passes: `wall: -1.6` on the clip draws a wall at the top; `'R inside wall to x,y'` plays the ball into it and it comes back to x,y (a different x = off line, and the feet shuffle across); `'R inside control to x,y'` is the first touch (foot square to the wall, standing foot beside the ball); `counter: 'PASSES'` counts passes. See `drills/wall-passes.js`.
 A session with `minis: true` and `juniors: true` is listed in both Minis and Juniors: Grass and Roots show when it's opened from Minis, the plain feet view from Juniors (see `drills/inside-outside.js`).
 

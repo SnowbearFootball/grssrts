@@ -19,17 +19,18 @@
   .foot { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; color: #b4c2ae; font-weight: 600; font-size: 20px; }
 </style></head><body>
 <div class="top" id="title"></div><div class="sub">Grass coaches, Roots plays: copy Roots at home!</div>
-<div class="lab" style="left:62px">GRASS COACHES, ROOTS PLAYS</div><div class="lab" style="left:982px">THE FEET, FROM ABOVE</div>
+<div class="lab" style="left:62px">GRASS COACHES, ROOTS PLAYS</div><div class="lab" id="lab2" style="left:982px">THE FEET, FROM ABOVE</div>
 <div id="m"></div><div id="bubble"><div id="b1"></div><div id="b2"></div></div>
 <div id="divider"></div><canvas id="cv"></canvas><div class="foot">grssrts.co.uk</div>
 <script src="../js/logo-data.js"></script><script src="../js/drill-engine.js"></script><script src="../js/categories.js"></script>
-<script src="../js/mascots.js"></script><script src="../drills/ball-mastery.js"></script><script src="../drills/inside-outside.js"></script><script src="../drills/wall-passes.js"></script>
+<script src="../js/mascots.js"></script><script src="../drills/ball-mastery.js"></script><script src="../drills/inside-outside.js"></script><script src="../drills/wall-passes.js"></script><script src="../drills/keepy-ups-first-steps.js"></script>
 <script>
   const q = new URLSearchParams(location.search);
   const session = SESSIONS.find(s => s.id === q.get('s')), clip = session.clips.find(c => c.id === q.get('c'));
   const player = new DrillEngine.DrillPlayer(document.getElementById('cv'), session, clip, { scale: 1 });
   document.getElementById('title').innerHTML = `${clip.title} with <span>Grass</span> &amp; <span>Roots</span>`;
   document.getElementById('m').innerHTML = Mascots.svg();
+  if (clip.kind === 'juggle') document.getElementById('lab2').textContent = 'WATCH THE BALL';
   const svg = document.querySelector('#m svg');
   window.DUR = player.duration;
   window.frame = t => {
