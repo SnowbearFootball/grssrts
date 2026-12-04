@@ -2,7 +2,7 @@
  * SOLO SESSION: Inside, Outside (Home Ground: in both Minis and Juniors)
  * minis: true + juniors: true = listed on both pages; Grass and Roots only show when opened from Minis.
  *
- * One clip: the same foot touches the ball across with the inside (big toe), then back out with the outside (little toe).
+ * One clip: the same foot touches the ball across with the inside, then back out with the outside.
  * Solo clip format: see drills/ball-mastery.js. Units are ball widths; x left − / right +, y towards the player +.
  * Steps 3 and 4 have six touches, so `labels: false` hides the stacked labels (the live label under the feet names each touch).
  */
@@ -35,8 +35,8 @@ window.SESSIONS.push({
   ],
 
   keywords: [
-    { word: 'Inside of the foot (big toe)', meaning: 'The side of your foot by your big toe. Takes the ball across your body.' },
-    { word: 'Outside of the foot (little toe)', meaning: 'The side of your foot by your little toe. Brings the ball back out.' },
+    { word: 'Inside of the foot', meaning: 'The inside of your foot, by the arch. Takes the ball across your body.' },
+    { word: 'Outside of the foot', meaning: 'The outside edge of your foot. Brings the ball back out.' },
     { word: 'Standing foot', meaning: 'The foot you are not touching the ball with. Stay light on it with little hops.' },
   ],
 
@@ -68,20 +68,20 @@ window.SESSIONS.push({
       minisVideo: 'videos/inside-outside-1-inside-outside-minis.mp4',
       coach: {
         intro: ['Inside, outside, Roots!', 'Same foot does both'],
-        steps: [['Right foot, 30 seconds.', 'Big toe across, little toe back'], ['Now your left foot.', 'Inside, outside'], ['Alternate feet!', 'Pass it across, other foot goes']],
+        steps: [['Right foot, 30 seconds.', 'Inside across, outside back'], ['Now your left foot.', 'Inside, outside'], ['Alternate feet!', 'Pass it across, other foot goes']],
         outro: ['Brilliant, Roots!', '1 minute 30, every day'],
       },
       kicker: 'Ball mastery',
       title: 'Inside, Outside',
       tagline: 'Same foot: inside across, outside back.',
-      intro: ['Ball in front of one foot.', 'The *inside* (big toe) takes it across.', 'The *outside* (little toe) brings it back.'],
+      intro: ['Ball in front of one foot.', 'The *inside* of the foot takes it across.', 'The *outside* of the foot brings it back.'],
       keyPhrase: { big: 'INSIDE, OUTSIDE', small: 'Same foot, small touches' },
       feet: { L: [-0.62, 2.15], R: [0.62, 2.15] },
       ball: [0.7, 0.8],
       steps: [
         {
           title: 'RIGHT FOOT: 30 SECONDS',
-          text: ['*Right inside* (big toe) takes it across.', '*Right outside* (little toe) brings it back.', 'Little hops on your left foot.'],
+          text: ['*Right inside* takes it across.', '*Right outside* brings it back.', 'Little hops on your left foot.'],
           touches: ['R inside to -0.3,0.8', 'R outside to 0.7,0.8'], reps: 3, speed: 0.75,
         },
         {
@@ -98,7 +98,7 @@ window.SESSIONS.push({
           reps: 3, speed: 1.1, labels: false,
         },
       ],
-      summary: ['*Inside* (big toe) across.', '*Outside* (little toe) back.', '30 seconds each: right, left, alternate. *1 minute 30*.'],
+      summary: ['*Inside* across.', '*Outside* back.', '30 seconds each: right, left, alternate. *1 minute 30*.'],
     },
   ],
 });
