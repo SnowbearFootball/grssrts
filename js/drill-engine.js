@@ -1440,6 +1440,19 @@
         ctx.restore();
         [a, b].forEach(p => { corners[Math.round(p[0]) + ',' + Math.round(p[1])] = p; });
       });
+      // optional label on a line: { label: 'OFFSIDE LINE', labelAt: 0.85 } (fraction along the line)
+      clip.edges.filter(e => e.label).forEach(e => {
+        const a = toPx(e.a), b = toPx(e.b), k = e.labelAt != null ? e.labelAt : 0.5;
+        const mx = a[0] + (b[0] - a[0]) * k, my = a[1] + (b[1] - a[1]) * k;
+        ctx.save();
+        ctx.font = `700 13px ${FONT}`;
+        const w = ctx.measureText(e.label).width + 14;
+        roundRect(ctx, mx - w / 2, my - 10, w, 20, 10); ctx.fillStyle = C.pitch; ctx.fill();
+        ctx.strokeStyle = 'rgba(22,53,31,0.4)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = 'rgba(22,53,31,0.8)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(e.label, mx, my + 1);
+        ctx.restore();
+      });
       Object.values(corners).forEach(([cx, cy]) => {
         ctx.beginPath(); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx + 6, cy + 5); ctx.lineTo(cx - 6, cy + 5); ctx.closePath();
         ctx.fillStyle = '#e5b52b'; ctx.fill();

@@ -49,7 +49,7 @@
       { x: 13.5, y: 0.5, w: 73, h: 74, fill: 'rgba(22,53,31,0.03)' },
       { x: 38, y: 26.5, w: 24, h: 22, fill: 'rgba(240,205,110,0.28)' },
     ],
-    edges: [{ a: [13.5, 17], b: [86.5, 17], dash: true }, { a: [13.5, 58], b: [86.5, 58], dash: true }],
+    edges: [{ a: [13.5, 17], b: [86.5, 17], dash: true, label: 'OFFSIDE LINE', labelAt: 0.84 }, { a: [13.5, 58], b: [86.5, 58], dash: true, label: 'OFFSIDE LINE', labelAt: 0.84 }],
     dims: [
       { a: [92, 0.5], b: [92, 74.5], label: '38 m' },
       { a: [19, 17], b: [19, 58], label: '21 m' },
