@@ -1084,11 +1084,15 @@
   function parseTouch(tc) {
     if (typeof tc !== 'string') return Object.assign({}, tc, { foot: (tc.foot || 'R').toUpperCase() });
     const w = tc.trim().split(/\s+/);
-    const o = { foot: w[0].toUpperCase(), part: w[1] || 'sole' };
+    const pt = v => v.split(',').map(Number);
     const i = w.indexOf('to');
-    if (i > 0 && w[i + 1]) o.to = w[i + 1].split(',').map(Number);
+    if (w[0] === 'move') return { kind: 'move', d: pt(w[1] || '0,0') };           // both feet step by dx,dy (follow the ball)
+    if (w[0] === 'turn') return { kind: 'turn', dir: w[1] === 'right' ? 1 : -1, to: i > 0 ? pt(w[i + 1]) : null };   // half turn, ball rolls to `to`
+    const o = { foot: w[0].toUpperCase(), part: w[1] || 'sole' };
+    if (i > 0 && w[i + 1]) o.to = pt(w[i + 1]);
     if (w.includes('wall')) o.wall = true;          // pass to the wall: the ball comes back to `to` (or where it started)
     if (w.includes('control')) o.control = true;    // a first touch to control the ball coming back
+    if (w.includes('fake')) o.fake = true;          // shape to pass or shoot, stop short of the ball
     return o;
   }
   // where the foot's centre sits when it touches the ball with that part, and how it is turned
@@ -1111,8 +1115,21 @@
   const squareContact = foot => ({ off: [(foot === 'L' ? -1 : 1) * 0.05, 0.8], a: (foot === 'L' ? -1 : 1) * Math.PI / 2 });
   const plantSpot = (foot, ball) => [ball[0] - (foot === 'L' ? -1 : 1) * 1.05, ball[1] + 0.2];
   const wallY = clip => (typeof clip.wall === 'number' ? clip.wall : -1.6);
-  const touchName = tc => `${tc.foot === 'L' ? 'LEFT' : 'RIGHT'} ${PART_NAME[tc.part] || tc.part.toUpperCase()}${tc.wall ? ' PASS' : tc.control ? ' CONTROL' : ''}`;
+  const touchName = tc => tc.part === 'over' ? `${tc.foot === 'L' ? 'LEFT' : 'RIGHT'} STEP-OVER`
+    : tc.fake ? `${tc.foot === 'L' ? 'LEFT' : 'RIGHT'} FAKE ${tc.part === 'laces' ? 'SHOT' : 'PASS'}`
+    : `${tc.foot === 'L' ? 'LEFT' : 'RIGHT'} ${PART_NAME[tc.part] || tc.part.toUpperCase()}${tc.wall ? ' PASS' : tc.control ? ' CONTROL' : ''}`;
 
+  // where the feet stand for a pose: shifted by sh, and turned by rot about pivot
+  const rotP = (p, c, a) => { const x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+  function poseFeet(home, sh, rot, pivot) {
+    const out = {};
+    ['L', 'R'].forEach(f => { const h = rot ? rotP(home[f], pivot, rot) : home[f]; out[f] = { p: [h[0] + sh[0], h[1] + sh[1]], a: rot || 0 }; });
+    return out;
+  }
+
+  // Moves (1 v 1): 'R over' = step-over (the foot circles round the front of the ball, no touch); 'R inside fake' = shape to
+  // pass, stop short; 'move dx,dy' = both feet step after the ball; 'turn left to x,y' = a half turn while the ball rolls on.
+  // clip.counter: 'PASSES' counts passes, 'none' hides the counter.
   function compileSolo(clip) {
     const timing = Object.assign({}, DEFAULT_TIMING, { arrows: 1.6, read: 1.0, hold: 1.4 }, clip.timing || {});
     let t = timing.intro;
@@ -1124,20 +1141,31 @@
       const home = Object.assign({}, SOLO_HOME, clip.feet || {}, def.feet || {});
       if (def.ball) ball = def.ball.slice();
       const seq = [];
-      let b = ball.slice(), sh = 0, mt = 0, n = 0, firstN = 0;
+      let b = ball.slice(), sh = [0, 0], rot = 0, pivot = [0, 0], mt = 0, n = 0, firstN = 0;
       const add = e => { e.t0 = mt; mt += e.dur; seq.push(e); };
+      const pose = () => ({ sh0: sh.slice(), sh1: sh.slice(), rot0: rot, rot1: rot, pivot: pivot.slice() });
       for (let r = 0; r < (def.reps || 1); r++) {
         pattern.forEach(p => {
-          if (p.wall) {
+          if (p.kind === 'move') {
+            const e = Object.assign(pose(), { kind: 'move', foot: null, from: b.slice(), to: b.slice(), dur: td * 0.9, n });
+            sh = [sh[0] + p.d[0], sh[1] + p.d[1]]; e.sh1 = sh.slice(); add(e);
+          } else if (p.kind === 'turn') {
+            const fp = poseFeet(home, sh, rot, pivot);
+            const e = Object.assign(pose(), { kind: 'turn', foot: null, from: b.slice(), to: (p.to || b).slice(), dur: td * 1.2, n });
+            // turn about the middle of the feet; the shift is folded into the pivot
+            e.pivot = [(fp.L.p[0] + fp.R.p[0]) / 2 - sh[0], (fp.L.p[1] + fp.R.p[1]) / 2 - sh[1]];
+            e.rot0 = rot; rot = rot + p.dir * Math.PI; e.rot1 = rot; pivot = e.pivot.slice(); b = e.to.slice(); add(e);
+          } else if (p.wall) {
             const ret = p.to ? p.to.slice() : b.slice();
             const wp = [(b[0] + ret[0]) / 2, wallY(clip) + SOLO.r];
-            add(Object.assign({}, p, { kind: 'kick', from: b.slice(), to: wp, dur: td * 1.15, sh0: sh, sh1: sh, n: ++n }));
-            const sh1 = sh + (ret[0] - b[0]);
-            add({ kind: 'rebound', foot: null, from: wp, to: ret, dur: td * 1.05, sh0: sh, sh1, n });
-            sh = sh1; b = ret;
+            add(Object.assign(pose(), p, { kind: 'kick', from: b.slice(), to: wp, dur: td * 1.15, n: ++n }));
+            const e = Object.assign(pose(), { kind: 'rebound', foot: null, from: wp, to: ret, dur: td * 1.05, n });
+            sh = [sh[0] + (ret[0] - b[0]), sh[1]]; e.sh1 = sh.slice(); add(e);
+            b = ret;
           } else {
             const to = p.to ? p.to.slice() : b.slice();
-            add(Object.assign({}, p, { kind: 'touch', from: b.slice(), to, dur: td, sh0: sh, sh1: sh, n: ++n }));
+            const slow = p.part === 'over' ? 1.5 : 1;
+            add(Object.assign(pose(), p, { kind: 'touch', from: b.slice(), to, dur: td * slow, n: (p.part === 'over' || p.fake) ? n : ++n }));
             b = to;
           }
         });
@@ -1147,7 +1175,7 @@
       ball = b;
       const phases = { stepIn: d.stepIn, arrows: pattern.length ? d.arrows : 0, read: d.read, move: mt, hold: d.hold };
       const total = phases.stepIn + phases.arrows + phases.read + phases.move + phases.hold;
-      const step = { def, index, start: t, total, phases, seq, td, home, ballStart, ballEnd: ball.slice(), pattern: pattern.length, firstN, shEnd: sh };
+      const step = { def, index, start: t, total, phases, seq, td, home, ballStart, ballEnd: ball.slice(), pattern: pattern.length, firstN, endPose: { sh, rot, pivot } };
       t += total;
       return step;
     });
@@ -1157,10 +1185,10 @@
 
   // ball, feet and the active touch at a moment
   function soloState(step, phase, pk) {
-    const shifted = (h, x) => [h[0] + x, h[1]];
-    const endSh = (phase === 'hold' || phase === 'outro') ? step.shEnd : 0;
-    const feet = { L: { p: shifted(step.home.L, endSh), a: 0 }, R: { p: shifted(step.home.R, endSh), a: 0 } };
-    const st = { ball: (phase === 'hold' || phase === 'outro') ? step.ballEnd.slice() : step.ballStart.slice(), feet, active: null, count: 0 };
+    const end = phase === 'hold' || phase === 'outro';
+    const ep = step.endPose;
+    const feet = end ? poseFeet(step.home, ep.sh, ep.rot, ep.pivot) : poseFeet(step.home, [0, 0], 0, [0, 0]);
+    const st = { ball: end ? step.ballEnd.slice() : step.ballStart.slice(), feet, active: null, count: 0 };
     if (phase !== 'move' || !step.seq.length) return st;
     const mt = pk * step.phases.move;
     let i = step.seq.findIndex(e => mt < e.t0 + e.dur);
@@ -1170,12 +1198,42 @@
     st.count = 1;
     st.total = tc.n;
     st.passes = step.seq.slice(0, i + 1).filter(e => e.kind === 'kick').length;
-    if (tc.kind === 'rebound') {
-      // the ball comes back off the wall; the feet shuffle across if it is off line
-      st.ball = lerpP(tc.from, tc.to, EASE.out(k));
-      const sx = tc.sh0 + (tc.sh1 - tc.sh0) * EASE.inOut(clamp(k / 0.85));
-      feet.L.p = shifted(step.home.L, sx); feet.R.p = shifted(step.home.R, sx);
-      if (tc.sh1 !== tc.sh0 && k < 0.85) { const hop = Math.abs(Math.sin(k * Math.PI * 3)) * 0.12; feet.L.p[1] -= hop; feet.R.p[1] -= hop; }
+    const setPose = (sh, rot) => { const f = poseFeet(step.home, sh, rot, tc.pivot); feet.L = f.L; feet.R = f.R; };
+    if (tc.kind === 'rebound' || tc.kind === 'move' || tc.kind === 'turn') {
+      const e = EASE.inOut(clamp(k / 0.85));
+      const sh = [tc.sh0[0] + (tc.sh1[0] - tc.sh0[0]) * e, tc.sh0[1] + (tc.sh1[1] - tc.sh0[1]) * e];
+      setPose(sh, tc.rot0 + (tc.rot1 - tc.rot0) * e);
+      st.ball = tc.kind === 'move' ? tc.from.slice() : lerpP(tc.from, tc.to, EASE.out(k));
+      const moving = tc.sh1[0] !== tc.sh0[0] || tc.sh1[1] !== tc.sh0[1] || tc.rot1 !== tc.rot0;
+      if (moving && k < 0.85) { const hop = Math.abs(Math.sin(k * Math.PI * 3)) * 0.12; feet.L.p[1] -= hop; feet.R.p[1] -= hop; }
+      if (tc.kind === 'turn') st.active = { foot: null, name: 'TURN AND GO' };
+      if (tc.kind === 'move' && moving) st.active = { foot: null, name: Math.hypot(tc.sh1[0] - tc.sh0[0], tc.sh1[1] - tc.sh0[1]) >= 1.5 ? 'GO!' : 'SELL IT' };
+      return st;
+    }
+    setPose(tc.sh0, tc.rot0);
+    const s = tc.foot === 'L' ? -1 : 1;
+    const f = feet[tc.foot];
+    const home = f.p.slice();
+    if (tc.part === 'over') {
+      // step-over: round the front of the ball, inside to outside, without touching it
+      const b0 = tc.from, R = 0.95;
+      const start = [b0[0] - s * R, b0[1] + 0.15];
+      if (k < 0.25) { f.p = lerpP(home, start, EASE.out(k / 0.25)); f.a = -s * 0.25 * (k / 0.25); }
+      else if (k < 0.75) { const u = (k - 0.25) / 0.5, ang = Math.PI - u * Math.PI; f.p = [b0[0] + s * R * Math.cos(ang), b0[1] + 0.15 - R * Math.sin(ang)]; f.a = s * (-0.25 + 0.6 * u); }
+      else { const u = EASE.inOut((k - 0.75) / 0.25), endP = [b0[0] + s * R, b0[1] + 0.15]; f.p = lerpP(endP, home, u); f.a = s * 0.35 * (1 - u); }
+      if (k >= 0.2 && k < 0.8) st.active = { foot: tc.foot, part: 'over', name: touchName(tc) };
+      st.ball = b0.slice();
+      return st;
+    }
+    if (tc.fake) {
+      // shape to pass: the foot draws back, swings through, stops short of the ball
+      const c = contact(tc.foot, tc.part), stopAt = [tc.from[0] + c.off[0] * 1.2, tc.from[1] + c.off[1] + 0.2], back = [home[0] + s * 0.35, home[1] + 0.45];
+      if (k < 0.3) { f.p = lerpP(home, back, EASE.out(k / 0.3)); f.a = c.a * 0.5 * (k / 0.3); }
+      else if (k < 0.55) { f.p = lerpP(back, stopAt, EASE.out((k - 0.3) / 0.25)); f.a = c.a; }
+      else if (k < 0.75) { f.p = stopAt; f.a = c.a; }
+      else { const u = EASE.inOut((k - 0.75) / 0.25); f.p = lerpP(stopAt, home, u); f.a = c.a * (1 - u); }
+      if (k >= 0.25 && k < 0.8) st.active = { foot: tc.foot, part: 'fake', name: touchName(tc) };
+      st.ball = tc.from.slice();
       return st;
     }
     const square = (tc.kind === 'kick' || tc.control) && tc.part === 'inside';
@@ -1184,14 +1242,11 @@
     const moveK = kick ? clamp((k - 0.3) / 0.7) : EASE.inOut(clamp((k - 0.3) / 0.45));
     const ballNow = lerpP(tc.from, tc.to, moveK);
     st.ball = k < 0.3 ? tc.from.slice() : ballNow;
-    ['L', 'R'].forEach(f => { feet[f].p = shifted(step.home[f], tc.sh0); });
-    const home = feet[tc.foot].p.slice();
     const c0 = [tc.from[0] + c.off[0], tc.from[1] + c.off[1]];
     const carry = kick ? 0.1 : tc.part === 'sole' ? 1 : 0.3;            // the sole rolls the ball; other parts push it away; a pass follows through a little
     const fk = kick ? clamp((k - 0.3) / 0.35) : moveK;
     const cMid = [c0[0] + (tc.to[0] - tc.from[0]) * carry * fk, c0[1] + (tc.to[1] - tc.from[1]) * carry * fk];
     const cEnd = [c0[0] + (tc.to[0] - tc.from[0]) * carry, c0[1] + (tc.to[1] - tc.from[1]) * carry];
-    const f = feet[tc.foot];
     if (k < 0.3) { const e = EASE.out(k / 0.3); f.p = lerpP(home, c0, e); f.a = c.a * e; }
     else if (k < 0.78) { f.p = cMid; f.a = c.a; }
     else { const e = EASE.inOut((k - 0.78) / 0.22); f.p = lerpP(cEnd, home, e); f.a = c.a * (1 - e); }
@@ -1313,6 +1368,32 @@
           soloArrow(ctx, [tc.from[0] + sx, tc.from[1] + 0.3], [tc.to[0] + sx, tc.to[1] - 0.55], prog, alpha, '#8a918a', 0);
           return;
         }
+        if (tc.kind === 'move' || tc.kind === 'turn') {
+          // feet follow the ball / turn: an orange arrow from the middle of the feet
+          const fp = poseFeet(step.home, tc.sh0, tc.rot0, tc.pivot);
+          const m = [(fp.L.p[0] + fp.R.p[0]) / 2, (fp.L.p[1] + fp.R.p[1]) / 2];
+          const big = tc.kind === 'turn' || Math.hypot(tc.sh1[0] - tc.sh0[0], tc.sh1[1] - tc.sh0[1]) >= 1.5;
+          if (!big) return;   // a small lean / shuffle: no arrow
+          if (tc.kind === 'move') soloArrow(ctx, [m[0], m[1] - 0.2], [m[0] + tc.sh1[0] - tc.sh0[0], m[1] - 0.2 + tc.sh1[1] - tc.sh0[1]], prog, alpha, C.accent, 0);
+          else {
+            const dir = tc.rot1 > tc.rot0 ? 1 : -1;
+            soloArrow(ctx, [m[0] - dir * 1.25, m[1] - 0.9], [m[0] + dir * 1.25, m[1] + 0.9], prog, alpha, C.accent, -dir * 0.55);
+            if (tc.to[0] !== tc.from[0] || tc.to[1] !== tc.from[1]) soloArrow(ctx, tc.from, tc.to, prog, alpha, C.accent, 0);
+          }
+          if (prog > 0 && alpha > 0.5 && phase !== 'move' && step.def.labels !== false) {
+            const label = tc.kind === 'turn' ? 'TURN' : 'GO', lp = soloPx([m[0] + (tc.kind === 'turn' ? 0 : 1.1), m[1] + (tc.kind === 'turn' ? 1.25 : 0.4)]);
+            ctx.save(); ctx.globalAlpha = Math.min(1, prog * 2); ctx.font = `700 17px ${FONT}`;
+            const w = ctx.measureText(label).width + 20;
+            roundRect(ctx, lp[0] - w / 2, lp[1] - 15, w, 30, 15); ctx.fillStyle = C.accent; ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, lp[0], lp[1] + 1); ctx.restore();
+          }
+          return;
+        }
+        if (tc.part === 'over') {
+          // step-over: an arc round the front of the ball, inside to outside
+          const sgn = tc.foot === 'L' ? -1 : 1, b0 = tc.from;
+          soloArrow(ctx, [b0[0] - sgn * 1.0, b0[1] - 0.1], [b0[0] + sgn * 1.0, b0[1] - 0.1], prog, alpha, footColor(tc.foot), sgn * 0.75);
+        }
         const num = ++li;
         const moves = !tc.control && Math.hypot(tc.to[0] - tc.from[0], tc.to[1] - tc.from[1]) > 0.05;
         // ball paths are drawn beside the ball, not under it: above for sideways moves, outside for forward/back moves
@@ -1320,7 +1401,9 @@
         let off = Math.abs(dx) >= Math.abs(dy) ? [0, -0.85 - 0.3 * (i % 2)] : [(tc.from[0] >= 0 ? 1 : -1) * (0.85 + 0.3 * (i % 2)), 0];
         if (tc.kind === 'kick') off = [-0.62, 0];
         let from, to, labelAt;
-        if (moves) {
+        if (tc.part === 'over') {
+          labelAt = [tc.from[0], tc.from[1] - 1.5];
+        } else if (moves) {
           from = [tc.from[0] + off[0], tc.from[1] + off[1]]; to = [tc.to[0] + off[0], tc.to[1] + off[1]];
           if (tc.kind === 'kick') { from[1] -= 0.55; to[1] += 0.3; }
           soloArrow(ctx, from, to, prog, alpha, footColor(tc.foot), 0);
@@ -1329,8 +1412,9 @@
             : [(from[0] + to[0]) / 2 + off[0] * 0.35, (from[1] + to[1]) / 2 + off[1] * 0.35];
         } else {
           // ball stays (or is cushioned): arrow from the foot to where it touches the ball
-          const c = tc.control && tc.part === 'inside' ? squareContact(tc.foot) : contact(tc.foot, tc.part), h = [step.home[tc.foot][0] + (tc.sh0 || 0), step.home[tc.foot][1]];
+          const c = tc.control && tc.part === 'inside' ? squareContact(tc.foot) : contact(tc.foot, tc.part), h = [step.home[tc.foot][0] + tc.sh0[0], step.home[tc.foot][1] + tc.sh0[1]];
           from = [h[0], h[1] - 0.7]; to = [tc.from[0] + c.off[0] * 0.6, tc.from[1] + c.off[1] * 0.5 + 0.1];
+          if (tc.fake) to = [tc.from[0] + c.off[0] * 0.6, Math.max(tc.from[1] + 0.6, Math.min(h[1] - 0.95, tc.from[1] + c.off[1] * 0.5 + 0.1))];
           soloArrow(ctx, from, to, prog, alpha, footColor(tc.foot), 0);
           labelAt = [h[0] + (tc.foot === 'L' ? -1.15 : 1.15), h[1] - 0.2];
           if (tc.control) labelAt = [h[0] + (tc.foot === 'L' ? -1.5 : 1.5), h[1] + 0.4];
@@ -1353,7 +1437,7 @@
     }
     // feet (behind) then ball; a sole touch draws the foot on top of the ball
     const order = ['L', 'R'];
-    const onTop = st.active && st.active.part === 'sole' ? st.active.foot : null;
+    const onTop = st.active && (st.active.part === 'sole' || st.active.part === 'over') ? st.active.foot : null;
     order.filter(f => f !== onTop).forEach(f => drawFoot(ctx, f, st.feet[f], st.active && st.active.foot === f ? st.active : null));
     drawSoloBall(ctx, st.ball);
     if (onTop) {
@@ -1368,10 +1452,11 @@
         const label = st.active.name || `${st.active.foot === 'L' ? 'LEFT' : 'RIGHT'} ${PART_NAME[st.active.part] || st.active.part.toUpperCase()}`;
         ctx.save(); ctx.font = `800 22px ${FONT}`;
         const w = ctx.measureText(label).width + 30;
-        roundRect(ctx, cx - w / 2, PITCH.y + PITCH.h - 64, w, 40, 20); ctx.fillStyle = footColor(st.active.foot); ctx.fill();
+        roundRect(ctx, cx - w / 2, PITCH.y + PITCH.h - 64, w, 40, 20); ctx.fillStyle = st.active.foot ? footColor(st.active.foot) : C.accent; ctx.fill();
         ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, cx, PITCH.y + PITCH.h - 43);
         ctx.restore();
       }
+      if (cp.clip.counter !== 'none') {
       ctx.save();
       ctx.textAlign = 'right'; ctx.fillStyle = C.forest || '#16351f';
       ctx.font = `800 64px ${FONT}`; ctx.fillStyle = 'rgba(22,53,31,0.85)';
@@ -1380,6 +1465,7 @@
       ctx.font = `700 14px ${FONT}`; ctx.fillStyle = 'rgba(22,53,31,0.55)';
       ctx.fillText(passes ? 'PASSES' : 'TOUCHES', PITCH.x + PITCH.w - 36, PITCH.y + (cp.clip.wall ? 164 : 110));
       ctx.restore();
+      }
     }
   }
 
