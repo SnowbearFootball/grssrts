@@ -38,7 +38,7 @@ window.SESSIONS.push({
 
   keywords: [
     { word: 'Sole', meaning: 'The bottom of your foot. Good for rolling and stopping the ball.' },
-    { word: 'Inside', meaning: 'The inside of your foot, by your big toe.' },
+    { word: 'Inside', meaning: 'The inside of your foot, by the arch.' },
     { word: 'Laces', meaning: 'The top of your foot, where your laces are.' },
     { word: 'Toe tap', meaning: 'Touching the top of the ball with the bottom of your toes, left then right.' },
     { word: 'Tic-tac', meaning: 'Passing the ball between your feet with the insides, quickly.' },
