@@ -184,6 +184,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   attack the goal furthest from them; play till the ball is dead (goal or off the pitch), then the coach restarts. 4 clips: Six, Then Break Out;
   Break Out the Other Way; Win It, Find the Striker; Recover and Go Again (ends with a shot wide: ball dead, reset). Engine: an `edges` line can
   carry a `label` (e.g. 'OFFSIDE LINE', `labelAt` fraction along it).
+- 1 v 1 Moves (Home Ground Juniors: step-over, drag-back, Cruyff turn, feet view) was tried on branch `draft/one-v-one-moves` (never merged; it also has solo-engine extras: step-over, fake, feet follow, half turn). Owner: "not great, detail is lacking", left for now. Still on the Coming soon list.
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
