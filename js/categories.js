@@ -64,7 +64,7 @@ window.AREAS = [
       { id: 'juniors', name: 'Juniors', ages: 'U9 and up', blurb: 'Solo drills to sharpen your skills: first touch, turns, passing and shooting, with a clip for each.' },
     ],
     icon: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="15" r="2.5"/>',
-    plans: ['Wall passes: both feet', 'Ball mastery 2: drag-backs and turns', 'First touch away from pressure',
+    plans: ['Ball mastery 2: drag-backs and turns', 'First touch away from pressure',
       'Shooting at a target', '1 v 1 moves: step-over, drag-back, Cruyff turn', 'Keepy-uppy challenges'] },
   { id: 'join', name: 'Join', tag: 'Free sign-up',
     blurb: 'Join the GRSS | RTS squad: new sessions in your inbox, and your own sessions animated.',
