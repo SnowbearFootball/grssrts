@@ -131,7 +131,7 @@
         plain: true, goals: [],
         areas: [{ x: AREA.x, y: AREA.y, w: AREA.w, h: AREA.h, fill: 'rgba(240,205,110,0.10)' }],
         miniGoals: [{ at: GOAL, angle: 0 }],
-        teamColors: { a: G }, playerScale: 1.25,
+        teamColors: { a: G }, playerScale: 1.25, facing: { a: -1, d: 1 }, tagPlace: 'swap',   // attackers go up the screen: ball in front, labels below
         players: [
           { id: 'A', team: 'a', x: 50, y: 64 }, { id: 'D', team: 'd', x: 50, y: 20 },
           { id: 'A2', team: 'a', x: 37, y: 67, ball: true },

@@ -2306,7 +2306,7 @@
     Object.keys(tags).forEach(id => {
       const p = playerPos(step, id, u);
       const kept = prevTags[id] === tags[id];   // with tagFlash, an unchanged label stays put instead of fading in again
-      drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, clip.tagPlace === 'auto' ? p[1] < 10 : cp.team[id] === 'd');
+      drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, clip.tagPlace === 'auto' ? p[1] < 10 : clip.tagPlace === 'swap' ? cp.team[id] === 'a' : cp.team[id] === 'd');
     });
 
     }   // end of the pitch scene
