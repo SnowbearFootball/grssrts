@@ -20,6 +20,7 @@ players are circles (green = attackers, blue = defenders), each step shows the
 | 5 v 2 Transfer Rondo (attacking, U14+) | One clip: keep it, transfer (wide / direct), defenders win it |
 | Set Position & Shot-Stopping (goalkeeping, U6+) | 1. Get Set · 2. Move With the Ball (3 servers) · 3. Save, Get Up, Set Again |
 | Ball Mastery: The Basics (Home Ground, solo, U6+) | 1. Toe Taps · 2. Sole Rolls · 3. Tic-Tacs · 4. Pull-Push |
+| Inside, Outside (Home Ground, solo, Minis and Juniors, U6+) | 1. Inside, Outside (30 seconds right, left, alternate) |
 | Long Range Shooting: Move Onto It (attacking, U14+) | 1. Move It, Then Shoot · 2. Play Under Pressure · 3. Two Touch, First Time |
 | Long Range Shooting: Up, Back, Shot (attacking, U14+) | Idea 1: Follow Your Pass · Idea 2: Third-Player Run · Progression: Up, Back, Shot |
 | Rotation of Positions (attacking, tactical, U14+) | 1. Drop Between the CBs · 2. Drop Between CB and FB · 3. Press Wins It · 4. Rotation With Wingers (9 v 5) |
@@ -124,6 +125,8 @@ Units are ball widths: x left − / right +, y up the screen − / towards the p
 Optional: `ball: [x, y]` to place the ball, `feet: { L: [x, y], R: [x, y] }` for where the feet rest, `speed` (1 = 0.7s a touch).
 The arrows, labels ("1. RIGHT SOLE"), touch counter and the highlighted part of the foot are drawn automatically.
 See `drills/ball-mastery.js`.
+A step can have `labels: false` to hide the numbered labels on long patterns (the live label under the feet still names each touch).
+A session with `minis: true` and `juniors: true` is listed in both Minis and Juniors: Grass and Roots show when it's opened from Minis, the plain feet view from Juniors (see `drills/inside-outside.js`).
 
 ## Adding a new session
 

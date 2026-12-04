@@ -1257,7 +1257,8 @@
         while (placed.some(q => Math.abs(q[0] - labelAt[0]) < 1.7 && Math.abs(q[1] - labelAt[1]) < 0.3)) labelAt = [labelAt[0], labelAt[1] + 0.32];
         placed.push(labelAt);
         // which foot and which part
-        if (prog > 0 && alpha > 0.5 && phase !== 'move') {
+        // labels: false on a step hides these labels (long patterns); the live label under the feet still shows each touch
+        if (prog > 0 && alpha > 0.5 && phase !== 'move' && step.def.labels !== false) {
           const [lx, ly] = soloPx(labelAt);
           ctx.save(); ctx.globalAlpha = Math.min(1, prog * 2);
           const label = `${i + 1}. ${tc.foot === 'L' ? 'LEFT' : 'RIGHT'} ${PART_NAME[tc.part] || tc.part.toUpperCase()}`;
