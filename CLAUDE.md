@@ -174,6 +174,14 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   the lane on the far side (swap ends), slow down between the red end cones (decelerate line). 4 clips: Weave, Meet, Sprint; Add a Ball (winner picks
   two: medicine-ball toss, throw-in lunge, one-leg stand); Dribble and Drive (longer touches); Dribble, Skill, Drive (shoulder drop, step over,
   stop-start, inside-outside). Real time = the next go the other way (green and blue swap roles).
+  5 v 4 + 1 Breakout Rondo (attacking, Rondo, U14+, owner's own plan; id `breakout-rondo`): end to end (owner moved the goals: goal + keeper each end,
+  38 m long), 11 m square in the middle, dashed OFFSIDE LINE each end 21 m apart (owner replaced the bigger square: strikers stay inside it so they
+  can't wander far from the recovering defenders). 5 reds + the +1 keep it 6 v 2 against 2 blues; a blue striker at each end (owner dropped the
+  third outside blue). The +1 plays for whoever has the ball. 6 passes (owner's rule, kept), then break out to EITHER goal: where's the space,
+  where's the overload; isolate a defender. Blues win it = play to either striker. Game like: everyone gets back and helps; reds win it back =
+  attack the goal furthest from them; play till the ball is dead (goal or off the pitch), then the coach restarts. 4 clips: Six, Then Break Out;
+  Break Out the Other Way; Win It, Find the Striker; Recover and Go Again (ends with a shot wide: ball dead, reset). Engine: an `edges` line can
+  carry a `label` (e.g. 'OFFSIDE LINE', `labelAt` fraction along it).
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
