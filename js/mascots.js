@@ -39,7 +39,7 @@
     const out = [];
     (cp.steps || []).forEach(st => {
       const m0 = st.start + st.phases.stepIn + st.phases.arrows + st.phases.read;
-      (st.seq || []).forEach((tc, i) => out.push({ t: m0 + i * st.td, td: st.td, foot: tc.foot }));
+      (st.seq || []).forEach((tc, i) => { if (tc.foot) out.push({ t: m0 + (tc.t0 != null ? tc.t0 : i * st.td), td: tc.dur || st.td, foot: tc.foot }); });
     });
     return (cp.__touches = out);
   }
