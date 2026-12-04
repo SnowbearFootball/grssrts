@@ -1,5 +1,5 @@
 /*
- * SOLO SESSION (DRAFT): Keepy-Up Challenge (Home Ground: Juniors)
+ * SOLO SESSION: Keepy-Up Challenge (Home Ground: Juniors)
  * Owner's plan for the older ones: as many as possible freestyle; as many as you can alternating feet; Magic 7.
  * Magic 7 (owner): foot, foot, thigh, thigh, shoulder, shoulder, head: one right and one left of each (either order), 7 different body parts.
  * The Minis levels (Drop, Kick, Catch; Two Kicks, Catch; Kick, Bounce, Kick) are in drills/keepy-ups-first-steps.js.
@@ -7,7 +7,6 @@
 window.SESSIONS = window.SESSIONS || [];
 window.SESSIONS.push({
   id: 'keepy-ups-challenge',
-  draft: true,
   topics: ['Warm-ups'],
   title: 'Keepy-Up Challenge',
   subtitle: 'Solo practice',

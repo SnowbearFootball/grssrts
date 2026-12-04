@@ -1,5 +1,5 @@
 /*
- * SOLO SESSION (DRAFT): Keepy-Ups: First Steps (Home Ground: Minis only)
+ * SOLO SESSION: Keepy-Ups: First Steps (Home Ground: Minis only)
  * Owner's plan: Minis levels 1, 2, 3: Drop, Kick, Catch; Two Kicks, Catch; Kick, Bounce, Kick. Targets 5, 10, 25, 50.
  * The older ones' challenges (freestyle, alternate feet, Magic 7) are in drills/keepy-ups-challenge.js (Juniors only).
  * Juggle clip format (kind: 'juggle'): a player from the front; pattern tokens hands / ground / RF LF RT LT RS LS H. See README.
@@ -7,7 +7,6 @@
 window.SESSIONS = window.SESSIONS || [];
 window.SESSIONS.push({
   id: 'keepy-ups-first-steps',
-  draft: true,
   topics: ['Warm-ups'],
   title: 'Keepy-Ups: First Steps',
   subtitle: 'Solo practice',
