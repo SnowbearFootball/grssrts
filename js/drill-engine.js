@@ -1174,6 +1174,7 @@
     st.count = 1;
     st.total = tc.n;
     st.passes = step.seq.slice(0, i + 1).filter(e => e.kind === 'kick').length;
+    st.touch = { foot: tc.foot, part: tc.part, k, kind: tc.kind, fake: !!tc.fake, control: !!tc.control };
     if (tc.kind === 'rebound') {
       // the ball comes back off the wall; the feet shuffle across if it is off line
       st.ball = lerpP(tc.from, tc.to, EASE.out(k));
@@ -2208,5 +2209,14 @@
 
   // Override colours, e.g. DrillEngine.setTheme({ accent: '#22c55e', attack: '#f59e0b' })
   const setTheme = theme => Object.assign(C, theme);
-  global.DrillEngine = { DrillPlayer, compile, setTheme, WIDTH: W, HEIGHT: H };
+  // a feet-view (solo) clip at time t: ball and feet in feet-view units, the active touch (for Roots in the Minis panel)
+  function soloAt(cp, t) {
+    if (!cp || !cp.solo || cp.juggle) return null;
+    const L = locate(cp, t);
+    if (!L.step) return null;
+    const st = soloState(L.step, L.phase, L.pk);
+    return { ball: st.ball, feet: st.feet, active: st.active, touch: st.touch || null, home: L.step.home, phase: L.phase };
+  }
+
+  global.DrillEngine = { DrillPlayer, compile, setTheme, soloAt, WIDTH: W, HEIGHT: H };
 })(typeof window !== 'undefined' ? window : globalThis);

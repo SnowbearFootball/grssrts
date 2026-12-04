@@ -197,6 +197,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
 - Say "Grass and Roots" (real words); the characters carry GRSS / RTS on their kit.
 - Shown on a light panel (`#eef0f2`) with a green border, an orange divider, beside the feet view. Dark boots on light.
 - Code: `js/mascots.js` (drawings + sync to solo clips). Coach lines per clip in `coach: { intro, steps, outro }`.
+- Roots DEMONSTRATES each feet-view move in the panel (owner's idea): ball and feet follow the feet view (same sides as the feet view), and Roots uses the right part (sole on top of the ball, inside / outside on its side), lit up. Owner: be accurate. Code: `demo()` in `js/mascots.js`, `DrillEngine.soloAt`.
 - Minis videos: `tools/render-minis.js` (frame in `tools/minis-frame.html`) writes each clip's `minisVideo`.
 - Rejected along the way: animal players (fox, dog, hedgehog etc.), a cone (looked like Wizbit; hair never sat right),
   black panels or a panel in the middle of the forehead, seams across the face, hair floating above the ball.
