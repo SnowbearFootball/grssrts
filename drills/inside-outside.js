@@ -16,7 +16,7 @@ window.SESSIONS.push({
   category: 'home-ground',
   squad: [1, 1],
   thumb: 'assets/thumbs/inside-outside.jpg',
-  summary: 'One foot does the work: the inside takes the ball across, the outside brings it back. Right foot, left foot, then swap.',
+  summary: 'One foot does the work: the inside takes the ball across, the outside brings it back. Start with one foot, then work up to alternating feet.',
   keyPhrase: 'Inside, outside, same foot',
   ages: { from: 9 },
 
@@ -45,7 +45,7 @@ window.SESSIONS.push({
     setup: [
       'Do 30 seconds on your right foot, then rest for 30 seconds.',
       'Then 30 seconds on your left foot.',
-      'Then swap feet: inside, outside, across to the other foot.',
+      'Then alternate feet: inside, outside, across to the other foot.',
       'Start slow. Only go faster when it feels easy.',
       'Count your touches in 30 seconds and try to beat it next time.',
     ],
@@ -83,20 +83,20 @@ window.SESSIONS.push({
           touches: ['L inside to 0.3,0.8', 'L outside to -0.7,0.8'], reps: 3, speed: 0.75,
         },
         {
-          title: 'SWAP FEET',
-          text: ['Inside, outside, then the *inside* passes it across.', 'The other foot does the same.'],
+          title: 'ALTERNATE FEET',
+          text: ['Now *alternate feet*.', 'Inside, outside, then the *inside* passes it across.', 'The other foot does the same.'],
           ball: [0.7, 0.8],
           touches: ['R inside to -0.3,0.8', 'R outside to 0.7,0.8', 'R inside to -0.7,0.8', 'L inside to 0.3,0.8', 'L outside to -0.7,0.8', 'L inside to 0.7,0.8'],
           reps: 2, speed: 0.9, labels: false,
         },
         {
-          title: 'FASTER, HEAD UP',
-          text: ['Keep it going, *faster*.', 'Small touches. Try to *look up*.'],
+          title: 'ALTERNATE, FASTER',
+          text: ['Keep alternating, *faster*.', 'Small touches. Try to *look up*.'],
           touches: ['R inside to -0.3,0.8', 'R outside to 0.7,0.8', 'R inside to -0.7,0.8', 'L inside to 0.3,0.8', 'L outside to -0.7,0.8', 'L inside to 0.7,0.8'],
           reps: 3, speed: 1.6, labels: false,
         },
       ],
-      summary: ['*Inside* (big toe) across.', '*Outside* (little toe) back.', 'Same foot, small touches. *Both feet*.'],
+      summary: ['*Inside* (big toe) across.', '*Outside* (little toe) back.', 'One foot first, then *alternate feet*.'],
     },
   ],
 });
