@@ -1,5 +1,6 @@
 /*
- * SOLO SESSION (DRAFT): Inside, Outside (Home Ground: Juniors, U9+)
+ * SOLO SESSION (DRAFT): Inside, Outside (Home Ground: in both Minis and Juniors)
+ * minis: true + juniors: true = listed on both pages; Grass and Roots only show when opened from Minis.
  *
  * One clip: the same foot touches the ball across with the inside (big toe), then back out with the outside (little toe).
  * Solo clip format: see drills/ball-mastery.js. Units are ball widths; x left − / right +, y towards the player +.
@@ -18,7 +19,9 @@ window.SESSIONS.push({
   thumb: 'assets/thumbs/inside-outside.jpg',
   summary: 'One foot does the work: the inside takes the ball across, the outside brings it back. 30 seconds right foot, 30 seconds left foot, 30 seconds alternating.',
   keyPhrase: 'Inside, outside, same foot',
-  ages: { from: 9 },
+  ages: { from: 6 },
+  minis: true,     // Minis version with Grass and Roots
+  juniors: true,   // also listed in Juniors (plain feet view)
 
   cards: [
     {
@@ -63,6 +66,12 @@ window.SESSIONS.push({
       id: 'inside-outside',
       kind: 'solo',
       video: 'videos/inside-outside-1-inside-outside.mp4',
+      minisVideo: 'videos/inside-outside-1-inside-outside-minis.mp4',
+      coach: {
+        intro: ['Inside, outside, Roots!', 'Same foot does both'],
+        steps: [['Right foot, 30 seconds.', 'Big toe across, little toe back'], ['Now your left foot.', 'Inside, outside'], ['Alternate feet!', 'Pass it across, other foot goes']],
+        outro: ['Brilliant, Roots!', '1 minute 30, every day'],
+      },
       kicker: 'Ball mastery',
       title: 'Inside, Outside',
       tagline: 'Same foot: inside across, outside back.',

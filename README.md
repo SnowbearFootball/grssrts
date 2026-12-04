@@ -124,6 +124,8 @@ Units are ball widths: x left − / right +, y up the screen − / towards the p
 Optional: `ball: [x, y]` to place the ball, `feet: { L: [x, y], R: [x, y] }` for where the feet rest, `speed` (1 = 0.7s a touch).
 The arrows, labels ("1. RIGHT SOLE"), touch counter and the highlighted part of the foot are drawn automatically.
 See `drills/ball-mastery.js`.
+A step can have `labels: false` to hide the numbered labels on long patterns (the live label under the feet still names each touch).
+A session with `minis: true` and `juniors: true` is listed in both Minis and Juniors: Grass and Roots show when it's opened from Minis, the plain feet view from Juniors (see `drills/inside-outside.js`).
 
 ## Adding a new session
 
