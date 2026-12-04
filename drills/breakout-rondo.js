@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): 5 v 4 + 1 Breakout Rondo (Attacking · rondo into a counter-attack)
- * From the owner's own plan (U14+). draft: true keeps it off the site until approved (index.html?drafts#breakout-rondo).
+ * SESSION: 5 v 4 + 1 Breakout Rondo (Attacking · rondo into a counter-attack)
+ * From the owner's own plan (U14+).
  *
  * 38 m area, goal + keeper each end (end to end, like a normal game). An 11 m square in the middle and a dashed offside line 21 m apart.
  * Reds (5) + the yellow +1 keep it 6 v 2 against two blues in the square; a blue striker waits at each end.
@@ -333,7 +333,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'breakout-rondo',
-    draft: true,
     title: '5 v 4 + 1 Breakout Rondo',
     subtitle: 'Keep it, then break out and score',
     type: 'Rondo',
