@@ -62,6 +62,7 @@ window.SESSIONS.push({
     {
       id: 'drop-kick-catch',
       kind: 'juggle',
+      roots: true,
       video: 'videos/keepy-ups-first-steps-1-drop-kick-catch.mp4',
       minisVideo: 'videos/keepy-ups-first-steps-1-drop-kick-catch-minis.mp4',
       coach: {
@@ -85,6 +86,7 @@ window.SESSIONS.push({
     {
       id: 'two-kicks-catch',
       kind: 'juggle',
+      roots: true,
       video: 'videos/keepy-ups-first-steps-2-two-kicks-catch.mp4',
       minisVideo: 'videos/keepy-ups-first-steps-2-two-kicks-catch-minis.mp4',
       coach: {
@@ -107,6 +109,7 @@ window.SESSIONS.push({
     {
       id: 'kick-bounce-kick',
       kind: 'juggle',
+      roots: true,
       video: 'videos/keepy-ups-first-steps-3-kick-bounce-kick.mp4',
       minisVideo: 'videos/keepy-ups-first-steps-3-kick-bounce-kick-minis.mp4',
       coach: {

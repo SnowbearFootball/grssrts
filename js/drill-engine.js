@@ -1403,10 +1403,16 @@
     H: { name: 'HEAD', short: 'HEAD', side: null, h: 492, x: 16 },
     hands: { name: 'HANDS', short: 'DROP', side: null, h: 262, x: 40 }, ground: { name: 'BOUNCE', short: 'BOUNCE', side: null, h: 24, x: 70 },
   };
+  // Roots (Minis): a smaller body, so the ball meets the foot and hands lower and further forward. clip.roots = true.
+  const JPART_ROOTS = Object.assign({}, JPART, {
+    RF: Object.assign({}, JPART.RF, { h: 100, x: 100 }), LF: Object.assign({}, JPART.LF, { h: 100, x: 100 }),
+    hands: Object.assign({}, JPART.hands, { h: 160, x: 150 }), ground: Object.assign({}, JPART.ground, { h: 24, x: 120 }),
+  });
   const jColor = side => (side === 'L' ? C.defend : side === 'R' ? C.attack : C.accent);
   const jPt = (x, h) => [JG.cx + x * JG.S, JG.gy - h * JG.S];
 
   function compileJuggle(clip) {
+    const JP = clip.roots ? JPART_ROOTS : JPART;
     const timing = Object.assign({}, DEFAULT_TIMING, { arrows: 1.6, read: 1.0, hold: 1.4 }, clip.timing || {});
     let t = timing.intro;
     const steps = clip.steps.map((def, index) => {
@@ -1419,9 +1425,9 @@
       const ev = [];
       let tt = 0, n = 0;
       toks.forEach((tok, i) => {
-        const P = JPART[tok];
+        const P = JP[tok];
         if (i > 0) {
-          const prev = ev[ev.length - 1], A = JPART[prev.tok];
+          const prev = ev[ev.length - 1], A = JP[prev.tok];
           if (prev.tok === 'hands' && tok === 'hands') { prev.hold = (prev.hold || 0) + 0.45 / sp; tt += 0.45 / sp; }
           else {
             const h1 = A.h, h2 = P.h;
@@ -1445,7 +1451,7 @@
       def.pattern.forEach((p, i) => { if (p === 'hands') chips.push(i === 0 ? 'DROP' : 'CATCH'); else chips.push(JPART[p].short); });
       const phases = { stepIn: d.stepIn, arrows: def.chips === false ? 0 : d.arrows, read: d.read, move, hold: d.hold };
       const total = phases.stepIn + phases.arrows + phases.read + phases.move + phases.hold;
-      const step = { def, index, start: t, total, phases, ev, seq, chips, td: 0.4, patLen: def.pattern.length };
+      const step = { def, index, start: t, total, phases, ev, seq, chips, td: 0.4, patLen: def.pattern.length, parts: JP };
       t += total;
       return step;
     });
@@ -1455,6 +1461,7 @@
 
   // where the ball is (height above the ground, x offset) at time mt into the move
   function juggleBall(step, mt) {
+    const JPART = step.parts;
     const ev = step.ev;
     if (!ev.length) return { x: 0, h: JPART.hands.h, held: true };
     if (mt <= ev[0].t) return { x: JPART[ev[0].tok].x, h: JPART[ev[0].tok].h, held: ev[0].tok === 'hands' };
@@ -1488,6 +1495,95 @@
     return act;
   }
 
+
+  // Roots (the Minis player) side on, doing keepy-ups: cream ball body with green panels, orange hair, big eyes on the ball,
+  // short legs with dark boots (laces light up on a touch), arms that come forward to drop and catch.
+  function drawRootsJuggler(ctx, act, ball) {
+    const S = JG.S, P = (x, h) => jPt(x, h), ink = '#16351f', cream = '#f2e6cd', glow = '#f8c3a6';
+    const R = 100, body = [0, 205];
+    const hold = act.hands || 0;
+    const stroke2 = (pts, w, col, fill) => {
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); pts.forEach((q, i) => { const r = P(q[0], q[1]); i ? ctx.lineTo(r[0], r[1]) : ctx.moveTo(r[0], r[1]); });
+      ctx.strokeStyle = col; ctx.lineWidth = (w + 7) * S; ctx.stroke(); ctx.strokeStyle = fill; ctx.lineWidth = w * S; ctx.stroke(); ctx.restore();
+    };
+    const leg = (side, far) => {
+      const f = act[side + 'F'] || 0, th = f * 0.9, L = 92;
+      const hip = [far ? -12 : 12, 122];
+      const foot = [hip[0] + L * Math.sin(th), hip[1] - L * Math.cos(th)];
+      const knee = [(hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2];
+      ctx.save(); if (far) ctx.globalAlpha = 0.92;
+      stroke2([hip, knee], 24, ink, cream);
+      stroke2([knee, foot], 24, ink, '#d9622b');
+      // boot: flat, toes pointed a little down; laces on top light up on a touch
+      const heel = [foot[0] - 10, foot[1] + 2], toe = [foot[0] + 36, foot[1] - 5 * f];
+      ctx.lineCap = 'round';
+      const a = P(heel[0], heel[1]), b = P(toe[0], toe[1]);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      ctx.strokeStyle = jColor(side); ctx.lineWidth = 30 * S; ctx.stroke();
+      ctx.strokeStyle = f > 0.55 ? glow : ink; ctx.lineWidth = 23 * S; ctx.stroke();
+      ctx.restore();
+    };
+    const arm = (side, far) => {
+      const sh = far ? [-36, 158] : [50, 146];
+      const idle = far ? [-70, 98] : [74, 92];
+      const held = far ? [ball.x + 16, ball.h - 6] : [ball.x - 10, ball.h - 26];
+      const hand = [lerp(idle[0], held[0], hold), lerp(idle[1], held[1], hold)];
+      const elbow = [lerp(sh[0], hand[0], 0.5) + (far ? -6 : 8), lerp(sh[1], hand[1], 0.5) - 14];
+      stroke2([sh, elbow, hand], 18, ink, cream);
+      const hp = P(hand[0], hand[1]);
+      ctx.beginPath(); ctx.arc(hp[0], hp[1], 12 * S, 0, Math.PI * 2); ctx.fillStyle = cream; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.stroke();
+    };
+    // shadow
+    const g0 = P(0, 0);
+    ctx.save(); ctx.beginPath(); ctx.ellipse(g0[0] + 10, g0[1] + 4, 80 * S, 9, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fill(); ctx.restore();
+    leg('L', true); arm('L', true);
+    // the body: a cream ball with green panels
+    const c = P(body[0], body[1]), r = R * S;
+    ctx.save();
+    const grd = ctx.createRadialGradient(c[0] - r * 0.25, c[1] - r * 0.35, r * 0.1, c[0], c[1], r);
+    grd.addColorStop(0, '#fffaf0'); grd.addColorStop(0.7, cream); grd.addColorStop(1, '#d8c7a3');
+    ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, Math.PI * 2); ctx.fillStyle = grd; ctx.fill();
+    ctx.clip();
+    const panel = (px, py, sz, rot) => {
+      ctx.save(); ctx.translate(c[0] + px * S, c[1] - py * S); ctx.rotate(rot); ctx.beginPath();
+      for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * sz * S, Math.sin(a) * sz * S); }
+      ctx.closePath(); ctx.fillStyle = '#2fa86a'; ctx.fill(); ctx.restore();
+    };
+    panel(-62, 40, 26, 0.3); panel(-80, -40, 24, -0.2); panel(-20, -78, 22, 0.5); panel(70, -62, 22, 0.1); panel(-30, 86, 18, 0.2);
+    ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, Math.PI * 2); ctx.lineWidth = 20 * S; ctx.strokeStyle = 'rgba(0,0,0,0.07)'; ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, Math.PI * 2); ctx.lineWidth = 4; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(c[0] - r * 0.35, c[1] - r * 0.55, 24 * S, 11 * S, -0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fill();
+    // orange spiky hair on top
+    const hx = c[0] - 8 * S, hy = c[1] - r * 0.9;
+    ctx.beginPath(); ctx.moveTo(hx - 52 * S, hy + 14 * S);
+    const spikes = [[-44, -26], [-32, -6], [-22, -40], [-10, -10], [2, -46], [14, -10], [26, -38], [36, -6], [50, -24], [54, 12]];
+    spikes.forEach(([dx, dy]) => ctx.lineTo(hx + dx * S, hy + dy * S));
+    ctx.quadraticCurveTo(hx, hy + 30 * S, hx - 52 * S, hy + 14 * S); ctx.closePath();
+    const hg = ctx.createLinearGradient(0, hy - 46 * S, 0, hy + 20 * S); hg.addColorStop(0, '#f6a26f'); hg.addColorStop(1, '#d9622b');
+    ctx.fillStyle = hg; ctx.fill();
+    // eyes (three-quarter view, looking at the ball), cheek, smile
+    const bp = P(ball.x, ball.h);
+    [[22, 230, 15, 0.85], [62, 228, 17, 1]].forEach(([ex, eh, er, k]) => {
+      const e = P(ex, eh);
+      ctx.beginPath(); ctx.ellipse(e[0], e[1], er * 0.85 * S * 1.4 * k, er * S * 1.4 * k, 0, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(22,53,31,0.35)'; ctx.stroke();
+      const ang = Math.atan2(bp[1] - e[1], bp[0] - e[0]), d = 6 * S * k;
+      ctx.beginPath(); ctx.arc(e[0] + Math.cos(ang) * d, e[1] + Math.sin(ang) * d, 9 * S * k, 0, Math.PI * 2); ctx.fillStyle = '#2fa86a'; ctx.fill();
+      ctx.beginPath(); ctx.arc(e[0] + Math.cos(ang) * d, e[1] + Math.sin(ang) * d, 4.5 * S * k, 0, Math.PI * 2); ctx.fillStyle = '#123d24'; ctx.fill();
+      ctx.beginPath(); ctx.arc(e[0] + Math.cos(ang) * d - 3 * S, e[1] + Math.sin(ang) * d - 3 * S, 2.4 * S, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    });
+    const ch = P(80, 196); ctx.beginPath(); ctx.ellipse(ch[0], ch[1], 11 * S, 6 * S, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(242,140,106,0.5)'; ctx.fill();
+    const m = P(52, 192); ctx.beginPath(); ctx.moveTo(m[0] - 14 * S, m[1]); ctx.quadraticCurveTo(m[0], m[1] + 16 * S, m[0] + 16 * S, m[1] - 3 * S); ctx.quadraticCurveTo(m[0], m[1] + 5 * S, m[0] - 14 * S, m[1]); ctx.fillStyle = '#8c2f17'; ctx.fill();
+    // GRSS RTS badge
+    const bd = P(44, 140); ctx.beginPath(); ctx.arc(bd[0], bd[1], 19 * S, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#d9622b'; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(8 * S + 1)}px ${FONT}`;
+    ctx.fillStyle = cream; ctx.fillText('GRSS', bd[0], bd[1] - 4 * S); ctx.fillStyle = '#d9622b'; ctx.fillText('RTS', bd[0], bd[1] + 6 * S);
+    ctx.restore();
+    leg('R', false); arm('R', false);
+  }
+
   function drawJuggleScene(ctx, cp, step, phase, pk) {
     const S = JG.S, cx = JG.cx, gy = JG.gy;
     const mt = phase === 'move' ? pk * step.phases.move : phase === 'hold' || phase === 'outro' ? step.phases.move : 0;
@@ -1505,6 +1601,8 @@
     ctx.beginPath(); ctx.ellipse(cx + ball.x * S, gy + 4, JG.br * bs * 1.1, 5 * bs, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fill();
     ctx.restore();
 
+    if (cp.clip.roots) drawRootsJuggler(ctx, act, ball);
+    else {
     // body pose
     const glow = '#f8c3a6', skin = '#ffffff', kit = C.forest || '#16351f';
     const leg = side => {
@@ -1580,6 +1678,7 @@
     ctx.fillStyle = kit; ctx.beginPath(); ctx.arc(20 * S + Math.cos(ang) * 4, -4 * S + Math.sin(ang) * 4, 4.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
+    }
     // a faint trail behind the ball while it moves
     if (phase === 'move') {
       ctx.save();
