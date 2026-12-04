@@ -109,6 +109,7 @@
   function compile(clip) {
     if (clip.kind === 'solo') return compileSolo(clip);
     if (clip.kind === 'juggle') return compileJuggle(clip);
+    if (clip.kind === 'skill') return compileSkill(clip);
     setPlayerScale(clip.playerScale);
     const timing = Object.assign({}, DEFAULT_TIMING, clip.timing || {});
     const team = {};
@@ -855,9 +856,9 @@
     // legend (right)
     x = 1240;
     ctx.font = `500 15px ${FONT}`;
-    const items = clip.kind === 'juggle' ? [
-      { label: 'Right side', draw: (lx) => legendDot(ctx, lx + 10, 46, C.attack) },
-      { label: 'Left side', draw: (lx) => legendDot(ctx, lx + 10, 46, C.defend) },
+    const items = (clip.kind === 'juggle' || clip.kind === 'skill') ? [
+      { label: clip.kind === 'skill' ? 'Right foot' : 'Right side', draw: (lx) => legendDot(ctx, lx + 10, 46, C.attack) },
+      { label: clip.kind === 'skill' ? 'Left foot' : 'Left side', draw: (lx) => legendDot(ctx, lx + 10, 46, C.defend) },
     ] : clip.kind === 'solo' ? [
       { label: 'Ball', draw: (lx) => drawArrowPx(ctx, lx, 46, lx + 34, 46, { color: C.accent, width: 3, dash: [9, 7], head: 13 }) },
       { label: 'Right foot', draw: (lx) => legendDot(ctx, lx + 10, 46, C.attack) },
@@ -1585,6 +1586,202 @@
     leg('R', false); arm('R', false);
   }
 
+
+  // ---------- skill clips: one player, front on, doing a move (kind: 'skill') ----------
+  // Each step has keys: poses in the player's own terms (px = towards the player's RIGHT, z = forward towards us, metres).
+  //   { dur, hold, label, glow: { foot: 'L'|'R', part: 'inside'|'outside'|'sole'|'laces' },
+  //     R: [px, z, lift], L: [px, z, lift], Ryaw, Lyaw (toe turn, + = towards the player's right),
+  //     hip: [px, z], lean (shoulders over, + = right), drop (+ = right shoulder lower), ball: [px, z],
+  //     via: { R: [px, z, lift], L: [...], ball: [px, z] } (curve through a point, e.g. over the ball) }
+  // The player faces us, so their right foot is on the left of the picture (labels and colours say which foot).
+  const SK = { F: 900, cy: 345, cam: [0, 1.75, 3.3], tilt: 0.28, ballR: 0.11 };
+  function compileSkill(clip) {
+    const timing = Object.assign({}, DEFAULT_TIMING, { arrows: 0, read: 1.4, hold: 1.4 }, clip.timing || {});
+    let t = timing.intro;
+    const base = { R: [0.14, 0, 0], L: [-0.14, 0, 0], Ryaw: 0, Lyaw: 0, hip: [0, 0], lean: 0, drop: 0, ball: [0.12, 0.32], sink: 0 };
+    const steps = clip.steps.map((def, index) => {
+      const d = Object.assign({}, timing, def.timing || {});
+      const sp = def.speed || 1;
+      let pose = Object.assign({}, base, clip.start || {}, def.start || {});
+      const keys = [];
+      let mt = 0.3;
+      (def.keys || []).forEach(k => {
+        const to = Object.assign({}, pose);
+        ['R', 'L', 'Ryaw', 'Lyaw', 'hip', 'lean', 'drop', 'ball', 'sink'].forEach(f => { if (k[f] !== undefined) to[f] = k[f]; });
+        const dur = (k.dur || 0.5) / sp, hold = (def.noHolds ? 0 : (k.hold || 0)) / sp;
+        keys.push({ from: pose, to, via: k.via || {}, t0: mt, dur, hold, label: k.label, glow: k.glow, labelColor: k.labelColor });
+        mt += dur + hold; pose = to;
+      });
+      const phases = { stepIn: d.stepIn, arrows: 0, read: d.read, move: mt + 0.4, hold: d.hold };
+      const total = phases.stepIn + phases.arrows + phases.read + phases.move + phases.hold;
+      const step = { def, index, start: t, total, phases, keys, startPose: Object.assign({}, base, clip.start || {}, def.start || {}), endPose: pose, seq: [], td: 0.5 };
+      t += total;
+      return step;
+    });
+    const outro = clip.summary ? timing.outro : 1.0;
+    return { clip, timing, team: {}, steps, outroStart: t, duration: t + outro, solo: true, skill: true };
+  }
+
+  function skillPose(step, phase, pk) {
+    if (phase !== 'move') return { pose: phase === 'hold' || phase === 'outro' ? step.endPose : step.startPose, key: null };
+    const mt = pk * step.phases.move;
+    let key = null, pose = step.startPose;
+    for (const k of step.keys) {
+      if (mt < k.t0) break;
+      key = k;
+      const u = clamp((mt - k.t0) / k.dur), e = EASE.inOut(u);
+      const P = {};
+      Object.keys(k.to).forEach(f => {
+        const a = k.from[f], b = k.to[f], v = k.via[f];
+        if (Array.isArray(a)) {
+          P[f] = a.map((x, i) => v ? (1 - e) * (1 - e) * x + 2 * (1 - e) * e * v[i] + e * e * b[i] : lerp(x, b[i], e));
+          // a foot that moves along the ground lifts a little on the way
+          if ((f === 'R' || f === 'L') && !v && Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.05 && !a[2] && !b[2]) P[f][2] = 0.07 * Math.sin(Math.PI * e);
+        } else P[f] = lerp(a, b, e);
+      });
+      pose = P;
+      key.u = u;
+    }
+    return { pose, key, mt };
+  }
+
+  function drawSkillScene(ctx, cp, step, phase, pk) {
+    const { pose, key } = skillPose(step, phase, pk);
+    // the camera follows the player (so a burst away stays in the picture)
+    const cx0 = SK.cam[0] - pose.hip[0] * 0.85, cy0 = SK.cam[1], cz0 = SK.cam[2] + pose.hip[1] * 0.85, th = SK.tilt, ct = Math.cos(th), st = Math.sin(th);
+    const OX = PITCH.x + PITCH.w / 2, OY = PITCH.y + SK.cy;
+    // player frame -> picture: their right is our left
+    const proj = (px, y, z) => {
+      const dx = -px - cx0, dy = y - cy0, dz = z - cz0;
+      const zc = -dy * st - dz * ct, yc = dy * ct - dz * st;
+      return [OX + SK.F * dx / zc, OY - SK.F * yc / zc, SK.F / zc];
+    };
+    ctx.save();
+    ctx.beginPath(); ctx.rect(PITCH.x, PITCH.y, PITCH.w, PITCH.h); ctx.clip();
+    // ground: grass fading back, a few lines
+    const hz = proj(0, 0, -12)[1];
+    const g = ctx.createLinearGradient(0, hz, 0, PITCH.y + PITCH.h);
+    g.addColorStop(0, '#dfeee3'); g.addColorStop(1, '#bfe0c9');
+    ctx.fillStyle = '#eef0f2'; ctx.fillRect(PITCH.x, PITCH.y, PITCH.w, PITCH.h);
+    ctx.fillStyle = g; ctx.fillRect(PITCH.x, hz, PITCH.w, PITCH.y + PITCH.h - hz);
+    ctx.strokeStyle = 'rgba(22,53,31,0.08)'; ctx.lineWidth = 2;
+    // a few lines running away from us too, so you can see when the camera moves
+    [-3, -1.5, 0, 1.5, 3].forEach(x => { const a = proj(x, 0, -6), b = proj(x, 0, 3); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+    [-4.5, -3, -1.5, 0, 1.5, 3].forEach(z => { const a = proj(-9, 0, z), b = proj(9, 0, z); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+
+    const skin = '#ffffff', kit = C.forest || '#16351f', glowC = '#f8c3a6';
+    const glow = key && key.glow && (phase === 'move') ? key.glow : null;
+    const hip = [pose.hip[0], 0.92 - (pose.sink || 0), pose.hip[1]];
+    const ankle = f => [pose[f][0], 0.09 + (pose[f][2] || 0), pose[f][1]];
+    const legPts = f => {
+      const s = f === 'R' ? 1 : -1;
+      const H = [hip[0] + s * 0.11 + pose.lean * 0.15, hip[1], hip[2]], A = ankle(f);
+      const L1 = 0.46, L2 = 0.44, D = Math.min(L1 + L2 - 0.001, Math.hypot(A[0] - H[0], A[1] - H[1], A[2] - H[2]));
+      const v = [(A[0] - H[0]), (A[1] - H[1]), (A[2] - H[2])], vl = Math.hypot(...v) || 1, n0 = v.map(x => x / vl);
+      // knees bend forward (towards us)
+      let fw = [0, 0, 1]; const dp = fw[0] * n0[0] + fw[1] * n0[1] + fw[2] * n0[2];
+      fw = fw.map((x, i) => x - dp * n0[i]); const fl = Math.hypot(...fw) || 1; fw = fw.map(x => x / fl);
+      const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      const K = [H[0] + n0[0] * a + fw[0] * h, H[1] + n0[1] * a + fw[1] * h, H[2] + n0[2] * a + fw[2] * h];
+      return { H, K, A, s };
+    };
+    const P = p => proj(p[0], p[1], p[2]);
+    const line = (pts, w, col, fill) => {
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      ctx.strokeStyle = col; ctx.lineWidth = w + 6; ctx.stroke(); ctx.strokeStyle = fill; ctx.lineWidth = w; ctx.stroke(); ctx.restore();
+    };
+    const drawLeg = f => {
+      const { H, K, A, s } = legPts(f), col = jColor(f);
+      const h = P(H), k = P(K), a = P(A), sc = h[2];
+      const mid = [lerp(H[0], K[0], 0.55), lerp(H[1], K[1], 0.55), lerp(H[2], K[2], 0.55)];
+      line([h, P(mid)], 0.15 * sc, col, kit);
+      line([P(mid), k], 0.13 * sc, col, skin);
+      const sock = [lerp(K[0], A[0], 0.35), lerp(K[1], A[1], 0.35), lerp(K[2], A[2], 0.35)];
+      line([k, P(sock)], 0.11 * sc, col, skin);
+      line([P(sock), a], 0.10 * sc, col, '#e9edf0');
+      // boot on the ground plane (or lifted): heel to toe along the yaw
+      const yaw = pose[f + 'yaw'] || 0, dx = Math.sin(yaw), dz = Math.cos(yaw);
+      const y = A[1] - 0.05, w = 0.07, sx = dz, sz = -dx;   // sideways (towards the player's right)
+      const c = (fw, sd) => P([A[0] + dx * fw + sx * sd, y, A[2] + dz * fw + sz * sd]);
+      const q = [c(-0.07, -w * 0.85), c(0.2, -w), c(0.27, 0), c(0.2, w), c(-0.07, w * 0.85), c(-0.1, 0)];
+      ctx.save(); ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
+      ctx.fillStyle = '#2b2b2b'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.stroke();
+      // the part that touches the ball lights up
+      if (glow && glow.foot === f) {
+        // inside = the side towards the other foot; outside = away from it
+        const side = glow.part === 'inside' ? -s : glow.part === 'outside' ? s : 0;
+        ctx.beginPath();
+        if (side) { const a1 = c(-0.03, side * w * 0.95), a2 = c(0.19, side * w * 0.95); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); }
+        else { const a1 = c(0.02, -w * 0.6), a2 = c(0.02, w * 0.6); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); }
+        ctx.lineCap = 'round'; ctx.strokeStyle = glowC; ctx.lineWidth = 0.05 * sc; ctx.stroke();
+        ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.stroke();
+      }
+      ctx.restore();
+    };
+    const drawBody = () => {
+      const lean = pose.lean || 0, drop = pose.drop || 0;
+      const sh = (s, up) => [hip[0] + lean + s * 0.2, 1.45 - s * drop + (up || 0), hip[2] - 0.02];
+      const HR = [hip[0] + 0.15, hip[1] + 0.02, hip[2]], HL = [hip[0] - 0.15, hip[1] + 0.02, hip[2]];
+      const SR = sh(1), SL = sh(-1);
+      // shorts
+      const pr = [P([HL[0] - 0.02, 0.98, hip[2]]), P([HR[0] + 0.02, 0.98, hip[2]]), P([HR[0] + 0.03, 0.72, hip[2]]), P([HL[0] - 0.03, 0.72, hip[2]])];
+      ctx.save(); ctx.beginPath(); pr.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = kit; ctx.fill(); ctx.restore();
+      // arms out for balance (the arm on the side you sell goes out)
+      ['R', 'L'].forEach(f => {
+        const s = f === 'R' ? 1 : -1, S0 = f === 'R' ? SR : SL;
+        const out = 0.3 + Math.max(0, s * lean) * 1.6;
+        const E = [S0[0] + s * out * 0.6, S0[1] - 0.25, S0[2] + 0.05], Hd = [S0[0] + s * out, S0[1] - 0.5 + Math.max(0, s * lean), S0[2] + 0.1];
+        line([P(S0), P(E), P(Hd)], 0.075 * P(S0)[2], jColor(f), skin);
+      });
+      // shirt: narrower at the waist, rounded shoulders, short sleeves
+      const q = [P([HL[0] + 0.01, 0.98, hip[2]]), P([HR[0] - 0.01, 0.98, hip[2]]), P([SR[0] + 0.02, SR[1] - 0.12, SR[2]]), P([SR[0] - 0.02, SR[1] + 0.02, SR[2]]),
+        P([(SR[0] + SL[0]) / 2 + 0.07, (SR[1] + SL[1]) / 2 + 0.05, SR[2]]), P([(SR[0] + SL[0]) / 2 - 0.07, (SR[1] + SL[1]) / 2 + 0.05, SR[2]]), P([SL[0] + 0.02, SL[1] + 0.02, SL[2]]), P([SL[0] - 0.02, SL[1] - 0.12, SL[2]])];
+      ctx.save(); ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
+      ctx.fillStyle = C.accent; ctx.fill(); ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = '#8a4422'; ctx.stroke();
+      ['R', 'L'].forEach(f => {
+        const s = f === 'R' ? 1 : -1, S0 = f === 'R' ? SR : SL, out = 0.3 + Math.max(0, s * lean) * 1.6;
+        const a = P(S0), b = P([S0[0] + s * out * 0.22, S0[1] - 0.12, S0[2] + 0.02]);
+        ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+        ctx.strokeStyle = '#8a4422'; ctx.lineWidth = 0.13 * a[2] + 4; ctx.stroke(); ctx.strokeStyle = C.accent; ctx.lineWidth = 0.13 * a[2]; ctx.stroke();
+      });
+      ctx.restore();
+      // head: eyes on the ball
+      const N = [(SR[0] + SL[0]) / 2, (SR[1] + SL[1]) / 2 + 0.06, hip[2]], Hc = [N[0] + lean * 0.3, N[1] + 0.2, hip[2]];
+      line([P(N), P([N[0], N[1] + 0.06, N[2]])], 0.07 * P(N)[2], kit, skin);
+      const hp = P(Hc), r = 0.115 * hp[2];
+      ctx.save(); ctx.beginPath(); ctx.arc(hp[0], hp[1], r, 0, Math.PI * 2); ctx.fillStyle = skin; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = kit; ctx.stroke();
+      ctx.beginPath(); ctx.arc(hp[0], hp[1], r, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = r * 0.35; ctx.stroke();
+      const bp = P([pose.ball[0], SK.ballR, pose.ball[1]]);
+      const ang = Math.atan2(bp[1] - hp[1], bp[0] - hp[0]);
+      [-1, 1].forEach(e => { ctx.beginPath(); ctx.arc(hp[0] + e * r * 0.38 + Math.cos(ang) * r * 0.1, hp[1] - r * 0.05 + Math.sin(ang) * r * 0.12, r * 0.12, 0, Math.PI * 2); ctx.fillStyle = kit; ctx.fill(); });
+      ctx.restore();
+    };
+    const drawBall = () => {
+      const b = P([pose.ball[0], SK.ballR, pose.ball[1]]), s0 = P([pose.ball[0], 0, pose.ball[1]]);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(s0[0], s0[1], SK.ballR * s0[2] * 1.1, SK.ballR * s0[2] * 0.3, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.14)'; ctx.fill(); ctx.restore();
+      drawSoloBallPx(ctx, b[0], b[1], SK.ballR * b[2]);
+    };
+    // shadows under the feet
+    ['R', 'L'].forEach(f => { const s0 = P([pose[f][0], 0, pose[f][1] + 0.08]); ctx.beginPath(); ctx.ellipse(s0[0], s0[1], 0.13 * s0[2], 0.04 * s0[2], 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fill(); });
+    // painter's order: further from us first
+    const items = [{ z: hip[2] - 0.05, d: drawBody }, { z: pose.ball[1], d: drawBall }];
+    ['R', 'L'].forEach(f => { const L = legPts(f); items.push({ z: Math.max(L.A[2], L.K[2]) + (L.A[1] > 0.15 ? 0.2 : 0), d: () => drawLeg(f) }); });
+    items.sort((a, b) => a.z - b.z).forEach(it => it.d());
+
+    // what happens now: a pill at the top
+    if (key && key.label && phase === 'move' && step.def.labels !== false) {
+      const col = key.glow ? jColor(key.glow.foot) : (key.labelColor === 'R' || key.labelColor === 'L' ? jColor(key.labelColor) : C.accent);
+      ctx.font = `800 24px ${FONT}`;
+      const w = ctx.measureText(key.label).width + 36, x = PITCH.x + PITCH.w / 2 - w / 2, y = PITCH.y + 22;
+      ctx.globalAlpha = Math.min(1, (key.u || 0) * 4 + 0.3);
+      roundRect(ctx, x, y, w, 46, 23); ctx.fillStyle = col; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(key.label, x + w / 2, y + 24);
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+
   function drawJuggleScene(ctx, cp, step, phase, pk) {
     const S = JG.S, cx = JG.cx, gy = JG.gy;
     const mt = phase === 'move' ? pk * step.phases.move : phase === 'hold' || phase === 'outro' ? step.phases.move : 0;
@@ -1848,6 +2045,7 @@
     const { step, phase, pk, u } = locate(cp, t);
     const def = step.def;
     if (cp.juggle) drawJuggleScene(ctx, cp, step, phase, pk);
+    else if (cp.skill) drawSkillScene(ctx, cp, step, phase, pk);
     else if (cp.solo) drawSoloScene(ctx, cp, step, phase, pk);
     else {
     // marked practice areas: clip.areas = [{ x, y, w, h }] in pitch units, cones at the corners
@@ -2211,7 +2409,7 @@
   const setTheme = theme => Object.assign(C, theme);
   // a feet-view (solo) clip at time t: ball and feet in feet-view units, the active touch (for Roots in the Minis panel)
   function soloAt(cp, t) {
-    if (!cp || !cp.solo || cp.juggle) return null;
+    if (!cp || !cp.solo || cp.juggle || cp.skill) return null;
     const L = locate(cp, t);
     if (!L.step) return null;
     const st = soloState(L.step, L.phase, L.pk);
