@@ -27,7 +27,7 @@ window.SESSIONS.push({
   cards: [
     {
       title: 'How to practise',
-      lead: 'Pass with the *inside of the foot* (big toe). A *straight pass* comes *straight back*.',
+      lead: 'Pass with the *inside of your foot*. A *straight pass* comes *straight back*.',
       columns: [
         { heading: 'Do', items: ['Standing foot *beside the ball*, pointing at the wall', 'Ankle locked, strike *through the middle* of the ball', 'Control it: a soft first touch, ready to pass again', 'Stay *on your toes*'] },
         { heading: 'Make it harder', items: ['Go faster', 'Step further back from the wall', 'One touch: pass it straight back', 'Count your passes in a minute and beat it next time'] },
@@ -37,7 +37,7 @@ window.SESSIONS.push({
   ],
 
   keywords: [
-    { word: 'Inside of the foot (big toe)', meaning: 'The side of your foot by your big toe. The flat part gives you a clean, straight pass.' },
+    { word: 'Inside of the foot', meaning: 'The flat inside of your foot, by the arch. Turn it square to the wall for a clean, straight pass.' },
     { word: 'Body shape', meaning: 'Standing foot beside the ball, hips and chest facing the wall, head over the ball.' },
     { word: 'First touch', meaning: 'The touch that controls the ball when it comes back. Soft, so it stays close and ready.' },
     { word: 'On your toes', meaning: 'Light on your feet, ready to move if the ball comes back off line.' },
@@ -77,7 +77,7 @@ window.SESSIONS.push({
       kicker: 'Ball mastery',
       title: 'Wall Passes',
       tagline: 'Straight pass, straight back.',
-      intro: ['Ball in front of you, *facing the wall*.', 'Pass with the *inside of the foot* (big toe).', 'A *straight pass* comes *straight back*.'],
+      intro: ['Ball in front of you, *facing the wall*.', 'Pass with the *inside of your foot*.', 'A *straight pass* comes *straight back*.'],
       keyPhrase: { big: 'STRAIGHT BACK', small: 'Straight pass, straight back' },
       wall: -1.6,
       counter: 'PASSES',
@@ -86,7 +86,7 @@ window.SESSIONS.push({
       steps: [
         {
           title: 'STRONGER FOOT',
-          text: ['*1 minute.* Inside of the right foot (big toe).', 'Standing foot beside the ball. Strike *through the middle*.', 'Soft *first touch*, then pass again.'],
+          text: ['*1 minute.* Inside of your right foot.', 'Standing foot beside the ball. Strike *through the middle*.', 'Soft *first touch*, then pass again.'],
           touches: ['R inside wall to 0,0.45', 'R inside control to 0,0.8'], reps: 3, speed: 0.8,
         },
         {
@@ -110,7 +110,7 @@ window.SESSIONS.push({
           reps: 1, speed: 0.7, labels: false,
         },
       ],
-      summary: ['*Inside of the foot* (big toe), clean touch.', '*Straight pass*, straight back. Stay *on your toes*.', '1 minute each: stronger, weaker, alternate. *3 minutes*.'],
+      summary: ['*Inside of your foot*, clean touch.', '*Straight pass*, straight back. Stay *on your toes*.', '1 minute each: stronger, weaker, alternate. *3 minutes*.'],
     },
   ],
 });
