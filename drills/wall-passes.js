@@ -1,5 +1,5 @@
 /*
- * SOLO SESSION (DRAFT): Wall Passes (Home Ground: in both Minis and Juniors)
+ * SOLO SESSION: Wall Passes (Home Ground: in both Minis and Juniors)
  * Owner's own plan: wall passes with both feet. Stronger foot 1 minute, weaker foot 1 minute, then alternate 1 minute.
  * Coaching: body shape, inside of the foot, clean touch through the ball, a straight pass comes straight back,
  * off line and you have to move, be on your toes.
@@ -10,7 +10,6 @@
 window.SESSIONS = window.SESSIONS || [];
 window.SESSIONS.push({
   id: 'wall-passes',
-  draft: true,
   topics: ['Passing', 'Warm-ups'],
   title: 'Wall Passes',
   subtitle: 'Solo practice',
