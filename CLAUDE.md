@@ -79,7 +79,9 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   (nobody runs to the middle and waits), numbered opponent defends; 1 v 1, then 2 v 2 (call two numbers), then 4 v 4 + keepers on 40 x 50:
   where is the space (drive into it), where is the overload (2 v 1: defender steps up = pass, stays = drive). Owner rejected "risk / reward":
   don't use it),
-  Ball Mastery: The Basics (Home Ground, solo clips), Shape: 5-a-Side (defending, Shape, U8–U9 only; first called Play in Your Half, renamed because "your half" could read as the team's own half; that phrase stays as the subtitle and key phrase, owner's own plan: 5-a-side,
+  Ball Mastery: The Basics (Home Ground, solo clips), Inside, Outside (Home Ground, solo, U6+, in BOTH Minis and Juniors: `minis: true` +
+  `juniors: true`, Grass and Roots only when opened from Minis; ONE clip, owner's timing: 30 seconds right foot, 30 seconds left foot,
+  30 seconds alternating (inside passes it across), 1 minute 30 in total; Grass and Roots stay on Minis clips only), Shape: 5-a-Side (defending, Shape, U8–U9 only; first called Play in Your Half, renamed because "your half" could read as the team's own half; that phrase stays as the subtitle and key phrase, owner's own plan: 5-a-side,
   each player's half shaded in their colour (ATT top, DEF bottom, wingers their side, GK box); ball wide = far winger tucks in to the
   middle but not past it; connected by string: ATT high pulls DEF to halfway, one winger wide pulls the other in. A "Don't Bunch"
   clip was dropped: keeping our shape is what stops bunching. Older ages would need more players, so not U10+),

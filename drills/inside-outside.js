@@ -1,5 +1,5 @@
 /*
- * SOLO SESSION (DRAFT): Inside, Outside (Home Ground: in both Minis and Juniors)
+ * SOLO SESSION: Inside, Outside (Home Ground: in both Minis and Juniors)
  * minis: true + juniors: true = listed on both pages; Grass and Roots only show when opened from Minis.
  *
  * One clip: the same foot touches the ball across with the inside (big toe), then back out with the outside (little toe).
@@ -9,7 +9,6 @@
 window.SESSIONS = window.SESSIONS || [];
 window.SESSIONS.push({
   id: 'inside-outside',
-  draft: true,
   topics: ['Dribbling', 'Warm-ups'],
   title: 'Inside, Outside',
   subtitle: 'Solo practice',
