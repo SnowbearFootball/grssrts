@@ -1106,6 +1106,10 @@
   // Wall passes: clip.wall = true (or a y value, default -1.6) draws a wall at the top. A touch with 'wall' plays the ball
   // into it; it comes straight back to `to` (default: where it started). If it comes back off line (a different x), the feet
   // shuffle across while it travels. clip.counter = 'PASSES' counts passes instead of touches.
+  // a wall pass or control: the foot turns out square to the wall (inside of the foot flat on to it), under the ball;
+  // the standing foot plants beside the ball, toes to the wall
+  const squareContact = foot => ({ off: [(foot === 'L' ? -1 : 1) * 0.05, 0.8], a: (foot === 'L' ? -1 : 1) * Math.PI / 2 });
+  const plantSpot = (foot, ball) => [ball[0] - (foot === 'L' ? -1 : 1) * 1.05, ball[1] + 0.2];
   const wallY = clip => (typeof clip.wall === 'number' ? clip.wall : -1.6);
   const touchName = tc => `${tc.foot === 'L' ? 'LEFT' : 'RIGHT'} ${PART_NAME[tc.part] || tc.part.toUpperCase()}${tc.wall ? ' PASS' : tc.control ? ' CONTROL' : ''}`;
 
@@ -1174,7 +1178,8 @@
       if (tc.sh1 !== tc.sh0 && k < 0.85) { const hop = Math.abs(Math.sin(k * Math.PI * 3)) * 0.12; feet.L.p[1] -= hop; feet.R.p[1] -= hop; }
       return st;
     }
-    const c = contact(tc.foot, tc.part);
+    const square = (tc.kind === 'kick' || tc.control) && tc.part === 'inside';
+    const c = square ? squareContact(tc.foot) : contact(tc.foot, tc.part);
     const kick = tc.kind === 'kick';
     const moveK = kick ? clamp((k - 0.3) / 0.7) : EASE.inOut(clamp((k - 0.3) / 0.45));
     const ballNow = lerpP(tc.from, tc.to, moveK);
@@ -1190,6 +1195,12 @@
     if (k < 0.3) { const e = EASE.out(k / 0.3); f.p = lerpP(home, c0, e); f.a = c.a * e; }
     else if (k < 0.78) { f.p = cMid; f.a = c.a; }
     else { const e = EASE.inOut((k - 0.78) / 0.22); f.p = lerpP(cEnd, home, e); f.a = c.a * (1 - e); }
+    if (square) {
+      // standing foot beside the ball
+      const other = tc.foot === 'L' ? 'R' : 'L', oh = feet[other].p.slice(), spot = plantSpot(tc.foot, tc.from);
+      const e = k < 0.3 ? EASE.out(k / 0.3) : k < 0.78 ? 1 : 1 - EASE.inOut((k - 0.78) / 0.22);
+      feet[other].p = lerpP(oh, spot, e);
+    }
     if (k >= 0.22 && k < (kick ? 0.6 : 0.8)) st.active = { foot: tc.foot, part: tc.part, name: touchName(tc) };
     return st;
   }
@@ -1318,7 +1329,7 @@
             : [(from[0] + to[0]) / 2 + off[0] * 0.35, (from[1] + to[1]) / 2 + off[1] * 0.35];
         } else {
           // ball stays (or is cushioned): arrow from the foot to where it touches the ball
-          const c = contact(tc.foot, tc.part), h = [step.home[tc.foot][0] + (tc.sh0 || 0), step.home[tc.foot][1]];
+          const c = tc.control && tc.part === 'inside' ? squareContact(tc.foot) : contact(tc.foot, tc.part), h = [step.home[tc.foot][0] + (tc.sh0 || 0), step.home[tc.foot][1]];
           from = [h[0], h[1] - 0.7]; to = [tc.from[0] + c.off[0] * 0.6, tc.from[1] + c.off[1] * 0.5 + 0.1];
           soloArrow(ctx, from, to, prog, alpha, footColor(tc.foot), 0);
           labelAt = [h[0] + (tc.foot === 'L' ? -1.15 : 1.15), h[1] - 0.2];
