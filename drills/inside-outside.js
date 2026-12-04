@@ -16,7 +16,7 @@ window.SESSIONS.push({
   category: 'home-ground',
   squad: [1, 1],
   thumb: 'assets/thumbs/inside-outside.jpg',
-  summary: 'One foot does the work: the inside takes the ball across, the outside brings it back. Start with one foot, then work up to alternating feet.',
+  summary: 'One foot does the work: the inside takes the ball across, the outside brings it back. 30 seconds right foot, 30 seconds left foot, 30 seconds alternating.',
   keyPhrase: 'Inside, outside, same foot',
   ages: { from: 9 },
 
@@ -43,11 +43,11 @@ window.SESSIONS.push({
     players: 'Just you. A parent or friend can count and time.',
     equipment: 'A ball. A phone timer.',
     setup: [
-      'Do 30 seconds on your right foot, then rest for 30 seconds.',
-      'Then 30 seconds on your left foot.',
-      'Then alternate feet: inside, outside, across to the other foot.',
-      'Start slow. Only go faster when it feels easy.',
-      'Count your touches in 30 seconds and try to beat it next time.',
+      '30 seconds on your right foot.',
+      '30 seconds on your left foot.',
+      '30 seconds alternating feet: inside, outside, across to the other foot.',
+      '1 minute 30 in total. Start slow, go faster when it feels easy.',
+      'Count your touches and try to beat it next time.',
     ],
   },
 
@@ -72,31 +72,25 @@ window.SESSIONS.push({
       ball: [0.7, 0.8],
       steps: [
         {
-          title: 'RIGHT FOOT',
+          title: 'RIGHT FOOT: 30 SECONDS',
           text: ['*Right inside* (big toe) takes it across.', '*Right outside* (little toe) brings it back.', 'Little hops on your left foot.'],
           touches: ['R inside to -0.3,0.8', 'R outside to 0.7,0.8'], reps: 3, speed: 0.75,
         },
         {
-          title: 'LEFT FOOT',
+          title: 'LEFT FOOT: 30 SECONDS',
           text: ['Same with your *left foot*.', 'Inside across, outside back.'],
           ball: [-0.7, 0.8],
           touches: ['L inside to 0.3,0.8', 'L outside to -0.7,0.8'], reps: 3, speed: 0.75,
         },
         {
-          title: 'ALTERNATE FEET',
-          text: ['Now *alternate feet*.', 'Inside, outside, then the *inside* passes it across.', 'The other foot does the same.'],
+          title: 'ALTERNATE: 30 SECONDS',
+          text: ['Now *alternate feet*.', 'Inside, outside, then the *inside* passes it across.', 'The other foot does the same. Try to *look up*.'],
           ball: [0.7, 0.8],
           touches: ['R inside to -0.3,0.8', 'R outside to 0.7,0.8', 'R inside to -0.7,0.8', 'L inside to 0.3,0.8', 'L outside to -0.7,0.8', 'L inside to 0.7,0.8'],
-          reps: 2, speed: 0.9, labels: false,
-        },
-        {
-          title: 'ALTERNATE, FASTER',
-          text: ['Keep alternating, *faster*.', 'Small touches. Try to *look up*.'],
-          touches: ['R inside to -0.3,0.8', 'R outside to 0.7,0.8', 'R inside to -0.7,0.8', 'L inside to 0.3,0.8', 'L outside to -0.7,0.8', 'L inside to 0.7,0.8'],
-          reps: 3, speed: 1.6, labels: false,
+          reps: 3, speed: 1.1, labels: false,
         },
       ],
-      summary: ['*Inside* (big toe) across.', '*Outside* (little toe) back.', 'One foot first, then *alternate feet*.'],
+      summary: ['*Inside* (big toe) across.', '*Outside* (little toe) back.', '30 seconds each: right, left, alternate. *1 minute 30*.'],
     },
   ],
 });
