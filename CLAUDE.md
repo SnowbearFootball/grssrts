@@ -205,6 +205,19 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   saved on the device only (no accounts, no children's data). Live since the owner approved it (`SITE_FLAGS.minis = true` in `js/categories.js`);
   preview with `?drafts`. Sessions join with `minis: true`.
 
+- **Shoots** = the Juniors player (owner approved the sketch, 5 Dec 2026): Roots's older team-mate ("Grass, Roots, Shoots": a plant
+  growing up). Cream OVAL body with orange panels, green spiky hair with a little two-leaf sprout, cream headband with an orange stripe,
+  eyes only (no mouth), GRSS | RTS badge, long cream legs that bend at the knee, orange socks with a band in the foot's colour (right green,
+  left blue), dark boots outlined in the foot's colour. Minis = Roots, Juniors = Shoots, Grass coaches both. Rejected before Shoots: a
+  stick figure, a cartoon kid with a face (too childish, not sporty, faces distracting), a faceless sporty teen, a block-built player
+  (Italia 90 style; the owner likes that logo but wasn't sure). Code: `drawSkillScene` in `js/drill-engine.js` (front-on 'skill' clips).
+- Step-Over (Home Ground Juniors, U9+, id `step-over`, branch `draft/step-over`): owner's breakdown (right-foot step-over, ball just right of
+  centre): left foot steps out to make room, right foot inside the ball then over it to the outside, weight on it (the distraction that moves
+  the defender), left foot comes inside the ball and flicks it left with the OUTSIDE of the foot, burst away the opposite way. Do it 2 yards
+  from the defender. One step-over to begin, then the double (guess: right over, left over, outside of the right foot flicks it, burst right).
+  3 clips: The Step-Over (stage by stage with pauses + at speed), When: 2 Yards Away (pitch, attacker goes UP the screen: `facing: { a: -1 }`
+  puts the ball in front, `tagPlace: 'swap'` puts his labels below), The Double Step-Over.
+
 ## Business decisions
 
 - **Your session, animated** (The Dugout): Share it = **free** (added to the library to help other grassroots coaches,

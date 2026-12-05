@@ -32,8 +32,8 @@
     { label: lab && '6. RIGHT FOOT INSIDE THE BALL', glow: { foot: 'R', part: 'outside' }, R: [-0.04, 0.3, 0.04], Ryaw: -0.3, via: { R: [0.18, 0.1, 0.16] }, dur: 0.6, hold: 0.6 },
     { label: lab && '7. FLICK IT WITH THE OUTSIDE', glow: { foot: 'R', part: 'outside' }, ball: [0.8, 0.72], R: [0.22, 0.42, 0.05], lean: -0.02, drop: 0, dur: 0.35, hold: 0.5 },
     { label: lab && '8. BURST AWAY', L: [0.65, 0.5, 0], Lyaw: 0.6, hip: [0.5, 0.3], ball: [1.05, 0.8], lean: 0.12, drop: 0.04, sink: 0.02, dur: 0.35 },
-    { label: lab && '8. BURST AWAY', R: [0.95, 0.6, 0], Ryaw: 0.6, hip: [0.8, 0.45], ball: [1.3, 0.88], dur: 0.3 },
-    { label: lab && '8. BURST AWAY', L: [1.2, 0.7, 0], hip: [1.05, 0.55], ball: [1.45, 0.95], dur: 0.3, hold: 0.6 },
+    { label: lab && '8. BURST AWAY', R: [0.95, 0.6, 0], Ryaw: 0.6, hip: [0.8, 0.45], ball: [1.22, 0.88], dur: 0.3 },
+    { label: lab && '8. BURST AWAY', L: [1.2, 0.7, 0], hip: [1.05, 0.55], ball: [1.32, 0.95], dur: 0.3, hold: 0.6 },
   ];
 
   // the defender clip: pitch units, the attacker goes up the screen (so their right is our right)

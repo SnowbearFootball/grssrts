@@ -1594,7 +1594,7 @@
   //     hip: [px, z], lean (shoulders over, + = right), drop (+ = right shoulder lower), ball: [px, z],
   //     via: { R: [px, z, lift], L: [...], ball: [px, z] } (curve through a point, e.g. over the ball) }
   // The player faces us, so their right foot is on the left of the picture (labels and colours say which foot).
-  const SK = { F: 900, cy: 345, cam: [0, 1.75, 3.3], tilt: 0.28, ballR: 0.11 };
+  const SK = { F: 800, cy: 383, cam: [0, 1.75, 3.3], tilt: 0.28, ballR: 0.11 };
   function compileSkill(clip) {
     const timing = Object.assign({}, DEFAULT_TIMING, { arrows: 0, read: 1.4, hold: 1.4 }, clip.timing || {});
     let t = timing.intro;
@@ -1691,25 +1691,32 @@
       ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
       ctx.strokeStyle = col; ctx.lineWidth = w + 6; ctx.stroke(); ctx.strokeStyle = fill; ctx.lineWidth = w; ctx.stroke(); ctx.restore();
     };
+    // Shoots (the Juniors player): Roots's older team-mate. Cream oval body with orange panels, green hair with a sprout,
+    // a headband, eyes only, GRSS | RTS badge, long cream legs with orange socks and dark boots. Boot outlines show which foot.
+    const INKC = '#16351f', CREAMC = '#f2e6cd';
     const drawLeg = f => {
       const { H, K, A, s } = legPts(f), col = jColor(f);
       const h = P(H), k = P(K), a = P(A), sc = h[2];
-      const mid = [lerp(H[0], K[0], 0.55), lerp(H[1], K[1], 0.55), lerp(H[2], K[2], 0.55)];
-      line([h, P(mid)], 0.15 * sc, col, kit);
-      line([P(mid), k], 0.13 * sc, col, skin);
-      const sock = [lerp(K[0], A[0], 0.35), lerp(K[1], A[1], 0.35), lerp(K[2], A[2], 0.35)];
-      line([k, P(sock)], 0.11 * sc, col, skin);
-      line([P(sock), a], 0.10 * sc, col, '#e9edf0');
+      line([h, k], 0.17 * sc, INKC, CREAMC);
+      const sock = [lerp(K[0], A[0], 0.42), lerp(K[1], A[1], 0.42), lerp(K[2], A[2], 0.42)];
+      line([k, P(sock)], 0.15 * sc, INKC, CREAMC);
+      line([P(sock), a], 0.14 * sc, INKC, C.accent);
+      // a band on the sock in the foot's colour
+      const bA = P([lerp(K[0], A[0], 0.5), lerp(K[1], A[1], 0.5), lerp(K[2], A[2], 0.5)]), bB = P([lerp(K[0], A[0], 0.58), lerp(K[1], A[1], 0.58), lerp(K[2], A[2], 0.58)]);
+      ctx.save(); ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(bA[0], bA[1]); ctx.lineTo(bB[0], bB[1]); ctx.strokeStyle = col; ctx.lineWidth = 0.14 * sc; ctx.stroke(); ctx.restore();
       // boot on the ground plane (or lifted): heel to toe along the yaw
       const yaw = pose[f + 'yaw'] || 0, dx = Math.sin(yaw), dz = Math.cos(yaw);
       const y = A[1] - 0.05, w = 0.07, sx = dz, sz = -dx;   // sideways (towards the player's right)
       const c = (fw, sd) => P([A[0] + dx * fw + sx * sd, y, A[2] + dz * fw + sz * sd]);
       const q = [c(-0.07, -w * 0.85), c(0.2, -w), c(0.27, 0), c(0.2, w), c(-0.07, w * 0.85), c(-0.1, 0)];
       ctx.save(); ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
-      ctx.fillStyle = '#2b2b2b'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.stroke();
+      ctx.fillStyle = INKC; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = col; ctx.stroke();
+      // orange sole edge + cream laces
+      const s1 = c(-0.06, 0), s2 = c(0.22, 0);
+      ctx.beginPath(); [0.03, 0.09].forEach(fw => { const l1 = c(fw, -w * 0.45), l2 = c(fw, w * 0.45); ctx.moveTo(l1[0], l1[1]); ctx.lineTo(l2[0], l2[1]); });
+      ctx.strokeStyle = CREAMC; ctx.lineWidth = 2.5; ctx.stroke();
       // the part that touches the ball lights up
       if (glow && glow.foot === f) {
-        // inside = the side towards the other foot; outside = away from it
         const side = glow.part === 'inside' ? -s : glow.part === 'outside' ? s : 0;
         ctx.beginPath();
         if (side) { const a1 = c(-0.03, side * w * 0.95), a2 = c(0.19, side * w * 0.95); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); }
@@ -1721,40 +1728,68 @@
     };
     const drawBody = () => {
       const lean = pose.lean || 0, drop = pose.drop || 0;
-      const sh = (s, up) => [hip[0] + lean + s * 0.2, 1.45 - s * drop + (up || 0), hip[2] - 0.02];
-      const HR = [hip[0] + 0.15, hip[1] + 0.02, hip[2]], HL = [hip[0] - 0.15, hip[1] + 0.02, hip[2]];
-      const SR = sh(1), SL = sh(-1);
-      // shorts
-      const pr = [P([HL[0] - 0.02, 0.98, hip[2]]), P([HR[0] + 0.02, 0.98, hip[2]]), P([HR[0] + 0.03, 0.72, hip[2]]), P([HL[0] - 0.03, 0.72, hip[2]])];
-      ctx.save(); ctx.beginPath(); pr.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = kit; ctx.fill(); ctx.restore();
-      // arms out for balance (the arm on the side you sell goes out)
+      const cen = [hip[0] + lean * 0.7, hip[1] + 0.4, hip[2]];
+      const c = P(cen), m = c[2];            // pixels per metre here
+      const ang = -drop * 2.6 - lean * 0.9;  // the body tips towards the side you sell (their right is our left)
+      const RX = 0.3, RY = 0.42;
+      // arms first (behind the body), out for balance; the arm on the side you sell goes out
       ['R', 'L'].forEach(f => {
-        const s = f === 'R' ? 1 : -1, S0 = f === 'R' ? SR : SL;
-        const out = 0.3 + Math.max(0, s * lean) * 1.6;
-        const E = [S0[0] + s * out * 0.6, S0[1] - 0.25, S0[2] + 0.05], Hd = [S0[0] + s * out, S0[1] - 0.5 + Math.max(0, s * lean), S0[2] + 0.1];
-        line([P(S0), P(E), P(Hd)], 0.075 * P(S0)[2], jColor(f), skin);
+        const sgn = f === 'R' ? 1 : -1;
+        const sh = [cen[0] + sgn * 0.26, cen[1] + 0.12 - sgn * drop, cen[2]];
+        const out = 0.25 + Math.max(0, sgn * lean) * 1.8;
+        const el = [sh[0] + sgn * out * 0.75, sh[1] - 0.18, sh[2] + 0.05], hd = [sh[0] + sgn * (out + 0.06), sh[1] - 0.36 + Math.max(0, sgn * lean) * 1.2, sh[2] + 0.1];
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const pts = [P(sh), P(el), P(hd)];
+        ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+        ctx.strokeStyle = INKC; ctx.lineWidth = 0.075 * m + 7; ctx.stroke(); ctx.strokeStyle = CREAMC; ctx.lineWidth = 0.075 * m; ctx.stroke();
+        const hp = P(hd); ctx.beginPath(); ctx.arc(hp[0], hp[1], 0.055 * m, 0, Math.PI * 2); ctx.fillStyle = CREAMC; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INKC; ctx.stroke();
+        ctx.restore();
       });
-      // shirt: narrower at the waist, rounded shoulders, short sleeves
-      const q = [P([HL[0] + 0.01, 0.98, hip[2]]), P([HR[0] - 0.01, 0.98, hip[2]]), P([SR[0] + 0.02, SR[1] - 0.12, SR[2]]), P([SR[0] - 0.02, SR[1] + 0.02, SR[2]]),
-        P([(SR[0] + SL[0]) / 2 + 0.07, (SR[1] + SL[1]) / 2 + 0.05, SR[2]]), P([(SR[0] + SL[0]) / 2 - 0.07, (SR[1] + SL[1]) / 2 + 0.05, SR[2]]), P([SL[0] + 0.02, SL[1] + 0.02, SL[2]]), P([SL[0] - 0.02, SL[1] - 0.12, SL[2]])];
-      ctx.save(); ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
-      ctx.fillStyle = C.accent; ctx.fill(); ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = '#8a4422'; ctx.stroke();
-      ['R', 'L'].forEach(f => {
-        const s = f === 'R' ? 1 : -1, S0 = f === 'R' ? SR : SL, out = 0.3 + Math.max(0, s * lean) * 1.6;
-        const a = P(S0), b = P([S0[0] + s * out * 0.22, S0[1] - 0.12, S0[2] + 0.02]);
-        ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-        ctx.strokeStyle = '#8a4422'; ctx.lineWidth = 0.13 * a[2] + 4; ctx.stroke(); ctx.strokeStyle = C.accent; ctx.lineWidth = 0.13 * a[2]; ctx.stroke();
-      });
+      ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(ang);
+      const X = v => v * m, Y = v => -v * m;
+      // body
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+      const gr = ctx.createRadialGradient(X(-0.08), Y(0.15), X(0.03), 0, 0, X(RY));
+      gr.addColorStop(0, '#fffaf0'); gr.addColorStop(0.7, CREAMC); gr.addColorStop(1, '#d8c7a3');
+      ctx.beginPath(); ctx.ellipse(0, 0, X(RX), X(RY), 0, 0, Math.PI * 2); ctx.fillStyle = gr; ctx.fill(); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, X(RX) - 1, X(RY) - 1, 0, 0, Math.PI * 2); ctx.clip();
+      const pent = (px, py, r, rot) => { ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = rot - Math.PI / 2 + i * 2 * Math.PI / 5; ctx[i ? 'lineTo' : 'moveTo'](X(px) + Math.cos(a) * X(r), Y(py) + Math.sin(a) * X(r)); } ctx.closePath(); ctx.fillStyle = C.accent; ctx.fill(); };
+      pent(-0.25, 0.17, 0.09, 0.3); pent(0.26, 0.04, 0.09, -0.2); pent(-0.21, -0.26, 0.085, 0.6); pent(0.15, -0.34, 0.075, 0.1);
+      ctx.beginPath(); ctx.ellipse(0, 0, X(RX), X(RY), 0, 0, Math.PI * 2); ctx.lineWidth = X(0.08); ctx.strokeStyle = 'rgba(0,0,0,0.07)'; ctx.stroke();
       ctx.restore();
-      // head: eyes on the ball
-      const N = [(SR[0] + SL[0]) / 2, (SR[1] + SL[1]) / 2 + 0.06, hip[2]], Hc = [N[0] + lean * 0.3, N[1] + 0.2, hip[2]];
-      line([P(N), P([N[0], N[1] + 0.06, N[2]])], 0.07 * P(N)[2], kit, skin);
-      const hp = P(Hc), r = 0.115 * hp[2];
-      ctx.save(); ctx.beginPath(); ctx.arc(hp[0], hp[1], r, 0, Math.PI * 2); ctx.fillStyle = skin; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = kit; ctx.stroke();
-      ctx.beginPath(); ctx.arc(hp[0], hp[1], r, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = r * 0.35; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, X(RX), X(RY), 0, 0, Math.PI * 2); ctx.lineWidth = 4; ctx.strokeStyle = INKC; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(X(-0.1), Y(0.22), X(0.08), X(0.04), -0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fill();
+      // green hair with a little two-leaf sprout
+      const hg = ctx.createLinearGradient(0, Y(0.46), 0, Y(0.2)); hg.addColorStop(0, '#5fd99a'); hg.addColorStop(1, '#22a866');
+      ctx.beginPath(); ctx.moveTo(X(-0.25), Y(0.22));
+      [[-0.26, 0.34], [-0.17, 0.43], [-0.16, 0.5], [-0.09, 0.45], [-0.05, 0.53], [0.01, 0.46], [0.06, 0.54], [0.1, 0.45], [0.17, 0.5], [0.17, 0.42], [0.27, 0.34], [0.25, 0.22]].forEach(([x, y]) => ctx.lineTo(X(x), Y(y)));
+      ctx.quadraticCurveTo(0, Y(0.3), X(-0.25), Y(0.22)); ctx.closePath(); ctx.fillStyle = hg; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(X(0.01), Y(0.5)); ctx.quadraticCurveTo(X(0), Y(0.57), X(0.02), Y(0.62)); ctx.strokeStyle = '#2fa86a'; ctx.lineWidth = X(0.018); ctx.lineCap = 'round'; ctx.stroke();
+      const leaf = (dir) => { ctx.beginPath(); ctx.moveTo(X(0.02), Y(0.62)); ctx.quadraticCurveTo(X(0.02 + dir * 0.02), Y(0.7), X(0.02 + dir * 0.11), Y(0.68)); ctx.quadraticCurveTo(X(0.02 + dir * 0.08), Y(0.6), X(0.02), Y(0.62)); ctx.fillStyle = '#5fd99a'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#2fa86a'; ctx.stroke(); };
+      leaf(-1); leaf(1);
+      // headband
+      ctx.beginPath(); ctx.moveTo(X(-0.27), Y(0.21)); ctx.quadraticCurveTo(0, Y(0.31), X(0.27), Y(0.21));
+      ctx.lineCap = 'round'; ctx.strokeStyle = INKC; ctx.lineWidth = X(0.065); ctx.stroke(); ctx.strokeStyle = CREAMC; ctx.lineWidth = X(0.04); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(-0.26), Y(0.21)); ctx.quadraticCurveTo(0, Y(0.305), X(0.26), Y(0.21)); ctx.strokeStyle = C.accent; ctx.lineWidth = 2.5; ctx.stroke();
+      // eyes only, looking at the ball
       const bp = P([pose.ball[0], SK.ballR, pose.ball[1]]);
-      const ang = Math.atan2(bp[1] - hp[1], bp[0] - hp[0]);
-      [-1, 1].forEach(e => { ctx.beginPath(); ctx.arc(hp[0] + e * r * 0.38 + Math.cos(ang) * r * 0.1, hp[1] - r * 0.05 + Math.sin(ang) * r * 0.12, r * 0.12, 0, Math.PI * 2); ctx.fillStyle = kit; ctx.fill(); });
+      [-0.09, 0.09].forEach(ex => {
+        const ex0 = X(ex), ey0 = Y(0.06);
+        // direction to the ball in the body's turned frame
+        const gx = c[0] + Math.cos(ang) * ex0 - Math.sin(ang) * ey0, gy = c[1] + Math.sin(ang) * ex0 + Math.cos(ang) * ey0;
+        const a0 = Math.atan2(bp[1] - gy, bp[0] - gx) - ang;
+        ctx.beginPath(); ctx.ellipse(ex0, ey0, X(0.055), X(0.068), 0, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(22,53,31,0.35)'; ctx.stroke();
+        const px = ex0 + Math.cos(a0) * X(0.022), py = ey0 + Math.sin(a0) * X(0.028);
+        ctx.beginPath(); ctx.arc(px, py, X(0.036), 0, Math.PI * 2); ctx.fillStyle = '#2fa86a'; ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, X(0.019), 0, Math.PI * 2); ctx.fillStyle = '#123d24'; ctx.fill();
+        ctx.beginPath(); ctx.arc(px - X(0.012), py - X(0.012), X(0.009), 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+      });
+      ctx.beginPath(); ctx.moveTo(X(-0.15), Y(0.15)); ctx.quadraticCurveTo(X(-0.1), Y(0.18), X(-0.04), Y(0.16)); ctx.moveTo(X(0.04), Y(0.16)); ctx.quadraticCurveTo(X(0.1), Y(0.18), X(0.15), Y(0.15));
+      ctx.strokeStyle = INKC; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke();
+      // badge
+      ctx.beginPath(); ctx.arc(0, Y(-0.2), X(0.075), 0, Math.PI * 2); ctx.fillStyle = INKC; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = C.accent; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(X(0.032))}px ${FONT}`;
+      ctx.fillStyle = CREAMC; ctx.fillText('GRSS', 0, Y(-0.2) - X(0.018)); ctx.fillStyle = C.accent; ctx.fillText('RTS', 0, Y(-0.2) + X(0.024));
       ctx.restore();
     };
     const drawBall = () => {
@@ -1765,9 +1800,10 @@
     // shadows under the feet
     ['R', 'L'].forEach(f => { const s0 = P([pose[f][0], 0, pose[f][1] + 0.08]); ctx.beginPath(); ctx.ellipse(s0[0], s0[1], 0.13 * s0[2], 0.04 * s0[2], 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fill(); });
     // painter's order: further from us first
-    const items = [{ z: hip[2] - 0.05, d: drawBody }, { z: pose.ball[1], d: drawBall }];
+    const items = [{ z: pose.ball[1], d: drawBall }];
     ['R', 'L'].forEach(f => { const L = legPts(f); items.push({ z: Math.max(L.A[2], L.K[2]) + (L.A[1] > 0.15 ? 0.2 : 0), d: () => drawLeg(f) }); });
     items.sort((a, b) => a.z - b.z).forEach(it => it.d());
+    drawBody();   // Shoots's body sits over the tops of the legs
 
     // what happens now: a pill at the top
     if (key && key.label && phase === 'move' && step.def.labels !== false) {
