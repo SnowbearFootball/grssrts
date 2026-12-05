@@ -217,6 +217,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   from the defender. One step-over to begin, then the double (guess: right over, left over, outside of the right foot flicks it, burst right).
   3 clips: The Step-Over (stage by stage with pauses + at speed), When: 2 Yards Away (pitch, attacker goes UP the screen: `facing: { a: -1 }`
   puts the ball in front, `tagPlace: 'swap'` puts his labels below), The Double Step-Over.
+  ON HOLD (5 Dec 2026): owner said the animated Shoots step-over "looks awkward / clunky"; left as a hidden draft on this branch.
 
 ## Business decisions
 
