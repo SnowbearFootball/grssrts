@@ -105,15 +105,16 @@
   // The layout turns over halfway (the top side mirrors the bottom side, like the coach's drawing).
   // Spots in order: home (where you wait), check (a couple of yards off), recv (where you take it), next = the follow run.
   const sym = ([x, y]) => [100 - x, 75 - y];
+  // cm: the 6 and the 8 make a double movement (check off, then show). Everyone else steps into a pass played in front of them.
   const LOOP = [
-    { name: 'CB', home: [10, 37.5], check: [7, 40], recv: [11, 36], via: [[28, 41.5]] },
-    { name: '6', home: [41, 37.5], check: [44, 35], recv: [38, 44], via: [] },
-    { name: 'FB', home: [24, 64], check: [26, 68], recv: [22, 61], via: [] },
-    { name: 'W', home: [61, 64], check: [64, 67], recv: [60, 55.5], via: [] },
+    { name: 'CB', home: [10, 37.5], recv: [8, 32], via: [[28, 41.5]] },
+    { name: '6', cm: true, home: [41, 37.5], check: [44, 35], recv: [38, 45], via: [] },
+    { name: 'FB', home: [24, 64], recv: [28, 62], via: [[50, 63.5]] },
+    { name: 'W', home: [60, 66], recv: [66, 64], via: [] },
   ];
   LOOP.push.apply(LOOP, LOOP.slice(0, 4).map(o => ({
-    name: { CB: 'ST', 6: '8', FB: 'FB', W: 'W' }[o.name],
-    home: sym(o.home), check: sym(o.check), recv: sym(o.recv), via: o.via.map(sym),
+    name: { CB: 'ST', 6: '8', FB: 'FB', W: 'W' }[o.name], cm: o.cm,
+    home: sym(o.home), check: o.check && sym(o.check), recv: sym(o.recv), via: o.via.map(sym),
   })));
   const WAIT = [5, 44];
 
@@ -148,7 +149,9 @@
       for (let i = 0; i < 8; i++, k++) {
         const j = (i + 1) % 8, A = LOOP[i], B = LOOP[j];
         const passer = occ[i], recv = occ[j];
-        const moves = [{ id: recv, path: [B.check, B.recv], start: 0, end: 0.5 }];
+        const moves = [B.cm
+          ? { id: recv, path: [B.check, B.recv], start: 0, end: 0.5 }
+          : { id: recv, to: B.recv, start: 0.42, end: 0.85, ease: 'linear' }];   // step into the pass, arrive with the ball
         // finish the last passer's follow run, only once the ball has left this spot
         // (the winger who went behind the CB last time steps straight up into the CB's place)
         const stepUp = i === 0 && carry && carry.id === waiter;
@@ -188,16 +191,17 @@
   }
 
   const loopText = [
-    { title: 'INTO THE 6', tag: 'FIRM', rtag: 'CHECK OFF', text: ['The CB plays it *firm* into the 6,', 'through the *gap* in the first line.', 'The 6 *checks off*, then shows.', '*Follow your pass*, as the ball leaves.'] },
-    { title: 'OUT WIDE', tag: 'BACK FOOT', rtag: 'SHOW SHORT', text: ['Back-foot touch: the 6 plays it *out wide*.', 'The full-back *shows short*.', 'The CB jogs on: he arrives *after* the 6 has played it.'] },
-    { title: 'UP THE LINE', tag: 'SPLIT', rtag: 'CHECK OFF', text: ['The full-back *splits* the middle line.', 'The winger checks off, shows *between the lines*.', 'Everyone *follows their pass*.'] },
-    { title: 'IN TO THE STRIKER', tag: 'NICE WEIGHT', rtag: 'TIME IT', text: ['The winger plays it *in to the striker*.', 'Striker: *time it*, show for it.'] },
-    { title: 'INTO THE 8', tag: 'FIRM', rtag: 'CHECK OFF', text: ['*It keeps going*: the striker plays it', 'into the 8, *their side*, through the gap.', 'Now it comes *back the other way*.'] },
-    { title: 'OUT WIDE', tag: 'BACK FOOT', rtag: 'SHOW SHORT', text: ['The 8 plays it *out wide*', 'to the full-back on this side.'] },
-    { title: 'DOWN THE LINE', tag: 'SPLIT', rtag: 'CHECK OFF', text: ['Through the *gap* in the middle line', 'to the winger, between the lines.'] },
-    { title: 'BACK TO THE CB', tag: 'NICE WEIGHT', rtag: 'TIME IT', text: ['In to the CB, and *round it goes again*.', 'The winger follows and *waits behind* the CB.'] },
+    { title: 'INTO THE 6', tag: 'FIRM', rtag: 'DOUBLE MOVE', text: ['The CB plays it *firm* into the 6,', 'through the *gap* in the first line.', 'The 6 makes a *double movement*: off, then show.', '*Follow your pass*, as the ball leaves.'] },
+    { title: 'OUT WIDE', tag: 'IN FRONT', rtag: 'STEP IN', text: ['Back-foot touch: the 6 plays it *out wide*,', '*in front* of the full-back,', 'who *steps into the pass*.'] },
+    { title: 'UP THE LINE', tag: 'IN FRONT', rtag: 'STEP IN', text: ['The full-back *splits* the middle line,', 'in front of the winger: *step into it*.', 'Everyone *follows their pass*.'] },
+    { title: 'IN TO THE STRIKER', tag: 'IN FRONT', rtag: 'STEP IN', text: ['The winger plays it *in front* of the striker.', 'Striker: *step into it*, join in.'] },
+    { title: 'INTO THE 8', tag: 'FIRM', rtag: 'DOUBLE MOVE', text: ['*It keeps going*: the striker plays it', 'into the 8, *their side*, through the gap.', 'Now it comes *back the other way*.'] },
+    { title: 'OUT WIDE', tag: 'IN FRONT', rtag: 'STEP IN', text: ['The 8 plays it *in front* of the full-back', 'on this side, who *steps into it*.'] },
+    { title: 'DOWN THE LINE', tag: 'IN FRONT', rtag: 'STEP IN', text: ['Through the *gap* in the middle line,', 'in front of the winger.'] },
+    { title: 'BACK TO THE CB', tag: 'IN FRONT', rtag: 'STEP IN', text: ['In front of the CB, and *round it goes again*.', 'The winger follows and *waits behind* the CB.'] },
   ];
   const RT1 = ['Now *in real time*: round and round.', '*Follow your pass* at a jog.', 'Arrive *after* the ball has moved on.'];
+  const RT_SPEED = ['As it evolves: *add speed*.', 'Pass *in front*, *step into it*,', 'and *join in the play*.'];
 
   // Clip 2: one go through the middle. r = { A: CB, B: 6, C: 8, E: striker, Q1, Q2 }.
   function middle(m, r, txt, opts) {
@@ -338,8 +342,9 @@
           .concat(loopSteps([
             { txt: loopText },
             { mv: [1.0, 0.9, 1.1, 1.1, 1.0, 0.9, 1.1, 1.1], rtText: RT1 },
+            { mv: [0.8, 0.7, 0.85, 0.85, 0.8, 0.7, 0.85, 0.85], rtText: RT_SPEED },
           ])),
-        summary: ['*Firm* passes through the *gaps*.', 'Check off, then show *between the lines*.', 'Back-foot touch, ball away from the cones.', '*Follow your pass*: arrive after the ball has gone.'],
+        summary: ['*Firm* passes through the *gaps*.', 'CMs: *double movement*, then show.', 'Wide players and striker: *step into it*.', '*Follow your pass*: arrive after the ball has gone.'],
       }),
       Object.assign({}, base, {
         id: 'through-the-middle',

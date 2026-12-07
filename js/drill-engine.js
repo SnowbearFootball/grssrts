@@ -536,6 +536,8 @@
     'RIGHT FOOT': { bg: '#16351f', fg: '#fff' },
     'NICE WEIGHT': { bg: '#16351f', fg: '#fff' },
     'RUN ONTO IT': { get bg() { return C.accent; }, fg: '#fff' },
+    'STEP IN': { get bg() { return C.accent; }, fg: '#fff' },
+    'IN FRONT': { bg: '#16351f', fg: '#fff' },
     CALL: { get bg() { return C.accent; }, fg: '#fff' },
     BOUNCE: { bg: '#16351f', fg: '#fff' },
     'BACK POST': { bg: '#16351f', fg: '#fff' },
