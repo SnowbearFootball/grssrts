@@ -184,6 +184,17 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   attack the goal furthest from them; play till the ball is dead (goal or off the pitch), then the coach restarts. 4 clips: Six, Then Break Out;
   Break Out the Other Way; Win It, Find the Striker; Recover and Go Again (ends with a shot wide: ball dead, reset). Engine: an `edges` line can
   carry a `label` (e.g. 'OFFSIDE LINE', `labelAt` fraction along it).
+  Playing Through the Lines (attacking, Technical, U15+, owner's own plans; id `playing-through-lines`): laid sideways across halfway (owner asked
+  for the pitch underneath: halfway line through the middle cone line, centre circle, penalty boxes near each end), 40 to 45 yds wide, three
+  lines of cones 15 yds apart (short central, wide line split on each wing, short central). The top side is the bottom side turned round, so the
+  ball KEEPS GOING ROUND (striker plays into the 8 on their side and back down the other side). Only the 6 and 8 make a double movement;
+  passes to wide players are played IN FRONT of them and they step into it (step in only when the pass is in front); CB and striker wait
+  behind a cone, the passer aims for the cone and they step in to play quickly. Follow your pass at a jog and arrive after the ball has moved
+  on (never before). 2 clips: Round and Round (follow your pass; spare behind the CB at the start), The Extra Pass (owner's second drawing:
+  the CM times his run (too soon = marked, too late = winger loses it), takes the set centrally level with the wide cones, plays it FIRST TIME
+  (no back-foot touch) back in front of the winger; move on: end → full-back, CM → winger, full-back → CM, winger → other end). Each clip:
+  explained lap, real-time lap ("as it evolves, add speed"), then the progression in the same clip: a second ball (faded spare behind the
+  striker feeds him; both ends play in at once, a spare behind each end). Engine: a `marks` entry with `r` draws a circle/arc.
 - 1 v 1 Moves (Home Ground Juniors: step-over, drag-back, Cruyff turn, feet view) was tried on branch `draft/one-v-one-moves` (never merged; it also has solo-engine extras: step-over, fake, feet follow, half turn). Owner: "not great, detail is lacking", left for now. Still on the Coming soon list.
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
