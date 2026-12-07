@@ -46,8 +46,8 @@
       { id: 'p2', team: 'a', x: S.SIX[0], y: S.SIX[1] },
       { id: 'p3', team: 'a', x: 24, y: 64 },          // full-back, bottom
       { id: 'p4', team: 'a', x: 24, y: 11 },          // full-back, top
-      { id: 'p5', team: 'a', x: 61, y: 64 },          // winger, bottom
-      { id: 'p6', team: 'a', x: 61, y: 11 },          // winger, top
+      { id: 'p5', team: 'a', x: 60, y: 66 },          // winger, bottom
+      { id: 'p6', team: 'a', x: 60, y: 9 },          // winger, top
       { id: 'p7', team: 'a', x: S.EIGHT[0], y: S.EIGHT[1] },
       { id: 'p8', team: 'a', x: S.ST[0], y: S.ST[1] },
       { id: 'p9', team: 'a', x: S.Q[0][0], y: S.Q[0][1], ball: true, dim: true },
@@ -203,53 +203,94 @@
   const RT1 = ['Now *in real time*: round and round.', '*Follow your pass* at a jog.', 'Arrive *after* the ball has moved on.'];
   const RT_SPEED = ['As it evolves: *add speed*.', 'Pass *in front*, *step into it*,', 'and *join in the play*.'];
 
-  // Clip 2: one go through the middle. r = { A: CB, B: 6, C: 8, E: striker, Q1, Q2 }.
-  function middle(m, r, txt, opts) {
+  // Clip 2: the extra pass. A = CB, B = 6, C = full-back, D = winger, E = striker (+ queue Q1, Q2).
+  // CB into the 6 (double movement), out in front of the full-back, up the line in front of the winger.
+  // The 6 TIMES HIS RUN to get the set from the winger, then plays it back in front of the winger's run (a one-two),
+  // and the winger plays it in to the striker. Move on: CB → full-back, 6 → winger, full-back → 6, winger → striker,
+  // striker → the queue. Next go on the other side.
+  function oneTwo(m, r, txt, opts) {
     const p = P(m), rt = !txt, step = makeStep(rt, txt, opts.rtText);
-    const SIXr = p(38, 42), EIGHTr = p(60, 35), STr = p(88, 31);
+    const SIXc = p(44, 35), SIXr = p(38, 43), FBr = p(28, 62), Wr = p(65, 63), RUN = p(42, 53), Wrun = p(76, 67), STr = p(88, 44);
     const steps = [];
     steps.push(step('INTO THE 6', 'six', Object.assign({
-      tags: { [r.A]: 'FIRM', [r.B]: 'HALF TURN' },
-      face: { [r.B]: EIGHTr },
-      moves: [{ id: r.B, path: [p(44, 34.5), SIXr], start: 0, end: 0.5 }],
+      tags: { [r.A]: 'FIRM', [r.B]: 'DOUBLE MOVE' },
+      face: { [r.B]: FBr },
+      moves: [{ id: r.B, path: [SIXc, SIXr], start: 0, end: 0.5 }],
       passes: [{ to: r.B, start: 0.42, end: 0.8 }],
     }, opts.give ? { ball: { give: r.A }, dim: { [r.A]: false } } : {}), 1.0));
 
-    steps.push(step('SPLIT THE LINE', 'split', {
-      tags: { [r.B]: 'SPLIT', [r.C]: 'CHECK OFF' },
-      face: { [r.C]: STr },
+    steps.push(step('OUT WIDE', 'fb', {
+      tags: { [r.B]: 'IN FRONT', [r.C]: 'STEP IN' },
+      face: { [r.C]: Wr },
       moves: [
-        { id: r.C, path: [p(65, 40.5), EIGHTr], start: 0, end: 0.55 },
-        { id: r.A, path: [p(20, 41.5), p(30, 41.5)], start: 0.4, end: 1, arrow: false },
+        { id: r.C, to: FBr, start: 0.42, end: 0.85, ease: 'linear' },
+        { id: r.A, to: p(16, 50), start: 0.5, end: 1, arrow: false, ease: 'linear' },
       ],
-      passes: [{ to: r.C, start: 0.42, end: 0.85 }],
-    }, 1.1));
+      passes: [{ to: r.C, start: 0.4, end: 0.85 }],
+    }, 1.0));
 
-    steps.push(step('THROUGH THE LAST LINE', 'st', {
-      tags: { [r.C]: 'OPEN UP', [r.E]: 'TIME IT' },
+    steps.push(step('UP THE LINE: TIME THE RUN', 'run', {
+      tags: { [r.C]: 'IN FRONT', [r.D]: 'STEP IN', [r.B]: 'TIME IT' },
+      face: { [r.D]: RUN, [r.B]: Wr },
+      timing: { move: 3 },
       moves: [
-        { id: r.E, path: [p(93, 40), STr], start: 0, end: 0.55 },
-        { id: r.B, to: p(50, 42), start: 0.35, end: 1, arrow: false },
-        { id: r.A, to: S.SIX, start: 0.45, end: 1, arrow: false },
+        { id: r.D, to: Wr, start: 0.42, end: 0.85, ease: 'linear' },
+        { id: r.B, to: RUN, start: 0.5, end: 0.95, ease: 'linear' },
+        { id: r.A, to: p(19, 57), start: 0, end: 1, arrow: false, ease: 'linear' },
       ],
-      passes: [{ to: r.E, start: 0.42, end: 0.85 }],
-    }, 1.1));
+      passes: [{ to: r.D, start: 0.4, end: 0.85 }],
+    }, 1.2));
+
+    steps.push(step('THE EXTRA PASS', 'set', {
+      tags: { [r.D]: 'SET', [r.B]: 'BACK FOOT' },
+      face: { [r.B]: Wrun },
+      moves: [
+        { id: r.D, to: p(70, 65.5), start: 0.55, end: 1, ease: 'linear' },
+        { id: r.C, path: [p(30, 52), S.SIX], start: 0.35, end: 1, arrow: false },
+        { id: r.A, to: p(24, 64), start: 0.4, end: 1, arrow: false },
+      ],
+      passes: [{ to: r.B, start: 0.3, end: 0.7 }],
+    }, 0.9));
+
+    steps.push(step('ONE-TWO', 'back', {
+      tags: { [r.B]: 'IN FRONT', [r.D]: 'RUN ONTO IT' },
+      face: { [r.D]: STr },
+      moves: [
+        { id: r.D, to: Wrun, start: 0, end: 0.7, ease: 'linear' },
+        { id: r.B, path: [p(50, 56.5), p(60, 66)], start: 0.45, end: 1, arrow: false },
+      ],
+      passes: [{ to: r.D, start: 0.15, end: 0.7 }],
+    }, 1.0));
+
+    steps.push(step('IN TO THE STRIKER', 'st', {
+      tags: { [r.D]: 'IN FRONT', [r.E]: 'STEP IN' },
+      moves: [{ id: r.E, to: STr, start: 0.42, end: 0.85, ease: 'linear' }],
+      passes: [{ to: r.E, start: 0.4, end: 0.85 }],
+    }, 1.0));
 
     if (opts.rotate) {
-      steps.push(rotate(m, r, txt, rt, opts.rtText, p(96, 28), backToQueue(m, STr, 25), [
-        { id: r.C, path: [p(72, 33.5), S.ST], start: 0.05, end: 0.75 },
-        { id: r.B, to: S.EIGHT, start: 0.1, end: 0.6, arrow: false },
+      steps.push(rotate(m, r, txt, rt, opts.rtText, p(96, 47), backToQueue(m, STr, 50), [
+        { id: r.D, path: [p(84, 52), S.ST], start: 0.05, end: 0.75 },
       ]));
     } else if (rt) steps[steps.length - 1].timing.hold = 2;
     return steps;
   }
 
-  // Clip 2 roles. After each go: CB → 6, 6 → 8, 8 → striker, striker → queue.
-  const M1 = { A: 'p1', B: 'p2', C: 'p7', E: 'p8', Q1: 'p9', Q2: 'p10' };
-  const M2 = { A: 'p9', B: 'p1', C: 'p2', E: 'p7', Q1: 'p10', Q2: 'p8' };
-  const M3 = { A: 'p10', B: 'p9', C: 'p1', E: 'p2', Q1: 'p8', Q2: 'p7' };
+  // Clip 2 roles. Move on: CB → full-back, 6 → winger, full-back → 6, winger → striker, striker → queue.
+  const T1 = { A: 'p1', B: 'p2', C: 'p3', D: 'p5', E: 'p8', Q1: 'p9', Q2: 'p10' };
+  const T2 = { A: 'p9', B: 'p3', C: 'p4', D: 'p6', E: 'p5', Q1: 'p10', Q2: 'p8' };
+  const T3 = { A: 'p10', B: 'p4', C: 'p1', D: 'p2', E: 'p6', Q1: 'p8', Q2: 'p5' };
+  const RT2 = ['Now *in real time*: two more goes,', '*switching sides* each time.', '6: *time the run*.'];
 
-  const RT2 = ['Now *in real time*: two more goes.', 'Mix up *which side* the 6 receives on.', '*Follow your pass*.'];
+  const oneTwoText = {
+    six: ['The CB plays it *firm* into the 6.', 'The 6 makes a *double movement*: off, then show.'],
+    fb: ['Back-foot touch: the 6 plays it *out wide*,', '*in front* of the full-back, who *steps into it*.'],
+    run: ['Up the line, *in front* of the winger.', 'Now the key: the 6 *times the run*.', 'Too soon: he\'s *marked*.', 'Too late: the winger is *under pressure*.'],
+    set: ['*The extra pass*: the winger sets it inside', 'to the 6, arriving *on time*.', 'The full-back moves inside to the 6\'s spot.'],
+    back: ['The 6 plays it back *in front* of the winger:', 'a *one-two*. Winger: spin and *run onto it*.'],
+    st: ['The winger plays it *in front* of the striker,', 'who *steps into it*.'],
+    rotate: ['*Move on*: CB → full-back, 6 → winger,', 'full-back → 6, winger → striker.', 'The striker leaves the ball and *joins the queue*.', 'Next go: *the other side*.'],
+  };
 
   const setupText = [
     'Full width of the final third (*40 to 45 yds*).',
@@ -257,12 +298,6 @@
     'A *6* and an *8* between the lines, *full-backs* and *wingers* each side, a *striker* at the end.',
   ];
 
-  const middleText = {
-    six: ['The CB plays it *firm* into the 6.', 'The 6 shows in the gap, *half turned*:', 'body open, ready to *play forward*.'],
-    split: ['The 6 *splits the middle line*: into the 8.', 'The 8 *checks off*, then shows *between the lines*.', 'The CB *follows the pass*.'],
-    st: ['The 8 *opens up* and plays *through the last line*', 'into the striker, through the *gap*.', 'Striker: *time it*. The 6 follows the pass.'],
-    rotate: ['*Follow your pass*: CB → 6, 6 → 8, 8 → striker.', 'The striker leaves the ball and *joins the queue*.', 'Next go, the 6 receives on *the other side*.'],
-  };
 
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
@@ -347,17 +382,18 @@
         summary: ['*Firm* passes through the *gaps*.', 'CMs: *double movement*, then show.', 'Wide players and striker: *step into it*.', '*Follow your pass*: arrive after the ball has gone.'],
       }),
       Object.assign({}, base, {
-        id: 'through-the-middle',
+        id: 'the-extra-pass',
         video: 'videos/playing-through-lines-2.mp4',
-        kicker: 'Clip 2 · play forward',
-        title: 'Through the Middle',
-        tagline: 'Into the 6, split the line, through to the striker.',
-        intro: ['Now go *straight through* the middle.', 'The 6 receives *half turned*,', 'splits the line into the 8, and *through* to the striker.'],
+        kicker: 'Clip 2 · timing of the run',
+        title: 'The Extra Pass',
+        tagline: 'The 6 times his run for a one-two with the winger.',
+        intro: ['Now add *an extra pass*.', 'The 6 *times his run* to get it from the winger,', 'then plays it back *in front* of him: a *one-two*.'],
+        keyPhrase: { big: 'TIME THE RUN', small: 'Too soon: marked. Too late: we lose it' },
         steps: [{ title: 'THE SET-UP', text: setupText }]
-          .concat(middle(false, M1, middleText, { rotate: true }))
-          .concat(middle(true, M2, null, { give: true, rotate: true, rtText: RT2 }))
-          .concat(middle(false, M3, null, { give: true, rtText: RT2 })),
-        summary: ['Receive *half turned*, body open.', '*Split the line* into the 8.', 'Through the last line, *in to the striker*.', '*Follow your pass*.'],
+          .concat(oneTwo(false, T1, oneTwoText, { rotate: true }))
+          .concat(oneTwo(true, T2, null, { give: true, rotate: true, rtText: RT2 }))
+          .concat(oneTwo(false, T3, null, { give: true, rtText: RT2 })),
+        summary: ['6: *time the run*. Not too soon, not too late.', 'Winger *sets it* inside: the extra pass.', 'Back *in front* of the winger: a *one-two*.', '*Move on* and switch sides.'],
       }),
     ],
   });
