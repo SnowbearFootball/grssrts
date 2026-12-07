@@ -39,11 +39,11 @@
 
   // ---------- the spots (bottom half, going right; the top half is sym() of these) ----------
   const H = {
-    end: { home: [10, 37.5], recv: [8, 32] },                   // CB; recv = where the end player steps in to take it
+    end: { home: [8, 37.5], recv: [11, 35.5] },                 // CB waits behind a cone; the pass is aimed at the cone, he steps in
     cm: { home: [41, 37.5], check: [44, 35], recv: [38, 44.5] },
     fb: { home: [24, 64], recv: [28, 62] },
     w: { home: [60, 66], recv: [65.5, 63.5] },
-    wait: [5, 29],                                               // spare player behind the CB
+    wait: [3, 31],                                               // spare player behind the CB
   };
   const OTHER_END = { home: sym(H.end.home), recv: sym(H.end.recv) };   // the striker, in bottom-half terms
   const OTHER_WAIT = sym(H.wait);
@@ -52,7 +52,7 @@
 
   const IDS = { end0: 'L0', cm0: 'L1', fb0: 'L2', w0: 'L3', end1: 'L4', cm1: 'L5', fb1: 'L6', w1: 'L7', wait0: 'L8', wait1: 'L9' };
   const START = {
-    end0: H.end.home, cm0: H.cm.home, fb0: H.fb.home, w0: H.w.home,
+    end0: H.end.recv, cm0: H.cm.home,   // the CB starts on the ball beside his cone fb0: H.fb.home, w0: H.w.home,
     end1: sym(H.end.home), cm1: sym(H.cm.home), fb1: sym(H.fb.home), w1: sym(H.w.home),
     wait0: H.wait, wait1: OTHER_WAIT,
   };
@@ -149,7 +149,7 @@
           { id: R.A, to: b([19, 57]), start: 0, end: 1, arrow: false, ease: 'linear' }],
       }),
       (b, R) => ({
-        to: R.B, start: 0.3, end: 0.7, tags: { [R.D]: 'SET', [R.B]: 'BACK FOOT' }, face: { [R.B]: b(WRUN) },
+        to: R.B, start: 0.3, end: 0.7, tags: { [R.D]: 'SET', [R.B]: 'FIRST TIME' }, face: { [R.B]: b(WRUN) },
         moves: [{ id: R.D, to: b(WSPIN), start: 0.55, end: 1, ease: 'linear' },
           { id: R.C, path: [b([30, 52]), b(H.cm.home)], start: 0.35, end: 1, arrow: false },
           { id: R.A, to: b(H.fb.home), start: 0.4, end: 1, arrow: false }],
@@ -273,6 +273,7 @@
     'Across the middle of the pitch, from near one *penalty box* to near the other, 40 to 45 yds wide.',
     'Three *lines of cones*, 15 yds apart: the other team\'s lines.',
     'A *6* and an *8*, *full-backs* and *wingers* each side, a *CB* at one end and a *striker* at the other.',
+    'The CB and striker wait *behind a cone*: aim for the cone, they *step in* and play quickly.',
   ];
   const setupText2 = [
     'The same set-up, now with *two balls*:',
@@ -284,12 +285,12 @@
     { title: 'INTO THE 6', text: ['The CB plays it *firm* into the 6,', 'through the *gap* in the first line.', 'Only the 6 and 8 make a *double movement*.', '*Follow your pass*, as the ball leaves.'] },
     { title: 'OUT WIDE', text: ['Back-foot touch: the 6 plays it *out wide*,', '*in front* of the full-back, who *steps into it*.', 'The CB arrives *after* the 6 has played it.'] },
     { title: 'UP THE LINE', text: ['The full-back *splits* the middle line,', '*in front* of the winger: *step into it*.', 'Everyone *follows their pass*.'] },
-    { title: 'IN TO THE STRIKER', text: ['The winger plays it *in front* of the striker,', 'who *steps into it* and joins in.'] },
+    { title: 'IN TO THE STRIKER', text: ['The winger *aims for the cone*:', 'the striker *steps in* and plays quickly.'] },
   ], [
     { title: 'INTO THE 8', text: ['*It keeps going*: the striker plays it', 'into the 8 on *their side*, through the gap.', 'Now it comes *back the other way*.'] },
     { title: 'OUT WIDE', text: ['The 8 plays it *in front* of the full-back', 'on this side, who *steps into it*.'] },
     { title: 'DOWN THE LINE', text: ['Through the *gap* in the middle line,', '*in front* of the winger.'] },
-    { title: 'BACK TO THE CB', text: ['*In front* of the CB, and *round it goes again*.'] },
+    { title: 'BACK TO THE CB', text: ['*Aim for the cone*: the CB steps in,', 'and *round it goes again*.'] },
   ]];
 
   const oneTwoText = [[
@@ -297,22 +298,22 @@
     { title: 'OUT WIDE', text: ['Back-foot touch: the 6 plays it *out wide*,', '*in front* of the full-back, who *steps into it*.'] },
     { title: 'UP THE LINE: TIME THE RUN', text: ['Up the line, *in front* of the winger.', 'Now the key: the 6 *times the run*.', 'Too soon: he\'s *marked*.', 'Too late: the winger is *under pressure*.'] },
     { title: 'THE EXTRA PASS', text: ['The winger *sets it* inside to the 6,', 'arriving *on time*: central, level with', 'the cones on either wing.', 'The full-back moves inside to the 6\'s spot.'] },
-    { title: 'ONE-TWO', text: ['The 6 plays it back *in front* of the winger:', 'a *one-two*. Winger: spin and *run onto it*.', 'The 6 moves on to the winger\'s spot.'] },
-    { title: 'IN TO THE STRIKER', text: ['The winger plays it *in front* of the striker,', 'who *steps into it*.', '*Move on*: CB → full-back, 6 → winger,', 'full-back → 6, winger → striker.'] },
+    { title: 'ONE-TWO', text: ['The 6 plays it *first time*, back *in front*', 'of the winger: a *one-two*.', 'Winger: spin and *run onto it*.', 'The 6 moves on to the winger\'s spot.'] },
+    { title: 'IN TO THE STRIKER', text: ['The winger *aims for the cone*:', 'the striker *steps in*.', '*Move on*: CB → full-back, 6 → winger,', 'full-back → 6, winger → striker.'] },
   ], [
     { title: 'INTO THE 8', text: ['*It keeps going*: the striker plays it', 'into the 8 on *their side*.'] },
     { title: 'OUT WIDE', text: ['*In front* of the full-back on this side.'] },
     { title: 'TIME THE RUN', text: ['Up the line to the winger.', 'The 8 *times the run*.'] },
     { title: 'THE EXTRA PASS', text: ['The winger *sets it* inside to the 8.'] },
-    { title: 'ONE-TWO', text: ['Back *in front* of the winger.'] },
-    { title: 'BACK TO THE CB', text: ['*In front* of the CB, and *round it goes again*.'] },
+    { title: 'ONE-TWO', text: ['*First time*, back *in front* of the winger.'] },
+    { title: 'BACK TO THE CB', text: ['*Aim for the cone*: the CB steps in,', 'and *round it goes again*.'] },
   ]];
 
   const twoFollowText = [[
     { title: 'BOTH ENDS AT ONCE', text: ['The CB and the striker *both play in*,', 'into the 6 and the 8.', 'The spare player *steps up* behind each.'] },
     { title: 'OUT WIDE', text: ['Both balls go *in front* of the full-backs.'] },
     { title: 'UP AND DOWN THE LINE', text: ['Through the gaps to the *wingers*.', '*Heads up*: two balls, *talk*.'] },
-    { title: 'TO THE ENDS', text: ['In front of the striker and the CB.', 'The winger takes over *behind* the end player.', 'Then *round they go* again.'] },
+    { title: 'TO THE ENDS', text: ['*Aim for the cones*: the ends step in.', 'The winger takes over *behind* the end player.', 'Then *round they go* again.'] },
   ]];
 
   const twoOneTwoText = [[
@@ -320,8 +321,8 @@
     { title: 'OUT WIDE', text: ['*In front* of both full-backs.'] },
     { title: 'TIME THE RUNS', text: ['Up the line to the wingers.', 'The 6 and the 8 *time their runs*.'] },
     { title: 'THE EXTRA PASS', text: ['Both wingers *set it* inside,', 'central, level with the wide cones.'] },
-    { title: 'ONE-TWO', text: ['Back *in front* of the wingers.'] },
-    { title: 'TO THE ENDS', text: ['In front of the striker and the CB.', 'Then *round they go* again.'] },
+    { title: 'ONE-TWO', text: ['*First time*, back *in front* of the wingers.'] },
+    { title: 'TO THE ENDS', text: ['*Aim for the cones*: the ends step in.', 'Then *round they go* again.'] },
   ]];
 
   const RT1 = ['Now *in real time*: round and round.', '*Follow your pass* at a jog.', 'Arrive *after* the ball has moved on.'];
@@ -337,7 +338,7 @@
     playerScale: 0.9,
     facing: { a: 'right' },
     marks: pitchMarks,
-    cones: [{ at: [4, 37.5] }, { at: [96, 37.5] }]
+    cones: [{ at: [13, 37.5] }, { at: [87, 37.5] }]
       .concat(CENTRAL.map(y => ({ at: [L1, y] })))
       .concat(WIDE.map(y => ({ at: [L2, y] })))
       .concat(CENTRAL.map(y => ({ at: [L3, y] }))),
@@ -405,8 +406,8 @@
       setup: [
         'Line 1: three cones in the middle, 15 yds in front of the CB. Line 2: on halfway, three cones on each wing. Line 3: three cones in the middle.',
         'Round and round: CB into the 6, out to the full-back, up the line to the winger, in to the striker; into the 8 and back down the other side to the CB. Follow your pass.',
-        'Only the 6 and 8 make a double movement. Passes to wide players and the ends go in front of them: step into it.',
-        'The extra pass: the CM times his run, takes the set from the winger centrally (level with the wide cones), and plays it back in front of the winger. Move on: end to full-back, CM to winger, full-back to CM, winger to the other end.',
+        'Only the 6 and 8 make a double movement. Passes to wide players go in front of them: step into it. The CB and striker wait behind a cone: aim for the cone, they step in and play quickly.',
+        'The extra pass: the CM times his run, takes the set from the winger centrally (level with the wide cones), and plays it first time, back in front of the winger. Move on: end to full-back, CM to winger, full-back to CM, winger to the other end.',
         'As it evolves, add speed. Progression: a second ball, both ends start at the same time.',
       ],
     },
@@ -445,7 +446,7 @@
           { halves: 2, txt: oneTwoText },
           { halves: 2, mv: [1.0, 0.9, 1.2, 0.8, 1.0, 1.0], rt: RT_ONETWO },
         ])),
-        summary: ['CM: *time the run*. Not too soon, not too late.', 'Winger *sets it* inside: the extra pass.', 'Back *in front* of the winger: a *one-two*.', '*Move on*, and round it goes.'],
+        summary: ['CM: *time the run*. Not too soon, not too late.', 'Winger *sets it* inside: the extra pass.', '*First time*, back *in front*: a *one-two*.', '*Move on*, and round it goes.'],
       }),
       Object.assign({}, base, twoBalls, {
         id: 'two-balls-round',
