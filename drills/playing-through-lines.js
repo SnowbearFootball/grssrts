@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Playing Through the Lines (Attacking · passing)
- * From the owner's own session plans (U15+). draft: true keeps it off the site until approved (index.html?drafts#playing-through-lines).
+ * SESSION: Playing Through the Lines (Attacking · passing)
+ * From the owner's own session plans (U15+).
  *
  * Laid sideways across the middle of a pitch: halfway line and centre circle in the middle, the work runs from near one
  * penalty box to near the other. 40 to 45 yds wide. Three lines of cones 15 yds apart (short central line, a wide line
@@ -375,7 +375,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'playing-through-lines',
-    draft: true,
     title: 'Playing Through the Lines',
     subtitle: 'Find the gap, receive between the lines',
     type: 'Technical',
