@@ -101,56 +101,103 @@
     }, 2.2);
   }
 
-  // Clip 1: one go round the outside. r = { A: CB, B: 6, C: full-back, D: winger, E: striker, Q1, Q2 }.
-  function outside(m, r, txt, opts) {
-    const p = P(m), rt = !txt, step = makeStep(rt, txt, opts.rtText);
-    const SIXr = p(38, 42), FBr = p(22, 61), FBspot = p(24, 64), Wr = p(60, 55.5), Wspot = p(61, 64), STr = p(88, 42);
+  // Clip 1: the ball goes round and round. Up the bottom side to the striker, into the 8, back down the top side to the CB.
+  // The layout turns over halfway (the top side mirrors the bottom side, like the coach's drawing).
+  // Spots in order: home (where you wait), check (a couple of yards off), recv (where you take it), next = the follow run.
+  const sym = ([x, y]) => [100 - x, 75 - y];
+  const LOOP = [
+    { name: 'CB', home: [10, 37.5], check: [7, 40], recv: [11, 36], via: [[28, 41.5]] },
+    { name: '6', home: [41, 37.5], check: [44, 35], recv: [38, 44], via: [] },
+    { name: 'FB', home: [24, 64], check: [26, 68], recv: [22, 61], via: [] },
+    { name: 'W', home: [61, 64], check: [64, 67], recv: [60, 55.5], via: [] },
+  ];
+  LOOP.push.apply(LOOP, LOOP.slice(0, 4).map(o => ({
+    name: { CB: 'ST', 6: '8', FB: 'FB', W: 'W' }[o.name],
+    home: sym(o.home), check: sym(o.check), recv: sym(o.recv), via: o.via.map(sym),
+  })));
+  const WAIT = [5, 44];
+
+  // A path split at a fraction of its length: [first part, second part]
+  function splitPath(pts, f) {
+    const segs = [];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); total += l; }
+    let want = total * f;
+    for (let i = 1; i < pts.length; i++) {
+      if (want <= segs[i - 1]) {
+        const t = want / segs[i - 1];
+        const mid = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+        return [pts.slice(1, i).concat([mid]), [mid].concat(pts.slice(i))];
+      }
+      want -= segs[i - 1];
+    }
+    return [pts.slice(1), [pts[pts.length - 1]]];
+  }
+
+  const loopPlayers = LOOP.map((o, i) => ({ id: 'L' + i, team: 'a', x: o.home[0], y: o.home[1] }))
+    .concat([{ id: 'L8', team: 'a', x: WAIT[0], y: WAIT[1] }]);
+
+  // laps: list of { txt (titles + texts per pass) or null for real time }. Returns the steps.
+  function loopSteps(laps) {
+    const occ = LOOP.map((o, i) => 'L' + i);   // who stands on each spot
+    let waiter = 'L8';
+    let carry = null;                           // the last passer's run, still to finish: { id, rest }
     const steps = [];
-    steps.push(step('INTO THE 6', 'six', Object.assign({
-      tags: { [r.A]: 'FIRM', [r.B]: 'CHECK OFF' },
-      face: { [r.B]: FBr },
-      moves: [{ id: r.B, path: [p(44, 34.5), SIXr], start: 0, end: 0.5 }],
-      passes: [{ to: r.B, start: 0.42, end: 0.8 }],
-    }, opts.give ? { ball: { give: r.A }, dim: { [r.A]: false } } : {}), 1.0));
-
-    steps.push(step('OUT TO THE FULL-BACK', 'fb', {
-      tags: { [r.B]: 'BACK FOOT', [r.C]: 'SHOW SHORT' },
-      face: { [r.C]: Wr },
-      moves: [
-        { id: r.C, to: FBr, start: 0, end: 0.55 },
-        { id: r.A, path: [p(20, 41.5), p(30, 41.5)], start: 0.35, end: 1, arrow: false },
-      ],
-      passes: [{ to: r.C, start: 0.25, end: 0.7 }],
-    }, 1.0));
-
-    steps.push(step('UP THE LINE', 'up', {
-      tags: { [r.C]: 'SPLIT', [r.D]: 'CHECK OFF' },
-      face: { [r.D]: STr },
-      moves: [
-        { id: r.D, path: [p(64, 67), Wr], start: 0, end: 0.55 },
-        { id: r.B, to: p(31, 54), start: 0.4, end: 1, arrow: false },
-        { id: r.A, to: S.SIX, start: 0.35, end: 1, arrow: false },
-      ],
-      passes: [{ to: r.D, start: 0.42, end: 0.85 }],
-    }, 1.1));
-
-    steps.push(step('IN TO THE STRIKER', 'st', {
-      tags: { [r.D]: 'NICE WEIGHT', [r.E]: 'TIME IT' },
-      moves: [
-        { id: r.E, path: [p(93, 33.5), STr], start: 0, end: 0.55 },
-        { id: r.C, to: Wspot, start: 0.4, end: 1, arrow: false },
-        { id: r.B, to: FBspot, start: 0.5, end: 1, arrow: false },
-      ],
-      passes: [{ to: r.E, start: 0.42, end: 0.85 }],
-    }, 1.1));
-
-    if (opts.rotate) {
-      steps.push(rotate(m, r, txt, rt, opts.rtText, p(96, 45), backToQueue(m, STr, 50), [
-        { id: r.D, to: S.ST, start: 0.05, end: 0.75 },
-      ]));
-    } else if (rt) steps[steps.length - 1].timing.hold = 2;
+    let k = 0;
+    laps.forEach(lap => {
+      for (let i = 0; i < 8; i++, k++) {
+        const j = (i + 1) % 8, A = LOOP[i], B = LOOP[j];
+        const passer = occ[i], recv = occ[j];
+        const moves = [{ id: recv, path: [B.check, B.recv], start: 0, end: 0.5 }];
+        // finish the last passer's follow run, only once the ball has left this spot
+        // (the winger who went behind the CB last time steps straight up into the CB's place)
+        const stepUp = i === 0 && carry && carry.id === waiter;
+        if (carry) moves.push({ id: carry.id, path: stepUp ? carry.rest.concat([A.home]) : carry.rest, start: stepUp ? 0.6 : 0.45, end: 1, arrow: false, ease: 'out' });
+        // this passer follows the pass: halfway now, the rest during the next pass
+        const target = i === 7 ? WAIT : B.home;
+        const [now, rest] = splitPath([A.recv].concat(i === 7 ? [[6, 30], [2, 38]] : A.via).concat([target]), 0.5);
+        moves.push({ id: passer, path: now, start: 0.45, end: 1, arrow: false, ease: 'linear' });
+        if (i === 0 && !stepUp) moves.push({ id: waiter, to: A.home, start: 0.5, end: 1, arrow: false });
+        let s = {
+          passes: [{ to: recv, start: 0.4, end: 0.85 }],
+          moves,
+          face: { [recv]: LOOP[(j + 1) % 8].recv },
+        };
+        if (lap.txt) {
+          const t = lap.txt[i];
+          s = Object.assign({ title: t.title, text: t.text, tags: { [passer]: t.tag, [recv]: t.rtag } }, s);
+        } else {
+          s = realTime(s, lap.mv[i], lap.rtText);
+        }
+        steps.push(s);
+        // update who stands where
+        if (carry) occ[carry.spot] = carry.id;
+        if (i === 0) { occ[0] = waiter; waiter = null; }
+        if (i === 7) waiter = passer;
+        carry = i === 7 ? { id: passer, rest: rest, spot: -1 } : { id: passer, rest: rest, spot: j };
+        if (i === 7) carry.spot = null;
+      }
+    });
+    if (carry) {
+      const last = { title: 'IN REAL TIME', text: laps[laps.length - 1].rtText || [], noArrows: true,
+        timing: { stepIn: 0.01, arrows: 0, read: 0, move: 1.2, hold: 2 },
+        moves: [{ id: carry.id, path: carry.rest, start: 0, end: 1, arrow: false, ease: 'out' }] };
+      steps.push(last);
+    }
     return steps;
   }
+
+  const loopText = [
+    { title: 'INTO THE 6', tag: 'FIRM', rtag: 'CHECK OFF', text: ['The CB plays it *firm* into the 6,', 'through the *gap* in the first line.', 'The 6 *checks off*, then shows.', '*Follow your pass*, as the ball leaves.'] },
+    { title: 'OUT WIDE', tag: 'BACK FOOT', rtag: 'SHOW SHORT', text: ['Back-foot touch: the 6 plays it *out wide*.', 'The full-back *shows short*.', 'The CB jogs on: he arrives *after* the 6 has played it.'] },
+    { title: 'UP THE LINE', tag: 'SPLIT', rtag: 'CHECK OFF', text: ['The full-back *splits* the middle line.', 'The winger checks off, shows *between the lines*.', 'Everyone *follows their pass*.'] },
+    { title: 'IN TO THE STRIKER', tag: 'NICE WEIGHT', rtag: 'TIME IT', text: ['The winger plays it *in to the striker*.', 'Striker: *time it*, show for it.'] },
+    { title: 'INTO THE 8', tag: 'FIRM', rtag: 'CHECK OFF', text: ['*It keeps going*: the striker plays it', 'into the 8, *their side*, through the gap.', 'Now it comes *back the other way*.'] },
+    { title: 'OUT WIDE', tag: 'BACK FOOT', rtag: 'SHOW SHORT', text: ['The 8 plays it *out wide*', 'to the full-back on this side.'] },
+    { title: 'DOWN THE LINE', tag: 'SPLIT', rtag: 'CHECK OFF', text: ['Through the *gap* in the middle line', 'to the winger, between the lines.'] },
+    { title: 'BACK TO THE CB', tag: 'NICE WEIGHT', rtag: 'TIME IT', text: ['In to the CB, and *round it goes again*.', 'The winger follows and *waits behind* the CB.'] },
+  ];
+  const RT1 = ['Now *in real time*: round and round.', '*Follow your pass* at a jog.', 'Arrive *after* the ball has moved on.'];
 
   // Clip 2: one go through the middle. r = { A: CB, B: 6, C: 8, E: striker, Q1, Q2 }.
   function middle(m, r, txt, opts) {
@@ -193,16 +240,11 @@
     return steps;
   }
 
-  // Clip 1 roles. After each go: CB → 6, 6 → full-back, full-back → winger, winger → striker, striker → queue.
-  const O1 = { A: 'p1', B: 'p2', C: 'p3', D: 'p5', E: 'p8', Q1: 'p9', Q2: 'p10' };
-  const O2 = { A: 'p9', B: 'p1', C: 'p4', D: 'p6', E: 'p5', Q1: 'p10', Q2: 'p8' };
-  const O3 = { A: 'p10', B: 'p9', C: 'p2', D: 'p3', E: 'p6', Q1: 'p8', Q2: 'p5' };
   // Clip 2 roles. After each go: CB → 6, 6 → 8, 8 → striker, striker → queue.
   const M1 = { A: 'p1', B: 'p2', C: 'p7', E: 'p8', Q1: 'p9', Q2: 'p10' };
   const M2 = { A: 'p9', B: 'p1', C: 'p2', E: 'p7', Q1: 'p10', Q2: 'p8' };
   const M3 = { A: 'p10', B: 'p9', C: 'p1', E: 'p2', Q1: 'p8', Q2: 'p7' };
 
-  const RT1 = ['Now *in real time*: two more goes,', '*switching sides* each time.', '*Follow your pass*. Keep it moving.'];
   const RT2 = ['Now *in real time*: two more goes.', 'Mix up *which side* the 6 receives on.', '*Follow your pass*.'];
 
   const setupText = [
@@ -210,14 +252,6 @@
     'Three *lines of cones*, 15 yds apart: the other team\'s lines.',
     'A *6* and an *8* between the lines, *full-backs* and *wingers* each side, a *striker* at the end.',
   ];
-
-  const outsideText = {
-    six: ['The CB plays it *firm* into the 6,', 'through the *gap* in the first line.', 'The 6 *checks off*, then shows in the gap.'],
-    fb: ['Back-foot touch, and the 6 plays it *out wide*.', 'The full-back *shows short* for it.', 'The CB *follows the pass* into the 6\'s spot.'],
-    up: ['The full-back plays it *up the line*:', '*split* the gap in the middle line.', 'The winger *checks off*, then shows *between the lines*.'],
-    st: ['The winger plays it *in to the striker*.', '*Nice weight*, on the side away from the last line.', 'Striker: *time it*, show for it.'],
-    rotate: ['*Follow your pass*: CB → 6, 6 → full-back,', 'full-back → winger, winger → striker.', 'The striker leaves the ball and *joins the queue*.', 'Next go: *the other side*.'],
-  };
 
   const middleText = {
     six: ['The CB plays it *firm* into the 6.', 'The 6 shows in the gap, *half turned*:', 'body open, ready to *play forward*.'],
@@ -293,16 +327,19 @@
     clips: [
       Object.assign({}, base, {
         id: 'round-the-outside',
+        players: loopPlayers,
+        ball: { owner: 'L0' },
         video: 'videos/playing-through-lines-1.mp4',
         kicker: 'Clip 1 · find the gap',
-        title: 'Round the Outside',
-        tagline: 'Into the 6, out wide, up the line, in to the striker.',
-        intro: ['Each line of cones is a line of *opponents*.', 'Play *through the gaps*: into the 6, out wide,', 'up the line and *in to the striker*.'],
+        title: 'Round and Round',
+        tagline: 'Up one side to the striker, back down the other.',
+        intro: ['Each line of cones is a line of *opponents*.', 'Play *through the gaps*, up to the striker', 'and *back down the other side*. It never stops.'],
         steps: [{ title: 'THE SET-UP', text: setupText }]
-          .concat(outside(false, O1, outsideText, { rotate: true }))
-          .concat(outside(true, O2, null, { give: true, rotate: true, rtText: RT1 }))
-          .concat(outside(false, O3, null, { give: true, rtText: RT1 })),
-        summary: ['*Firm* passes through the *gaps*.', 'Check off, then show *between the lines*.', 'Back-foot touch, ball away from the cones.', '*Follow your pass*, switch sides.'],
+          .concat(loopSteps([
+            { txt: loopText },
+            { mv: [1.0, 0.9, 1.1, 1.1, 1.0, 0.9, 1.1, 1.1], rtText: RT1 },
+          ])),
+        summary: ['*Firm* passes through the *gaps*.', 'Check off, then show *between the lines*.', 'Back-foot touch, ball away from the cones.', '*Follow your pass*: arrive after the ball has gone.'],
       }),
       Object.assign({}, base, {
         id: 'through-the-middle',
