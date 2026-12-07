@@ -356,13 +356,20 @@
     ctx.stroke();
     ctx.restore();
     // pitch markings: clip.marks = [{ x, y, w, h }] in pitch units, drawn as solid lines (e.g. the 6-yard box), kept on the pitch
+    // a mark with r is a circle or arc instead: { cx, cy, r, a0?, a1? } (angles in radians, 0 = pointing right)
     (marks || []).forEach(m => {
-      const [x1, y1] = toPx([m.x, m.y]), [x2, y2] = toPx([m.x + m.w, m.y + m.h]);
       ctx.save();
       roundRect(ctx, PITCH.x, PITCH.y, PITCH.w, PITCH.h, 10);
       ctx.clip();
       ctx.strokeStyle = C.pitchEdge; ctx.lineWidth = 3;
-      ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+      if (m.r != null) {
+        const [cx, cy] = toPx([m.cx, m.cy]);
+        const kx = (PITCH.w - 2 * PITCH.pad) / PITCH.uw, ky = (PITCH.h - 2 * PITCH.pad) / PITCH.uh;
+        ctx.beginPath(); ctx.ellipse(cx, cy, m.r * kx, m.r * ky, 0, m.a0 || 0, m.a1 != null ? m.a1 : 2 * Math.PI); ctx.stroke();
+      } else {
+        const [x1, y1] = toPx([m.x, m.y]), [x2, y2] = toPx([m.x + m.w, m.y + m.h]);
+        ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+      }
       ctx.restore();
     });
     // positioning arc: clip.arc = { cx, cy, rx, ry } in pitch units, the half-ellipse in front of a goal at the bottom
