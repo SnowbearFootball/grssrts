@@ -52,7 +52,7 @@
 
   const IDS = { end0: 'L0', cm0: 'L1', fb0: 'L2', w0: 'L3', end1: 'L4', cm1: 'L5', fb1: 'L6', w1: 'L7', wait0: 'L8', wait1: 'L9' };
   const START = {
-    end0: H.end.recv, cm0: H.cm.home,   // the CB starts on the ball beside his cone fb0: H.fb.home, w0: H.w.home,
+    end0: H.end.recv, cm0: H.cm.home, fb0: H.fb.home, w0: H.w.home,   // the CB starts on the ball beside his cone
     end1: sym(H.end.home), cm1: sym(H.cm.home), fb1: sym(H.fb.home), w1: sym(H.w.home),
     wait0: H.wait, wait1: OTHER_WAIT,
   };
