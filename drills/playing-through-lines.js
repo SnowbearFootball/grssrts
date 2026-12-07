@@ -210,7 +210,7 @@
   // striker → the queue. Next go on the other side.
   function oneTwo(m, r, txt, opts) {
     const p = P(m), rt = !txt, step = makeStep(rt, txt, opts.rtText);
-    const SIXc = p(44, 35), SIXr = p(38, 43), FBr = p(28, 62), Wr = p(65, 63), RUN = p(42, 53), Wrun = p(76, 67), STr = p(88, 44);
+    const SIXc = p(44, 35), SIXr = p(38, 43), FBr = p(28, 62), Wr = p(65, 63), RUN = p(50, 42), Wrun = p(76, 67), STr = p(88, 44);
     const steps = [];
     steps.push(step('INTO THE 6', 'six', Object.assign({
       tags: { [r.A]: 'FIRM', [r.B]: 'DOUBLE MOVE' },
@@ -257,7 +257,7 @@
       face: { [r.D]: STr },
       moves: [
         { id: r.D, to: Wrun, start: 0, end: 0.7, ease: 'linear' },
-        { id: r.B, path: [p(50, 56.5), p(60, 66)], start: 0.45, end: 1, arrow: false },
+        { id: r.B, to: p(60, 66), start: 0.45, end: 1, arrow: false },
       ],
       passes: [{ to: r.D, start: 0.15, end: 0.7 }],
     }, 1.0));
@@ -286,7 +286,7 @@
     six: ['The CB plays it *firm* into the 6.', 'The 6 makes a *double movement*: off, then show.'],
     fb: ['Back-foot touch: the 6 plays it *out wide*,', '*in front* of the full-back, who *steps into it*.'],
     run: ['Up the line, *in front* of the winger.', 'Now the key: the 6 *times the run*.', 'Too soon: he\'s *marked*.', 'Too late: the winger is *under pressure*.'],
-    set: ['*The extra pass*: the winger sets it inside', 'to the 6, arriving *on time*.', 'The full-back moves inside to the 6\'s spot.'],
+    set: ['*The extra pass*: the winger sets it inside', 'to the 6, arriving *on time*: central,', 'level with the cones on either wing.', 'The full-back moves inside to the 6\'s spot.'],
     back: ['The 6 plays it back *in front* of the winger:', 'a *one-two*. Winger: spin and *run onto it*.'],
     st: ['The winger plays it *in front* of the striker,', 'who *steps into it*.'],
     rotate: ['*Move on*: CB → full-back, 6 → winger,', 'full-back → 6, winger → striker.', 'The striker leaves the ball and *joins the queue*.', 'Next go: *the other side*.'],
