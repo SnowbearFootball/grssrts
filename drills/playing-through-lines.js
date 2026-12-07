@@ -14,7 +14,8 @@
  * Clip 2 The Extra Pass (coach's second drawing): end → CM (double movement) → full-back → winger; the CM TIMES HIS RUN and
  *   gets the set centrally, level with the cones on either wing, then plays it back in front of the winger (one-two);
  *   winger → other end, and it keeps going round. Move on: end → full-back, CM → winger, full-back → CM, winger → other end.
- * Clips 3 and 4: the progression, a second ball: both ends start at the same time (a spare waits behind each end).
+ * Each clip ends with the progression, a second ball: the spare behind the striker's cone (faded until then) feeds him,
+ *   and both ends play in at the same time (a spare waits behind each end).
  * One ball: a spare waits behind the CB at the start (the CB has moved on when the ball first comes back).
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom). About 1.47 units to the yard.
  */
@@ -56,10 +57,9 @@
     end1: sym(H.end.home), cm1: sym(H.cm.home), fb1: sym(H.fb.home), w1: sym(H.w.home),
     wait0: H.wait, wait1: OTHER_WAIT,
   };
-  function playersFor(two) {
-    return Object.keys(IDS).filter(k => two || k !== 'wait1')
-      .map(k => ({ id: IDS[k], team: 'a', x: START[k][0], y: START[k][1] }));
-  }
+  // the spare behind the striker's cone waits (faded) with the second ball until the progression
+  const players = Object.keys(IDS).map(k => Object.assign({ id: IDS[k], team: 'a', x: START[k][0], y: START[k][1] },
+    k === 'wait1' ? { dim: true } : {}));
 
   // A path split at a fraction of its length: [first part, rest]
   function splitPath(pts, f) {
@@ -190,20 +190,40 @@
 
   // ---------- build the steps ----------
   // kind: 'follow' | 'oneTwo'. two: two balls. segments: [{ halves, txt: [[beat texts, half 0], [half 1]] } or { halves, mv, rt }]
-  function build(kind, two, segments) {
-    const beatsOf = kind === 'follow' ? followBeats(two) : oneTwoBeats(two);
+  // segments: { halves, txt } explained, { halves, mv, rt } real time, each with two: true for two balls,
+  // or { addBall: true, title, text }: the spare behind the striker's cone feeds him a second ball.
+  // One ball must have gone round whole laps (back at the CB) before the second ball comes in.
+  function build(kind, segments) {
     const moveOn = kind === 'follow' ? followMoveOn : oneTwoMoveOn;
     const occ = Object.assign({}, IDS);
-    if (!two) delete occ.wait1;
+    occ.wait1 = null;                   // the spare behind the striker only joins in with the second ball
     const pos = {};
     Object.keys(IDS).forEach(k => { pos[IDS[k]] = START[k].slice(); });
     let carry = [];                     // runs to finish in the next step
     let pending = null;                 // one ball: the winger arriving at the other end, set once that end has passed
-    const ball = { 0: 'b1', 1: two ? 'b2' : 'b1' };
+    const ball = { 0: 'b1', 1: 'b1' };
     let half = 0;
     const steps = [];
 
     segments.forEach(seg => {
+      if (seg.addBall) {
+        // the winger heading for the CB's place goes behind him instead: he's the spare for the second ball
+        const moves = carry.map(c => {
+          const path = pending && c.id === pending.id ? c.path.slice(0, -1).concat([H.wait]) : c.path;
+          pos[c.id] = path.slice(-1)[0].slice();
+          return { id: c.id, path, start: 0, end: 0.6, arrow: false, ease: 'out' };
+        });
+        if (pending) { occ.wait0 = pending.id; pending = null; }
+        occ.wait1 = IDS.wait1;
+        carry = [];
+        steps.push({ title: seg.title, text: seg.text, dim: { [IDS.wait1]: false }, moves,
+          tags: { [occ.end1]: 'STEP IN' }, timing: { move: 2 },
+          passes2: [{ to: occ.end1, start: 0.35, end: 0.8 }] });
+        ball[1] = 'b2';
+        return;
+      }
+      const two = !!seg.two;
+      const beatsOf = kind === 'follow' ? followBeats(two) : oneTwoBeats(two);
       for (let n = 0; n < seg.halves; n++) {
         const active = two ? [0, 1] : [half];
         const roles = {};
@@ -275,10 +295,10 @@
     'A *6* and an *8*, *full-backs* and *wingers* each side, a *CB* at one end and a *striker* at the other.',
     'The CB and striker wait *behind a cone*: aim for the cone, they *step in* and play quickly.',
   ];
-  const setupText2 = [
-    'The same set-up, now with *two balls*:',
-    'the *CB* and the *striker* start *at the same time*.',
-    'A *spare player* waits behind each end.',
+  const addBallText = [
+    'Add *a second ball*: a spare behind each end.',
+    'The spare feeds the striker. Now the CB and',
+    'the striker *play in at the same time*.',
   ];
 
   const followText = [[
@@ -325,9 +345,8 @@
     { title: 'TO THE ENDS', text: ['*Aim for the cones*: the ends step in.', 'Then *round they go* again.'] },
   ]];
 
-  const RT1 = ['Now *in real time*: round and round.', '*Follow your pass* at a jog.', 'Arrive *after* the ball has moved on.'];
-  const RT_SPEED = ['As it evolves: *add speed*.', 'Pass *in front*, *step into it*,', 'and *join in the play*.'];
-  const RT_ONETWO = ['Now *in real time*: round and round.', 'CMs: *time the run*.', '*Move on* after every go.'];
+  const RT1 = ['Now *in real time*: round and round.', '*Follow your pass*: arrive after the ball has gone.', 'As it evolves: *add speed*.'];
+  const RT_ONETWO = ['Now *in real time*: round and round.', 'CMs: *time the run*. *Move on* after every go.', 'As it evolves: *add speed*.'];
   const RT_TWO = ['*In real time*: two balls, both ends.', '*Heads up*, *talk*, keep it moving.'];
 
   // ---------- the clips ----------
@@ -351,8 +370,7 @@
     legendTeams: [{ label: 'Players', color: '#2fbf7f' }],
     keyPhrase: { big: 'PLAY THROUGH', small: 'Find the gap, receive between the lines' },
   };
-  const oneBall = { players: playersFor(false), ball: { owner: IDS.end0 } };
-  const twoBalls = { players: playersFor(true), ball: { owner: IDS.end0 }, ball2: { owner: IDS.end1 } };
+  const balls = { players, ball: { owner: IDS.end0 }, ball2: { owner: IDS.wait1 } };
 
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
@@ -420,60 +438,38 @@
     ],
 
     clips: [
-      Object.assign({}, base, oneBall, {
+      Object.assign({}, base, balls, {
         id: 'round-and-round',
         video: 'videos/playing-through-lines-1.mp4',
         kicker: 'Clip 1 · find the gap',
         title: 'Round and Round',
-        tagline: 'Up one side to the striker, back down the other.',
-        intro: ['Each line of cones is a line of *opponents*.', 'Play *through the gaps*, up to the striker', 'and *back down the other side*. It never stops.'],
-        steps: [{ title: 'THE SET-UP', text: setupText }].concat(build('follow', false, [
+        tagline: 'Up one side, back down the other. Then a second ball.',
+        intro: ['Each line of cones is a line of *opponents*.', 'Play *through the gaps*, up to the striker', 'and *back down the other side*. Then add *a second ball*.'],
+        steps: [{ title: 'THE SET-UP', text: setupText }].concat(build('follow', [
           { halves: 2, txt: followText },
           { halves: 2, mv: [1.0, 0.9, 1.1, 1.1], rt: RT1 },
-          { halves: 2, mv: [0.8, 0.7, 0.85, 0.85], rt: RT_SPEED },
+          { addBall: true, title: 'PROGRESSION: A SECOND BALL', text: addBallText },
+          { halves: 1, two: true, txt: twoFollowText },
+          { halves: 2, two: true, mv: [1.0, 0.9, 1.1, 1.1], rt: RT_TWO },
         ])),
-        summary: ['*Firm* passes through the *gaps*.', '6 and 8: *double movement*, then show.', 'Pass *in front*: *step into it*.', '*Follow your pass*: arrive after the ball has gone.'],
+        summary: ['*Firm* passes through the *gaps*.', '6 and 8: *double movement*, then show.', 'Pass *in front*: *step into it*.', 'Add speed, then *a second ball*.'],
       }),
-      Object.assign({}, base, oneBall, {
+      Object.assign({}, base, balls, {
         id: 'the-extra-pass',
         video: 'videos/playing-through-lines-2.mp4',
         kicker: 'Clip 2 · timing of the run',
         title: 'The Extra Pass',
-        tagline: 'The 6 times his run for a one-two with the winger.',
-        intro: ['Now add *an extra pass*.', 'The 6 *times his run* to get it from the winger,', 'then plays it back *in front* of him: a *one-two*.'],
+        tagline: 'The 6 times his run for a one-two. Then a second ball.',
+        intro: ['Now add *an extra pass*.', 'The 6 *times his run* to get it from the winger,', 'and plays it *first time*, back in front of him.'],
         keyPhrase: { big: 'TIME THE RUN', small: 'Too soon: marked. Too late: we lose it' },
-        steps: [{ title: 'THE SET-UP', text: setupText }].concat(build('oneTwo', false, [
+        steps: [{ title: 'THE SET-UP', text: setupText }].concat(build('oneTwo', [
           { halves: 2, txt: oneTwoText },
           { halves: 2, mv: [1.0, 0.9, 1.2, 0.8, 1.0, 1.0], rt: RT_ONETWO },
+          { addBall: true, title: 'PROGRESSION: A SECOND BALL', text: addBallText },
+          { halves: 1, two: true, txt: twoOneTwoText },
+          { halves: 2, two: true, mv: [1.0, 0.9, 1.2, 0.8, 1.0, 1.0], rt: RT_TWO },
         ])),
-        summary: ['CM: *time the run*. Not too soon, not too late.', 'Winger *sets it* inside: the extra pass.', '*First time*, back *in front*: a *one-two*.', '*Move on*, and round it goes.'],
-      }),
-      Object.assign({}, base, twoBalls, {
-        id: 'two-balls-round',
-        video: 'videos/playing-through-lines-3.mp4',
-        kicker: 'Clip 3 · progression',
-        title: 'Two Balls: Round and Round',
-        tagline: 'Both ends start at the same time.',
-        intro: ['The progression: *a second ball*.', 'The CB and the striker *start together*,', 'and both balls go *round and round*.'],
-        steps: [{ title: 'THE SET-UP', text: setupText2 }].concat(build('follow', true, [
-          { halves: 1, txt: twoFollowText },
-          { halves: 3, mv: [1.0, 0.9, 1.1, 1.1], rt: RT_TWO },
-        ])),
-        summary: ['*Two balls*, both ends at once.', '*Heads up* and *talk*.', 'Pass *in front*, *step into it*.', '*Follow your pass*.'],
-      }),
-      Object.assign({}, base, twoBalls, {
-        id: 'two-balls-extra-pass',
-        video: 'videos/playing-through-lines-4.mp4',
-        kicker: 'Clip 4 · progression',
-        title: 'Two Balls: The Extra Pass',
-        tagline: 'Both ends start together, with the one-two.',
-        intro: ['The extra pass with *a second ball*.', 'Both ends *start together*:', 'the 6 and the 8 *time their runs*.'],
-        keyPhrase: { big: 'TIME THE RUN', small: 'Too soon: marked. Too late: we lose it' },
-        steps: [{ title: 'THE SET-UP', text: setupText2 }].concat(build('oneTwo', true, [
-          { halves: 1, txt: twoOneTwoText },
-          { halves: 3, mv: [1.0, 0.9, 1.2, 0.8, 1.0, 1.0], rt: RT_TWO },
-        ])),
-        summary: ['*Two balls*, both ends at once.', 'CMs: *time the run*.', 'Back *in front* of the winger: *one-two*.', '*Move on*, and round they go.'],
+        summary: ['CM: *time the run*. Not too soon, not too late.', 'Winger *sets it* inside: the extra pass.', '*First time*, back *in front*: a *one-two*.', 'Then *a second ball*: both ends at once.'],
       }),
     ],
   });
