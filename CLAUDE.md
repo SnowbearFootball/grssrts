@@ -195,6 +195,13 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   (no back-foot touch) back in front of the winger; move on: end → full-back, CM → winger, full-back → CM, winger → other end). Each clip:
   explained lap, real-time lap ("as it evolves, add speed"), then the progression in the same clip: a second ball (faded spare behind the
   striker feeds him; both ends play in at once, a spare behind each end). Engine: a `marks` entry with `r` draws a circle/arc.
+  Play Through the Middle (attacking, Tactical, U15+, owner's own plan; id `play-through-middle`): 18 yd end zone + goal + keeper each end,
+  10 yd middle zone with a 20 yd central channel (shaded side zones either side: passing through them is allowed but no point), about 40 yds wide
+  (vary for age and numbers). 8 greens (3 per end zone + 2 in the middle) v 4 reds in the middle zone: 2 press the end with the ball (either end),
+  2 block the lanes. Through the middle to the other end = 1 point, then play back. Reds win it = score in either goal, quickly; greens who lose it
+  react straight away. Owner's corrections: keepers in both goals; the end-zone three are never a flat line (depth for angles, drags the press out
+  of shape); the keeper is a passing option whenever in possession (4 v 2 against the press; a note is enough, no need to animate it every time);
+  if you can play through, do it (no extra passes). 3 clips: Through the Middle; Win It, Score Quickly; Lose It? React!
 - 1 v 1 Moves (Home Ground Juniors: step-over, drag-back, Cruyff turn, feet view) was tried on branch `draft/one-v-one-moves` (never merged; it also has solo-engine extras: step-over, fake, feet follow, half turn). Owner: "not great, detail is lacking", left for now. Still on the Coming soon list.
 - Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
