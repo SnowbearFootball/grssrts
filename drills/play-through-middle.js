@@ -4,7 +4,7 @@
  *
  * About 40 yds wide: an 18 yd end zone at each end (goal in each) and a 10 yd middle zone. In the middle zone a 20 yd central
  * channel (cones); the two shaded side zones are either side of it.
- * Greens (8): 3 in each end zone + 2 in the middle. Reds (4) in the middle zone: 2 press the end with the ball (either end),
+ * Keeper in each goal. Greens (8): 3 in each end zone (staggered for depth, keeper is a passing option: 4 v 2) + 2 in the middle. Reds (4) in the middle zone: 2 press the end with the ball (either end),
  * the other 2 block the lanes. Greens play through the central channel to the other end = 1 point, then play back the other way.
  * Through a shaded side zone is allowed but is no point. Reds win it = score in either goal, quickly. Greens who lose it react
  * straight away to stop the goal threat. Vary the size for age and numbers.
@@ -13,14 +13,17 @@
 (function () {
   const GREEN = '#2fbf7f', RED = '#e5484d';
 
+  // end-zone threes are staggered (depth, not a flat line): centre deep, the two wide players higher
   const START = {
-    t1: [28, 19], t2: [50, 20], t3: [72, 19],
+    gT: [50, 4], gB: [50, 71],
+    t1: [27, 22], t2: [50, 14], t3: [73, 24],
     m1: [40, 37], m2: [61, 36.5],
-    b1: [28, 61], b2: [50, 57], b3: [72, 61],
+    b1: [27, 53], b2: [50, 61], b3: [73, 51],
     o1: [42, 31.5], o2: [58, 31], o3: [55, 41.5], o4: [44, 43],
   };
+  const TEAM = { gT: 'k', gB: 'k' };
   const players = () => Object.keys(START).map(id => ({
-    id, team: id[0] === 'o' ? 'r' : 'g', x: START[id][0], y: START[id][1],
+    id, team: TEAM[id] || (id[0] === 'o' ? 'r' : 'g'), label: TEAM[id] ? 'GK' : undefined, x: START[id][0], y: START[id][1],
   }));
   // real-time copy of the explained steps: no arrows, labels or lines, quicker
   const realTime = (steps, last) => steps.map((st, i) => {
@@ -61,31 +64,32 @@
     ball: { owner: 't2' },
   };
 
-  // ---------- reds press the top end ----------
+  // ---------- reds press the top end: keeper makes it 4 v 2 ----------
   const pressTop = {
-    title: 'REDS PRESS', text: ['Two reds *press* the end with the ball.', 'The other two *block the lanes* in the middle.'],
-    tags: { o1: 'PRESS', o2: 'PRESS', o3: 'BLOCK', o4: 'BLOCK' }, timing: { move: 3 },
+    title: 'REDS PRESS', text: ['Two reds *press*, two *block the lanes*.', 'Not a flat line: *depth* gives angles.', 'Keeper is an option: *4 v 2*.'],
+    tags: { o1: 'PRESS', o2: 'PRESS', o3: 'BLOCK', o4: 'BLOCK', gT: 'FREE MAN' }, timing: { move: 3.2, read: 2.2 },
+    face: { gT: [60, 30] },
     moves: [
-      { id: 'o2', to: [54, 24], start: 0, end: 0.55 },
-      { id: 'o1', to: [38, 24.5], start: 0, end: 0.8 },
-      { id: 'o3', to: [52, 37.5], start: 0.1, end: 0.6, arrow: false },
+      { id: 'o1', path: [[45, 18], [45, 14]], start: 0, end: 0.95 },
+      { id: 'o2', to: [54, 20], start: 0, end: 0.5 },
+      { id: 'o3', to: [53, 37.5], start: 0.1, end: 0.6, arrow: false },
       { id: 'o4', to: [46.5, 40.5], start: 0.1, end: 0.6, arrow: false },
-      { id: 't1', to: [26, 22], start: 0.2, end: 0.6, arrow: false },
+      { id: 't2', to: [60, 15], start: 0.5, end: 0.9, arrow: false },
     ],
-    passes: [{ to: 't1', start: 0.4, end: 0.65 }],
+    passes: [{ to: 'gT', start: 0.35, end: 0.6 }],
   };
 
   // ---------- clip 1: a point each way ----------
   const c1 = [
     pressTop,
     {
-      title: 'SHARP PASSING', text: ['Move it *quickly*: drag the press across.', 'Middle players: *check away, then show*.'],
-      tags: { m2: 'DOUBLE MOVE', t2: 'MOVE IT' }, timing: { move: 3.2 },
-      passes: [{ to: 't2', start: 0, end: 0.25 }, { to: 't3', start: 0.35, end: 0.6 }],
+      title: 'DRAG THE PRESS', text: ['Press *dragged deep*: play round it.', 'Middle players: *check away, then show*.'],
+      tags: { t3: 'FREE MAN', m2: 'DOUBLE MOVE' }, timing: { move: 3.2 },
+      passes: [{ to: 't3', start: 0.05, end: 0.4 }],
       moves: [
-        { id: 't2', to: [48, 18], start: 0, end: 0.25, arrow: false },
-        { id: 'o1', to: [45, 22.5], start: 0.2, end: 0.75, arrow: false },
-        { id: 'o2', to: [63, 23.5], start: 0.35, end: 0.9, arrow: false },
+        { id: 'o2', to: [65, 23], start: 0.25, end: 0.85, arrow: false },
+        { id: 'o1', to: [51, 18], start: 0.2, end: 0.8, arrow: false },
+        { id: 't2', to: [57, 13], start: 0.3, arrow: false },
         { id: 'm2', path: [[64, 34], [57, 39.5]], start: 0.35, end: 0.9 },
         { id: 'o3', to: [50, 39], start: 0.5, arrow: false },
       ],
@@ -95,26 +99,27 @@
       tags: { m2: 'OPEN UP', b2: '1 POINT' }, timing: { move: 3 },
       passes: [{ to: 'm2', start: 0, end: 0.3 }, { to: 'b2', start: 0.48, end: 0.8 }],
       moves: [
-        { id: 'b2', to: [52, 54], start: 0.15, end: 0.5 },
+        { id: 'b2', to: [51, 56], start: 0.15, end: 0.5 },
         { id: 'o3', to: [53.5, 41.5], start: 0.25, end: 0.6, arrow: false },
-        { id: 't3', to: [69, 22], start: 0.1, arrow: false },
+        { id: 't3', to: [70, 25], start: 0.1, arrow: false },
       ],
     },
     {
-      title: 'NOW PLAY BACK', text: ['Now *back the other way*.', 'Two reds press the bottom, *two block* the middle.'],
-      tags: { o3: 'PRESS', o4: 'PRESS', o1: 'BLOCK', o2: 'BLOCK' }, timing: { move: 3 },
+      title: 'NOW PLAY BACK', text: ['Now *back the other way*.', 'Two press the bottom, *two block*.', 'Use the keeper: *4 v 2*.'],
+      tags: { o3: 'PRESS', o4: 'PRESS', o1: 'BLOCK', o2: 'BLOCK', gB: 'FREE MAN' }, timing: { move: 3.6 },
+      face: { gB: [27, 53] },
       moves: [
-        { id: 'o3', to: [55, 51], start: 0, end: 0.6 },
-        { id: 'o4', to: [34, 55], start: 0.1, end: 0.8 },
-        { id: 'o1', to: [44, 35], start: 0, end: 0.7 },
+        { id: 'o3', path: [[52, 52], [54, 62]], start: 0, end: 0.75 },
+        { id: 'o4', to: [33, 51], start: 0.3, end: 0.95 },
+        { id: 'o1', to: [42, 35], start: 0, end: 0.7 },
         { id: 'o2', to: [57, 34], start: 0, end: 0.7 },
-        { id: 'b2', to: [49, 55], start: 0, end: 0.35, arrow: false },
+        { id: 'b2', to: [45, 59], start: 0.3, end: 0.6, arrow: false },
         { id: 't1', to: START.t1, start: 0.2, arrow: false },
         { id: 't2', to: START.t2, start: 0.2, arrow: false },
         { id: 't3', to: START.t3, start: 0.2, arrow: false },
         { id: 'm2', to: [61, 37.5], start: 0.2, arrow: false },
       ],
-      passes: [{ to: 'b1', start: 0.35, end: 0.6 }],
+      passes: [{ to: 'gB', start: 0.2, end: 0.42 }, { to: 'b1', start: 0.58, end: 0.85 }],
     },
     {
       title: 'UP, BACK, THROUGH', text: ['Into the middle, *set it back*...', '...and a firm pass *splits the two*.', 'To the top end: *1 point*.'],
@@ -122,11 +127,11 @@
       passes: [{ to: 'm1', start: 0.05, end: 0.28 }, { to: 'b2', start: 0.36, end: 0.55 }, { to: 't2', start: 0.65, end: 0.95 }],
       moves: [
         { id: 'm1', to: [38, 41], start: 0, end: 0.22 },
-        { id: 'b2', to: [47, 54], start: 0.2, end: 0.5, arrow: false },
+        { id: 'b2', to: [47, 55], start: 0.2, end: 0.5, arrow: false },
         { id: 't2', to: [49, 24], start: 0.5, end: 0.85 },
-        { id: 'o4', to: [32, 58], start: 0, end: 0.3, arrow: false },
-        { id: 'o3', to: [52, 52], start: 0.3, end: 0.6, arrow: false },
-        { id: 'o1', to: [42, 38], start: 0.1, end: 0.4, arrow: false },
+        { id: 'o4', to: [31, 56], start: 0, end: 0.3, arrow: false },
+        { id: 'o3', to: [53, 55], start: 0.2, end: 0.7, arrow: false },
+        { id: 'o1', to: [41, 38], start: 0.1, end: 0.4, arrow: false },
       ],
     },
   ];
@@ -136,28 +141,37 @@
     pressTop,
     {
       title: 'REDS WIN IT', text: ['A forced pass into the middle.', 'The blocker *reads it* and wins it.'],
-      tags: { o4: 'WON IT!' }, timing: { move: 2.6 },
-      moves: [{ id: 'o4', to: [36, 31.5], start: 0.05, end: 0.5, arrow: false }],
-      passes: [{ to: 'o4', start: 0.15, end: 0.5 }],
+      tags: { o4: 'WON IT!' }, timing: { move: 3 },
+      passes: [{ to: 't1', start: 0, end: 0.35 }, { to: 'o4', start: 0.5, end: 0.8 }],
+      moves: [
+        { id: 'o4', to: [36, 31.5], start: 0.4, end: 0.8, arrow: false },
+        { id: 'o1', to: [41, 17], start: 0.15, end: 0.7, arrow: false },
+        { id: 'o2', to: [57, 18], start: 0.3, arrow: false },
+        { id: 't2', to: [55, 11], start: 0.1, end: 0.5, arrow: false },
+      ],
     },
     {
       title: 'SCORE QUICKLY', text: ['Win it? Score in *either goal*.', 'Top goal is close, greens are out of shape: *go now*.', 'Greens: *react*, press the ball, get back.'],
       tags: { o2: 'RUN', t1: 'CLOSE DOWN', t2: 'RECOVER' }, timing: { move: 2.8 },
       passes: [{ to: 'o2', start: 0.3, end: 0.65 }],
       moves: [
-        { id: 'o2', to: [57, 14], start: 0, end: 0.62 },
+        { id: 'o2', to: [64, 14], start: 0, end: 0.62 },
         { id: 't1', to: [31, 28], start: 0.1, end: 0.7 },
-        { id: 't2', to: [45.5, 9], start: 0.1, end: 0.9 },
-        { id: 't3', to: [64, 13], start: 0.2, end: 0.9, arrow: false },
-        { id: 'o1', to: [43, 16], start: 0.2, end: 0.9, arrow: false },
+        { id: 't2', to: [47, 10], start: 0.1, end: 0.9 },
+        { id: 't3', to: [68, 17], start: 0.2, end: 0.9, arrow: false },
+        { id: 'o1', to: [43, 14], start: 0.2, end: 0.9, arrow: false },
         { id: 'm1', to: [42, 30], start: 0.2, arrow: false },
+        { id: 'gT', to: [52, 4.5], start: 0.4, arrow: false },
       ],
     },
     {
       title: 'SHOOT', text: ['First touch, *shot on target*.', 'Before they get back.'],
       tags: { o2: 'SHOOT' }, shot: [52.5, -2], timing: { move: 2.2 },
-      ball: { to: [52.5, -2.5], start: 0.15, end: 0.45 },
-      moves: [{ id: 't2', to: [47.5, 6.5], start: 0.1, end: 0.45, arrow: false }],
+      ball: { to: [52.5, -2.5], start: 0.15, end: 0.42 },
+      moves: [
+        { id: 'gT', to: [53.5, 4], start: 0.25, end: 0.5, arrow: false },
+        { id: 't2', to: [46, 9], start: 0.1, end: 0.45, arrow: false },
+      ],
     },
   ];
 
@@ -167,11 +181,11 @@
       title: 'REDS PRESS', text: ['Greens have it at the *bottom*.', 'Two reds press, *two block* the middle.'],
       tags: { o3: 'PRESS', o4: 'PRESS', o1: 'BLOCK', o2: 'BLOCK' }, timing: { move: 3 },
       moves: [
-        { id: 'o4', to: [44, 52], start: 0, end: 0.5 },
-        { id: 'o3', to: [63, 54], start: 0, end: 0.85 },
+        { id: 'o4', to: [41, 55], start: 0, end: 0.5 },
+        { id: 'o3', to: [65, 49], start: 0, end: 0.85 },
         { id: 'o1', to: [45, 36], start: 0, end: 0.6 },
         { id: 'o2', to: [57, 35], start: 0, end: 0.6 },
-        { id: 'b3', to: [70, 60], start: 0.2, end: 0.6, arrow: false },
+        { id: 'b3', to: [72, 52], start: 0.2, end: 0.6, arrow: false },
       ],
       passes: [{ to: 'b3', start: 0.4, end: 0.65 }],
     },
@@ -186,13 +200,14 @@
       tags: { m2: 'CLOSE DOWN', b3: 'CLOSE DOWN', t2: 'GOAL-SIDE', b2: 'GOAL-SIDE' }, timing: { move: 2.8 },
       moves: [
         { id: 'm2', to: [59.5, 38], start: 0, end: 0.5 },
-        { id: 'b3', to: [65, 47.5], start: 0, end: 0.6 },
-        { id: 't2', to: [51, 13], start: 0, end: 0.8 },
-        { id: 'b2', to: [50, 65], start: 0, end: 0.8 },
-        { id: 'b1', to: [38, 62], start: 0.1, arrow: false },
+        { id: 'b3', to: [65.5, 46.5], start: 0, end: 0.6 },
+        { id: 't2', to: [52, 11], start: 0, end: 0.8 },
+        { id: 'b2', to: [51, 64], start: 0, end: 0.8 },
+        { id: 'b1', to: [36, 58], start: 0.1, arrow: false },
         { id: 't3', to: [64, 21], start: 0.1, arrow: false },
         { id: 'o1', to: [47, 42.5], start: 0.1, end: 0.7, arrow: false },
-        { id: 'o3', to: [58, 48], start: 0.1, arrow: false },
+        { id: 'o3', to: [59, 50], start: 0.1, arrow: false },
+        { id: 'o4', to: [41, 50], start: 0.1, arrow: false },
       ],
     },
     {
@@ -231,7 +246,7 @@
     cards: [
       { title: 'Greens (on the ball)', lead: 'Play *through the middle*, sharp.',
         columns: [
-          { heading: 'Play through', items: ['*Sharp passing*: one and two touch', 'Middle players check away, then show', 'Pass on angles, open up, back foot', 'Through the middle to the other end = *1 point*'] },
+          { heading: 'Play through', items: ['Not a flat line: *depth* for angles', 'Use the keeper: *4 v 2* v the press', '*Sharp passing*: drag the press out of shape', 'Middle players check away, then show', 'Pass on angles, open up, back foot', 'Through the middle to the other end = *1 point*'] },
           { heading: 'Lose it?', items: ['*React straight away*', 'Nearest two press the ball', 'Everyone else gets *goal-side*', 'Win it back, play forward again'] },
         ],
         phrase: { big: 'THROUGH THE MIDDLE', small: 'Sharp passes, sharp movement' } },
@@ -250,16 +265,18 @@
     ],
     training: {
       area: 'About 40 yds wide: an 18 yd end zone with a goal at each end and a 10 yd middle zone. A 20 yd central channel coned in the middle zone. Vary the size by age and numbers.',
-      players: '8 greens (3 in each end zone, 2 in the middle) and 4 reds in the middle zone (12 in total).',
-      equipment: 'Cones for the zones and the channel, bibs in 2 colours, 2 goals, plenty of balls.',
+      players: '8 greens (3 in each end zone, 2 in the middle), 4 reds in the middle zone and a keeper in each goal (14 in total).',
+      equipment: 'Cones for the zones and the channel, bibs in 2 colours, 2 goals, 2 keepers, plenty of balls.',
       setup: [
         'Greens play through the central channel from one end zone to the other = 1 point. Then play back the other way.',
         'Two reds press the end with the ball (either end); the other two block the lanes in the middle.',
+        'The end-zone three keep the ball with depth, not a flat line, to make passing angles and drag the press out of shape. The keeper is a passing option: 4 v 2 against the press.',
         'Greens can pass through the shaded side zones, but it doesn\'t count as a point.',
-        'Reds win it = score in either goal, quickly. The greens who lose it react straight away to stop the goal threat.',
+        'Reds win it = score in either goal past the keeper, quickly. The greens who lose it react straight away to stop the goal threat.',
       ],
     },
     questions: [
+      'Are we in a flat line? Where is the angle?',
       'Where is the gap between the two blockers?',
       'When should the middle player show for it?',
       'Which way are you facing when you receive in the middle?',
@@ -272,10 +289,10 @@
         id: 'through-the-middle', video: 'videos/play-through-middle-1.mp4', kicker: 'Clip 1',
         title: 'Through the Middle',
         tagline: 'End to end through the central channel.',
-        intro: ['Greens play through the *central channel* for a point.', 'Two reds press, *two block the lanes*.', 'Then *play back* the other way.'],
-        steps: [{ title: 'THE SET-UP', text: ['*3 greens* each end, *2 in the middle*, 4 reds.', 'Through the *central channel* to the other end = *1 point*.', 'Through a shaded side zone: allowed, *no point*.'] }]
+        intro: ['Greens play through the *central channel* for a point.', 'Depth, not a flat line. *Keeper makes it 4 v 2*.', 'Then *play back* the other way.'],
+        steps: [{ title: 'THE SET-UP', text: ['*3 greens* each end, *2 in the middle*, 4 reds, 2 keepers.', 'Through the *central channel* to the other end = *1 point*.', 'Through a shaded side zone: allowed, *no point*.'] }]
           .concat(c1, realTime(c1, ['Sharp passing, *through the middle*, both ways.'])),
-        summary: ['*Sharp passing*: move the press.', 'Middle players *check away, then show*.', 'Through the middle = *1 point*, then back.'],
+        summary: ['*Depth* and the keeper: *4 v 2*.', 'Middle players *check away, then show*.', 'Through the middle = *1 point*, then back.'],
       }),
       Object.assign({}, common, {
         id: 'win-it-score', video: 'videos/play-through-middle-2.mp4', kicker: 'Clip 2',
