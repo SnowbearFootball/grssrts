@@ -246,7 +246,7 @@
     cards: [
       { title: 'Greens (on the ball)', lead: 'Play *through the middle*, sharp.',
         columns: [
-          { heading: 'Play through', items: ['Not a flat line: *depth* for angles', 'Use the keeper: *4 v 2* v the press', '*Sharp passing*: drag the press out of shape', 'Middle players check away, then show', 'Pass on angles, open up, back foot', 'Through the middle to the other end = *1 point*'] },
+          { heading: 'Play through', items: ['Not a flat line: *depth* for angles', 'Keeper is an option *whenever we have it*: 4 v 2 v the press', '*Sharp passing*: drag the press out of shape', 'Middle players check away, then show', 'Pass on angles, open up, back foot', 'Through the middle to the other end = *1 point*'] },
           { heading: 'Lose it?', items: ['*React straight away*', 'Nearest two press the ball', 'Everyone else gets *goal-side*', 'Win it back, play forward again'] },
         ],
         phrase: { big: 'THROUGH THE MIDDLE', small: 'Sharp passes, sharp movement' } },
@@ -270,7 +270,7 @@
       setup: [
         'Greens play through the central channel from one end zone to the other = 1 point. Then play back the other way.',
         'Two reds press the end with the ball (either end); the other two block the lanes in the middle.',
-        'The end-zone three keep the ball with depth, not a flat line, to make passing angles and drag the press out of shape. The keeper is a passing option: 4 v 2 against the press.',
+        'The end-zone three keep the ball with depth, not a flat line, to make passing angles and drag the press out of shape. The keeper is a passing option whenever the greens have the ball: 4 v 2 against the press. If you can play through, do it: no extra passes needed.',
         'Greens can pass through the shaded side zones, but it doesn\'t count as a point.',
         'Reds win it = score in either goal past the keeper, quickly. The greens who lose it react straight away to stop the goal threat.',
       ],
