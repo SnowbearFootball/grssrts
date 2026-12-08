@@ -598,6 +598,7 @@
     RECOVER: { get bg() { return C.accent; }, fg: '#fff' },
     'GOAL-SIDE': { bg: '#16351f', fg: '#fff' },
     'ONE-TWO': { bg: '#16351f', fg: '#fff' },
+    '1 POINT': { get bg() { return C.accent; }, fg: '#fff' },
     'AROUND THE CORNER': { bg: '#16351f', fg: '#fff' },
     BACK: { bg: '#16351f', fg: '#fff' },
     'FIRST TIME': { get bg() { return C.accent; }, fg: '#fff' },
