@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Play Through the Middle (Attacking · playing through the centre, transition)
- * From the owner's own plan (U15+). draft: true keeps it off the site until approved (index.html?drafts#play-through-middle).
+ * SESSION: Play Through the Middle (Attacking · playing through the centre, transition)
+ * From the owner's own plan (U15+).
  *
  * About 40 yds wide: an 18 yd end zone at each end (goal in each) and a 10 yd middle zone. In the middle zone a 20 yd central
  * channel (cones); the two shaded side zones are either side of it.
@@ -231,7 +231,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'play-through-middle',
-    draft: true,
     title: 'Play Through the Middle',
     subtitle: 'Play through the centre, react when you lose it',
     type: 'Tactical',
