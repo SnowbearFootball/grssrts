@@ -3,6 +3,9 @@
 // AREAS: the other parts of the site (solo practice, coach requests, shop).
 // To rename anything, change `name` here; the id is the page address (grssrts.co.uk/#<id>).
 window.CATEGORIES = [
+  // Warm & Ready: warm-ups (sessions with warmUp: true). draft: shows only with ?drafts until approved.
+  { id: 'warm-ready', name: 'Warm & Ready', draft: true, blurb: 'Get warm, get ready, fewer injuries. Start every session here.',
+    icon: '<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 0-5 1-7.5z"/>' },
   { id: 'goalkeeping', name: 'Goalkeeping', blurb: 'Handling, footwork, positioning and distribution.',
     icon: '<path d="M3 19V7h18v12"/><path d="M3 7l3 3h12l3-3"/><path d="M6 10v9M18 10v9"/>' },
   { id: 'defending', name: 'Defending', blurb: 'Team shape, pressing and winning the ball back.',
