@@ -208,7 +208,7 @@
     title: 'Warm-Up: Weave, Meet, Sprint',
     subtitle: 'A partner warm-up: weave, compete, sprint, then add a ball',
     type: 'Technical',
-    category: 'attacking',
+    category: 'warm-ready',
     warmUp: true,   // shown in Warm & Ready once that section is live
     topics: ['Warm-ups', 'Dribbling'],
     squad: [6, 16],
