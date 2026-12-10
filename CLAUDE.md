@@ -305,9 +305,9 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   Hides the USP cards, the Dugout promo box and "More from" tiles (still in the menu). Computer: benefit line on one line, sized to
   the tagline width. Phones: tagline bigger (stagger kept: owner likes it), order: tagline, benefit in a green pill (cream + orange words, two centred lines), the clip full width, then Find a session / Join free; the lede line is hidden on phones. (Owner felt option B read as "one long title".) Pill centred under the tagline (phone and computer).
 
-- Warm & Ready (LIVE since 9 Dec 2026, owner chose to go live with one warm-up): a 4th section for warm-ups (`category: 'warm-ready'`), first tile,
-  orange, tagline "Get warm, get ready, fewer injuries. Start every session here." Every other session page links "Warm up first: X ›" (only a
-  warm-up that suits the session's age, so none for U6–U8 yet). Owner chose the name over The Tunnel / Get Set etc. Needs more warm-ups, incl. U6–U8.
+- Warm & Ready (a warm-ups section, 4th tile) went live 9 Dec 2026, then was REMOVED 10 Dec at the owner's request: "most know warm ups for
+  their teams, even if it's just playing a game". Don't suggest a warm-ups section again. Weave, Meet, Sprint stays in Attacking; the
+  "Warm-ups" topic stays so Refine can find it. No "Warm up first" link on sessions.
 
 - Installable web app (PWA) with clips saved for offline use at training; icons are ready. App stores later.
 - Per-session link previews for WhatsApp.

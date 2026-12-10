@@ -105,10 +105,6 @@
   .section-head h2 { margin: 0; font-size: 24px; }
   .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
   .mains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
-  @media (min-width: 761px) { .mains.four { grid-template-columns: repeat(4, 1fr); } }
-  .main-tile.warm { background: linear-gradient(180deg, #f07a3d, #d9622b); } .main-tile.warm svg { stroke: #fff; } .main-tile.warm small, .main-tile.warm .count { color: #fff3ea; }
-  .warm-first { display: inline-flex; gap: 6px; align-items: center; margin: 8px 0 0; font-weight: 700; font-size: 14px; color: var(--accent-ink); text-decoration: none; background: #fde8dc; border: 1px solid #f6c9ad; border-radius: 999px; padding: 5px 12px; }
-  .warm-first:hover { border-color: var(--accent); }
   .main-tile { background: var(--forest); color: var(--cream); border: 0; border-radius: 14px; padding: 18px; text-align: left; cursor: pointer;
     display: grid; gap: 6px; align-content: start; min-width: 0; text-decoration: none; }
   .main-tile svg { width: 30px; height: 30px; fill: none; stroke: var(--accent-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -629,7 +625,6 @@
     .nav { width: 100%; justify-content: center; flex-wrap: nowrap; position: relative; }
     .nav a { font-size: 13.5px; padding: 5px 7px; }
     .nav > .sep { display: none; }
-    .nav.four { flex-wrap: wrap; row-gap: 6px; }
     .more { display: block; margin-left: 4px; }
     .more-btn { display: inline-flex; white-space: nowrap; align-items: center; gap: 4px; background: var(--paper); border: 1px solid var(--edge); border-radius: 999px;
       padding: 5px 11px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
@@ -871,62 +866,59 @@
 </div>
 
 <div id="print-plan" aria-hidden="true"></div>
-<script src="js/vendor/qrcode.js?v=202612090833"></script>
-<script src="js/logo-data.js?v=202612090833"></script>
-<script src="js/drill-engine.js?v=202612090833"></script>
-<script src="js/categories.js?v=202612090833"></script>
-<script src="js/mascots.js?v=202612090833"></script>
-<script src="js/home-clip.js?v=202612090833"></script>
+<script src="js/vendor/qrcode.js?v=202612101924"></script>
+<script src="js/logo-data.js?v=202612101924"></script>
+<script src="js/drill-engine.js?v=202612101924"></script>
+<script src="js/categories.js?v=202612101924"></script>
+<script src="js/mascots.js?v=202612101924"></script>
+<script src="js/home-clip.js?v=202612101924"></script>
 <!-- Sessions: add one script tag per session file -->
-<script src="drills/splash-and-ripple.js?v=202612090833"></script>
-<script src="drills/shoot-and-recover.js?v=202612090833"></script>
-<script src="drills/transfer-rondo.js?v=202612090833"></script>
-<script src="drills/set-position.js?v=202612090833"></script>
-<script src="drills/ball-mastery.js?v=202612090833"></script>
-<script src="drills/long-range-shooting.js?v=202612090833"></script>
-<script src="drills/rotation-of-positions.js?v=202612090833"></script>
-<script src="drills/combination-play.js?v=202612090833"></script>
-<script src="drills/switching-play-square.js?v=202612090833"></script>
-<script src="drills/switch-of-play.js?v=202612090833"></script>
-<script src="drills/intercepting.js?v=202612090833"></script>
-<script src="drills/blocking-shots.js?v=202612090833"></script>
-<script src="drills/y-passing.js?v=202612090833"></script>
-<script src="drills/diamond-passing.js?v=202612090833"></script>
-<script src="drills/penetration-dribbling.js?v=202612090833"></script>
-<script src="drills/midfield-three.js?v=202612090833"></script>
-<script src="drills/defending-442.js?v=202612090833"></script>
-<script src="drills/five-a-side-shape.js?v=202612090833"></script>
-<script src="drills/dribbling.js?v=202612090833"></script>
-<script src="drills/dribbling-1v1.js?v=202612090833"></script>
-<script src="drills/dribbling-space-overload.js?v=202612090833"></script>
-<script src="drills/defending-outnumbered.js?v=202612090833"></script>
-<script src="drills/short-passing.js?v=202612090833"></script>
-<script src="drills/long-range-passing.js?v=202612090833"></script>
-<script src="drills/close-range-finishing.js?v=202612090833"></script>
-<script src="drills/long-range-finishing.js?v=202612090833"></script>
-<script src="drills/creating-space.js?v=202612090833"></script>
-<script src="drills/defending-matched-up.js?v=202612090833"></script>
-<script src="drills/transition-play.js?v=202612090833"></script>
-<script src="drills/combine-to-shoot.js?v=202612090833"></script>
-<script src="drills/up-back-through.js?v=202612090833"></script>
-<script src="drills/up-back-through-goal.js?v=202612090833"></script>
-<script src="drills/shooting-rebounds.js?v=202612090833"></script>
-<script src="drills/warm-up-weave-sprint.js?v=202612090833"></script>
-<script src="drills/breakout-rondo.js?v=202612090833"></script>
-<script src="drills/inside-outside.js?v=202612090833"></script>
-<script src="drills/wall-passes.js?v=202612090833"></script>
-<script src="drills/keepy-ups-first-steps.js?v=202612090833"></script>
-<script src="drills/keepy-ups-challenge.js?v=202612090833"></script>
-<script src="drills/playing-through-lines.js?v=202612090833"></script>
-<script src="drills/play-through-middle.js?v=202612090833"></script>
+<script src="drills/splash-and-ripple.js?v=202612101924"></script>
+<script src="drills/shoot-and-recover.js?v=202612101924"></script>
+<script src="drills/transfer-rondo.js?v=202612101924"></script>
+<script src="drills/set-position.js?v=202612101924"></script>
+<script src="drills/ball-mastery.js?v=202612101924"></script>
+<script src="drills/long-range-shooting.js?v=202612101924"></script>
+<script src="drills/rotation-of-positions.js?v=202612101924"></script>
+<script src="drills/combination-play.js?v=202612101924"></script>
+<script src="drills/switching-play-square.js?v=202612101924"></script>
+<script src="drills/switch-of-play.js?v=202612101924"></script>
+<script src="drills/intercepting.js?v=202612101924"></script>
+<script src="drills/blocking-shots.js?v=202612101924"></script>
+<script src="drills/y-passing.js?v=202612101924"></script>
+<script src="drills/diamond-passing.js?v=202612101924"></script>
+<script src="drills/penetration-dribbling.js?v=202612101924"></script>
+<script src="drills/midfield-three.js?v=202612101924"></script>
+<script src="drills/defending-442.js?v=202612101924"></script>
+<script src="drills/five-a-side-shape.js?v=202612101924"></script>
+<script src="drills/dribbling.js?v=202612101924"></script>
+<script src="drills/dribbling-1v1.js?v=202612101924"></script>
+<script src="drills/dribbling-space-overload.js?v=202612101924"></script>
+<script src="drills/defending-outnumbered.js?v=202612101924"></script>
+<script src="drills/short-passing.js?v=202612101924"></script>
+<script src="drills/long-range-passing.js?v=202612101924"></script>
+<script src="drills/close-range-finishing.js?v=202612101924"></script>
+<script src="drills/long-range-finishing.js?v=202612101924"></script>
+<script src="drills/creating-space.js?v=202612101924"></script>
+<script src="drills/defending-matched-up.js?v=202612101924"></script>
+<script src="drills/transition-play.js?v=202612101924"></script>
+<script src="drills/combine-to-shoot.js?v=202612101924"></script>
+<script src="drills/up-back-through.js?v=202612101924"></script>
+<script src="drills/up-back-through-goal.js?v=202612101924"></script>
+<script src="drills/shooting-rebounds.js?v=202612101924"></script>
+<script src="drills/warm-up-weave-sprint.js?v=202612101924"></script>
+<script src="drills/breakout-rondo.js?v=202612101924"></script>
+<script src="drills/inside-outside.js?v=202612101924"></script>
+<script src="drills/wall-passes.js?v=202612101924"></script>
+<script src="drills/keepy-ups-first-steps.js?v=202612101924"></script>
+<script src="drills/keepy-ups-challenge.js?v=202612101924"></script>
+<script src="drills/playing-through-lines.js?v=202612101924"></script>
+<script src="drills/play-through-middle.js?v=202612101924"></script>
 <script>
 (function () {
   // draft: true sessions stay off the site until approved; open index.html?drafts to see them
   const SESSIONS = (window.SESSIONS || []).filter(s => !s.draft || /[?&]drafts\b/.test(location.search));
   const CATS = (window.CATEGORIES || []).filter(c => !c.draft || /[?&]drafts\b/.test(location.search));
-  // Warm & Ready: warm-up sessions (warmUp: true) move into it while it's shown
-  const WARM = CATS.find(c => c.id === 'warm-ready');
-  if (WARM) SESSIONS.forEach(s => { if (s.warmUp) s.category = 'warm-ready'; });
   const DRAFTS = /[?&]drafts\b/.test(location.search);
   const FLAGS = window.SITE_FLAGS || {};
   const MINIS = !!FLAGS.minis || DRAFTS;   // Minis (in Home Ground) + Grass and Roots
@@ -1112,11 +1104,7 @@
     $('s-eyebrow').textContent = cat ? cat.name : '';
     $('title').textContent = session.title;
     // "Warm up first" link: a warm-up that suits this session's age (Warm & Ready sessions)
-    const warms = WARM && session.category !== 'warm-ready' && CATS.some(c => c.id === session.category)
-      ? SESSIONS.filter(x => x.category === 'warm-ready') : [];
-    const wu = warms.find(x => minAge(x) <= minAge(session));   // only a warm-up that suits the session's age
-    $('s-idea').innerHTML = (session.coachTitle ? `<span class="s-coach">Coach's plan: ${esc(session.coachTitle)}</span>` : '') + esc(session.summary || session.subtitle || '') +
-      (wu ? `<br><a class="warm-first" href="#${esc(wu.id)}"> Warm up first: ${esc(wu.title.replace(/^Warm-Up:\s*/, ''))} ›</a>` : '');
+    $('s-idea').innerHTML = (session.coachTitle ? `<span class="s-coach">Coach's plan: ${esc(session.coachTitle)}</span>` : '') + esc(session.summary || session.subtitle || '');
     const total = session.clips.reduce((a, c) => a + clipLen(c), 0);
     const formats = [...new Set(session.clips.map(clipFormat).filter(Boolean))];
     $('s-facts').innerHTML = [
@@ -1225,7 +1213,6 @@
 
   // ---------- navigation ----------
   function renderNav(active) {
-    $('nav').classList.toggle('four', CATS.length > 3);
     const inArea = AREAS.some(a => a.id === active);
     $('nav').innerHTML = CATS.map(c => `<a href="#${c.id}"${active === c.id ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('') +
       '<span class="sep" aria-hidden="true"></span>' +
@@ -1241,10 +1228,9 @@
     $('sections').innerHTML = ageOnHome
       ? `<h2>Sessions for U${myAge}</h2><p><button class="linkbtn" data-agepop>Change age</button></p>`
       : '<h2>Sessions</h2><p>Choose a section to see its sessions.</p>';
-    $('mains').classList.toggle('four', CATS.length === 4);
     $('mains').innerHTML = CATS.map(c => {
       const n = SESSIONS.filter(s => s.category === c.id && (!ageOnHome || suits(s, myAge))).length;
-      return `<a class="main-tile${c.id === 'warm-ready' ? ' warm' : ''}" href="#${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>
+      return `<a class="main-tile" href="#${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>
         <b>${esc(c.name)}</b><small>${esc(c.blurb)}</small><span class="count">${n ? plural(n, 'session') + (ageOnHome ? ' for U' + myAge + ' ›' : '') : ageOnHome ? 'None for U' + myAge + ' yet' : 'Coming soon'}</span></a>`;
     }).join('');
     $('areas').innerHTML = AREAS.filter(a => !a.unlisted).map(a => `<a class="area-tile" href="#${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.icon}</svg>
