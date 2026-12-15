@@ -211,11 +211,22 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   2-3-1; "through the middle" scoring uses a SQUARE in the centre (a long channel lets teams pass through its end and go down the wings):
   receive in the square (pass or dribble) and score in the same attack with no defender touch = double, one pass in is enough; square
   size depends on age and ability.
+  Five goalkeeping sessions newly written by Claude at the owner's request, published 15 Dec 2026 (owner: "need content";
+  not every session will be perfect): Handling: Safe Hands (Technical, U7+, id `gk-handling`: The Three Catches (no real-time
+  part: owner said it just looked like kicking it back and forth; each catch shows a gloves close-up card, `hands` on a step),
+  Catch on the Move, Quick Fire (each server has their own ball; catch, throw it out of the way, move and set fast; game like:
+  keeper scores for clean catches)), Diving and Getting Back Up (Technical, U9+, id `gk-diving`: Step and Dive, Push It Wide,
+  Get Up, Second Save), Distribution: Start the Attack (Technical, U10+, id `gk-distribution`: Roll It, Throw It; Pass It Out;
+  Find the Free Player), Dealing with Crosses (Technical, U12+, id `gk-crosses`, no heading: Starting Position, Catch or Punch,
+  Keeper! or Away!), 1 v 1s and Sweeping (Technical, U12+, id `gk-one-v-one`: Close the Angle, Spread Yourself, Sweep Up).
+  Owner's corrections: simple technique clips (e.g. three catches) don't need a real-time run-through and must SHOW the
+  technique (close-up card); keeper can't hold a shot = strong arms and strong hands, push it away from goal, never back
+  into the striker following up.
 - Heading (FA, England): no deliberate heading in matches U7–U11 (U11 from 2026–27), heading in matches from U12; no heading in training
   U11 and under; U12–U13 very limited (one session a week, up to 5 headers a go, unopposed, light ball); U14–U16 one session a week, up to
   10 headers each. Sessions with heading clearances are U14+.
 - 1 v 1 Moves (Home Ground Juniors: step-over, drag-back, Cruyff turn, feet view) was tried on branch `draft/one-v-one-moves` (never merged; it also has solo-engine extras: step-over, fake, feet follow, half turn). Owner: "not great, detail is lacking", left for now. Still on the Coming soon list.
-- Gaps to fill: goalkeeping, younger ages (U6–U10), more solo sessions (defending got four new sessions in Dec 2026).
+- Gaps to fill: younger ages (U6–U10), more solo sessions (defending got four new sessions and goalkeeping five in Dec 2026).
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
 
