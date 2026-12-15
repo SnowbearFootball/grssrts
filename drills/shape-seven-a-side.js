@@ -31,8 +31,10 @@
   ];
   const theirs = () => [
     { id: 'ok', team: 'k2', label: 'GK', x: 50, y: 3.5 },
-    { id: 'O1', team: 'r', x: 50, y: 15 }, { id: 'O2', team: 'r', x: 28, y: 22 }, { id: 'O3', team: 'r', x: 72, y: 22 },
-    { id: 'O4', team: 'r', x: 40, y: 37 }, { id: 'O5', team: 'r', x: 57, y: 64 },
+    // their 2-3-1: two defenders (O1 has the ball, O6), three midfielders (O2, O4, O3), a striker (O5)
+    { id: 'O1', team: 'r', x: 43, y: 13 }, { id: 'O6', team: 'r', x: 58, y: 13 },
+    { id: 'O2', team: 'r', x: 28, y: 24 }, { id: 'O4', team: 'r', x: 40, y: 37 }, { id: 'O3', team: 'r', x: 72, y: 24 },
+    { id: 'O5', team: 'r', x: 57, y: 64 },
   ];
 
   const common = {
@@ -119,11 +121,11 @@
         kicker: 'Clip 1 · Shape',
         title: 'Move Together',
         tagline: 'Ball moves, we all move.',
-        intro: ['Our team: *2-3-1*, defending the *bottom goal*.', 'Ball goes wide: *shift across*.', 'Ball comes back: *squeeze up*.'],
-        players: ours(MID).concat(theirs().filter(p => p.id !== 'O4' && p.id !== 'O5')),
+        intro: ['*7 v 7*. Our team (blue): *2-3-1*, defending the *bottom goal*.', 'Ball goes wide: *shift across*.', 'Ball comes back: *squeeze up*.'],
+        players: ours(MID).concat(theirs()),
         ball: { owner: 'O1' },
         steps: [
-          { title: 'THE SET-UP', text: ['Our team plays *2-3-1*.', 'Two defenders, three midfielders, a striker.', 'They have the ball.'] },
+          { title: 'THE SET-UP', text: ['*7 v 7*: both teams play *2-3-1*.', 'Two defenders, three midfielders, a striker.', 'Reds have the ball.'] },
           {
             title: 'BALL WIDE: SHIFT ACROSS',
             text: ['Near wide player *presses*.', 'Everyone *slides across*.', 'Far wide player *tucks in*, not past the middle.'],
@@ -202,7 +204,7 @@
           },
           rt({
             ball: { give: 'C2' }, timing: { move: 2 },
-            moves: shapeMoves(SPREAD).concat([{ id: 'O3', to: [72, 22], start: 0, end: 1 }]),
+            moves: shapeMoves(SPREAD).concat([{ id: 'O3', to: [72, 24], start: 0, end: 1 }]),
             passes: [{ to: 'O1', start: 0.1, end: 0.6 }],
           }),
           rt({ moves: shapeMoves(HIGH), passes: [{ to: 'O4', start: 0, end: 0.3 }, { to: 'O1', start: 0.45, end: 0.75 }] }),
@@ -255,7 +257,7 @@
             title: 'BREAK QUICKLY',
             text: ['Won it? *Go quickly*.', 'Find the striker, *shoot*.'],
             tags: { ST: 'SHOOT' }, timing: { move: 2.6 },
-            moves: [{ id: 'ST', to: [44, 14], start: 0, end: 0.6 }, { id: 'O1', to: [48, 11], start: 0.2, end: 0.7, arrow: false }],
+            moves: [{ id: 'ST', to: [48, 19], start: 0, end: 0.6 }, { id: 'O1', to: [44, 15], start: 0.2, end: 0.7, arrow: false }, { id: 'O6', to: [53, 15], start: 0.2, end: 0.7, arrow: false }],
             passes: [{ to: 'ST', start: 0.1, end: 0.55 }],
           },
           {
@@ -268,7 +270,7 @@
           rt({
             ball: { give: 'C' }, timing: { move: 2.2 },
             moves: shapeMoves(HIGH, { gk: { start: 0 } }).concat([
-              { id: 'O1', to: [50, 15], start: 0, end: 0.8 }, { id: 'O2', to: [28, 22], start: 0, end: 0.8 }, { id: 'ok', to: [50, 3.5], start: 0, end: 0.5 },
+              { id: 'O1', to: [43, 13], start: 0, end: 0.8 }, { id: 'O6', to: [58, 13], start: 0, end: 0.8 }, { id: 'O2', to: [28, 24], start: 0, end: 0.8 }, { id: 'ok', to: [50, 3.5], start: 0, end: 0.5 },
             ]),
             passes: [{ to: 'O1', start: 0.2, end: 0.7 }],
           }),
@@ -278,7 +280,7 @@
             moves: [{ id: 'O3', to: [76, 30], start: 0, end: 0.5 }, { id: 'RM', to: [73, 33], start: 0.1, end: 0.6 }],
             ball: { pass: 'RM', start: 0.3, end: 0.6 },
           }),
-          rt({ timing: { move: 1.6 }, moves: [{ id: 'ST', to: [56, 14], start: 0, end: 0.7 }], passes: [{ to: 'ST', start: 0.1, end: 0.6 }] }),
+          rt({ timing: { move: 1.6 }, moves: [{ id: 'ST', to: [54, 20], start: 0, end: 0.7 }, { id: 'O6', to: [60, 16], start: 0.2, end: 0.8 }], passes: [{ to: 'ST', start: 0.1, end: 0.6 }] }),
           rt({ timing: { move: 1.2, hold: 1 }, ball: { to: [48.5, -2.5], start: 0.05, end: 0.5 }, moves: [{ id: 'ok', to: [53, 3.5], start: 0.05, end: 0.5 }] }),
         ],
         summary: ['A goal through the middle = *double*.', 'So: *narrow and short*, *screen* the middle.', 'Make them go *wide*, then *move together*.', 'Win it? *Break quickly*.'],
