@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Diving and Getting Back Up (Goalkeeping · shot-stopping)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts).
+ * SESSION: Diving and Getting Back Up (Goalkeeping · shot-stopping)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * Close-up of one goal (at the bottom), like Set Position & Shot-Stopping. 1: step, then dive, low shots both sides.
  * 2: harder shots: can't hold it, push it wide into a safe zone (an attacker follows in for rebounds).
@@ -40,7 +40,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'gk-diving',
-    draft: true,
     title: 'Diving and Getting Back Up',
     subtitle: 'Step, dive, get up, set again',
     type: 'Technical',
@@ -48,7 +47,7 @@
     topics: ['Shot-stopping'],
     squad: [2, 6],
     thumb: 'assets/thumbs/gk-diving.jpg',
-    summary: 'Low dives to the corners: step across first, dive hands first, land on your side. Can\'t hold it? Push it wide. Then get up fast for the second save.',
+    summary: 'Low dives to the corners: step across first, dive hands first, land on your side. Can\'t hold it? Strong arms and hands: push it away from goal, never back into the striker. Then get up fast for the second save.',
     keyPhrase: 'Step, dive, get up',
     ages: { from: 9 },
 
@@ -66,7 +65,7 @@
         title: 'After the save',
         lead: 'One save is never the end.',
         columns: [
-          { heading: "Can't hold it?", items: ['*Push it wide*, round the post or into a safe zone', '*Never back into the middle*', 'That\'s where the attackers are'] },
+          { heading: "Can't hold it?", items: ['*Strong arms, strong hands*: firm wrists', 'Push it *away from goal*: wide, round the post', '*Never back into* the striker following in'] },
           { heading: 'Get up', items: ['*Get up fast*: feet first', 'Find the *new ball line*', 'Near post covered, *set*, save again'] },
         ],
         phrase: { big: 'GET UP, SET AGAIN', small: 'Be ready for the rebound' },
@@ -185,7 +184,7 @@
           },
           {
             title: 'PUSH IT WIDE',
-            text: ['*Push it wide* with the palm of your top hand.', 'Into the *safe zone*, away from goal.', '*Never back into the middle*: that\'s where he is.'],
+            text: ['*Strong arms, strong hands*: firm wrists, palms through the ball.', 'Push it *away from goal*, into the *safe zone*.', '*Never back into* the striker following in.'],
             tags: { gk: 'PUSH IT WIDE' }, timing: { move: 1.6 },
             ball: { to: [15, 66], start: 0, end: 0.55 },
           },
@@ -199,7 +198,7 @@
           rt({ timing: { move: 1.5 }, passes: [{ to: 'gk', start: 0.05, end: 0.45 }], moves: [{ id: 'gk', to: DR, start: 0.1, end: 0.43, ease: 'out' }, { id: 'A', to: [52, 56], start: 0.15, end: 0.95 }] }),
           rt({ timing: { move: 2, hold: 1 }, ball: { to: [85, 66], start: 0, end: 0.4 }, moves: [{ id: 'gk', to: C, start: 0.45, end: 1 }] }),
         ],
-        summary: ['Can\'t hold it? *Push it wide*.', 'Into the *safe zone*, round the post.', '*Never into the middle*.', '*Get up fast* for the next one.'],
+        summary: ['Can\'t hold it? *Strong arms, strong hands*.', 'Push it *away from goal*, into the safe zone.', '*Never back into* the following striker.', '*Get up fast* for the next one.'],
       }),
 
       // ---------------- 3: second save ----------------
@@ -231,7 +230,7 @@
           },
           {
             title: 'PUSH IT WIDE',
-            text: ['Can\'t hold it: *push it wide*.', 'He chases it. The angle is *tight*.'],
+            text: ['Can\'t hold it: *strong arms and hands*, push it *wide*.', 'Away from goal, *not back into him*.', 'He has to chase it. The angle is *tight*.'],
             tags: { gk: 'PUSH IT WIDE', A: 'POUNCE' }, timing: { move: 1.8 },
             ball: { to: [18, 60], start: 0, end: 0.5 },
             moves: [{ id: 'A', to: [20, 57], start: 0.3, end: 1 }],
@@ -256,7 +255,7 @@
           rt({ timing: { move: 1.4 }, ball: { pass: 'A', start: 0, end: 0.3 }, moves: [{ id: 'gk', to: onArc([80, 59]), start: 0.05, end: 0.75, ease: 'out' }] }),
           rt({ timing: { move: 1.3, hold: 1 }, passes: [{ to: 'gk', start: 0.05, end: 0.45 }] }),
         ],
-        summary: ['A save is never the end: *expect the rebound*.', 'Push it *wide*, then *get up fast*.', 'Tight angle: *cover the near post*.', '*Set* again before the second shot.'],
+        summary: ['A save is never the end: *expect the rebound*.', '*Strong hands*: push it wide, away from him. *Get up fast*.', 'Tight angle: *cover the near post*.', '*Set* again before the second shot.'],
       }),
     ],
   });

@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): 1 v 1s and Sweeping (Goalkeeping · positioning)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts).
+ * SESSION: 1 v 1s and Sweeping (Goalkeeping · positioning)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * Our goal at the bottom, penalty box marked. 1: an attacker runs through: come out while the ball is away from his feet,
  * set as he's about to touch it, stay big. 2: close in, he tries to go round: spread yourself, hands first. 3: high line:
@@ -28,7 +28,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'gk-one-v-one',
-    draft: true,
     title: '1 v 1s and Sweeping',
     subtitle: 'Close the angle, stay big, sweep up',
     type: 'Technical',

@@ -76,6 +76,11 @@ Logo files are in `assets/logo/`:
 | Press as a Pack (defending, Tactical, U13+) | 3 clips: Spot the Trigger (4 v 3 + target: stay compact, press on a trigger: back to goal, slow pass, bad touch) · Spring the Trap (keeper + 4 v 4 playing out: show it wide, pass to the full-back = trigger, trap him on the line, block the pass back, score quickly) · Win It High (5 v 5 + keepers in thirds: a high win and a goal = double); each ends in real time |
 | Stop the Dribbler (defending, Game, U7–U9) | 3 clips: Hungry Sharks (everyone dribbles, two sharks: slow down, get low, watch the ball, pounce; lose your ball = fetch it, 5 toe taps, back in) · Guard the Gate (1 v 1 to small goals: go as the ball goes, show him the line, pounce, score in the other goal) · Help Your Mate (2 v 2: one goes, one helps, swap when the ball moves); each ends in real time |
 | Shape: 7-a-Side (defending, Tactical, U9–U10) | 3 clips, 7 v 7, both teams 2-3-1: Move Together (ball wide: near wide player presses, far one tucks in, striker screens; ball back: squeeze up) · Narrow and Short (spread out = gaps, close them, forced wide = job done, press on the line) · Shut the Middle (a square in the centre, about 10 × 10 sized to age and ability: receive in it and score in the same attack with no defender touch = double); each ends in real time |
+| Handling: Safe Hands (goalkeeping, U7+) | 1. The Three Catches (W, scoop, basket close-ups) · 2. Catch on the Move · 3. Quick Fire |
+| Diving and Getting Back Up (goalkeeping, U9+) | 1. Step and Dive · 2. Push It Wide · 3. Get Up, Second Save |
+| Distribution: Start the Attack (goalkeeping, U10+) | 1. Roll It, Throw It · 2. Pass It Out · 3. Find the Free Player |
+| Dealing with Crosses (goalkeeping, U12+) | 1. Starting Position · 2. Catch or Punch · 3. Keeper! or Away! |
+| 1 v 1s and Sweeping (goalkeeping, U12+) | 1. Close the Angle · 2. Spread Yourself · 3. Sweep Up |
 
 To change the logo, edit `tools/build-logo.js` and run `node tools/build-logo.js` (needs `npm i opentype.js@1.3.4`). It rebuilds the SVGs and `js/logo-data.js`, which the videos use. Then run `node tools/build-logo-png.js` for the PNGs, and re-render the videos.
 
@@ -133,6 +138,7 @@ Optional: `ball: [x, y]` to place the ball, `feet: { L: [x, y], R: [x, y] }` for
 The arrows, labels ("1. RIGHT SOLE"), touch counter and the highlighted part of the foot are drawn automatically.
 See `drills/ball-mastery.js`.
 A step can have `labels: false` to hide the numbered labels on long patterns (the live label under the feet still names each touch).
+Goalkeeper hands close-up: a step can carry `hands: { at: [x, y], shape: 'W' | 'scoop' | 'basket', title, sub }` (a card with gloves drawn, at = top-left in pitch units). See `drills/gk-handling.js`.
 Keepy-ups: `kind: 'juggle'` clips (side view; pattern tokens hands / ground / RF LF RT LT RS LS H); `roots: true` draws Roots doing them (Minis). See `drills/keepy-ups-*.js`.
 Wall passes: `wall: -1.6` on the clip draws a wall at the top; `'R inside wall to x,y'` plays the ball into it and it comes back to x,y (a different x = off line, and the feet shuffle across); `'R inside control to x,y'` is the first touch (foot square to the wall, standing foot beside the ball); `counter: 'PASSES'` counts passes. See `drills/wall-passes.js`.
 A session with `minis: true` and `juniors: true` is listed in both Minis and Juniors: Grass and Roots show when it's opened from Minis, the plain feet view from Juniors (see `drills/inside-outside.js`).

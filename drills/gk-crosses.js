@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Dealing with Crosses (Goalkeeping · crosses)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts).
+ * SESSION: Dealing with Crosses (Goalkeeping · crosses)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * Penalty box + a wide channel each side, goal at the top (same layout and zoom as Defending Crosses). 1: starting position,
  * call early, catch at the highest point. 2: catch it when you can, punch it (high, wide and far) when it's crowded.
@@ -51,7 +51,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'gk-crosses',
-    draft: true,
     title: 'Dealing with Crosses',
     subtitle: 'Call it, attack it, catch or punch',
     type: 'Technical',

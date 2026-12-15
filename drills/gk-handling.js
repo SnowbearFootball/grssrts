@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Handling: Safe Hands (Goalkeeping · handling)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts).
+ * SESSION: Handling: Safe Hands (Goalkeeping · handling)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * A close-up of one goal (at the bottom), like Set Position & Shot-Stopping. Servers (green) serve by hand or with a gentle
  * kick; the keeper catches. 1: the three catches (W, scoop, basket). 2: shuffle across, set, catch from two servers.
@@ -38,7 +38,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'gk-handling',
-    draft: true,
     title: 'Handling: Safe Hands',
     subtitle: 'The three catches',
     type: 'Technical',
@@ -84,7 +83,7 @@
       setup: [
         'Clip 1: one server in front. Serve high, low and at stomach height. The keeper picks the catch and rolls it back.',
         'Clip 2: two servers, left and right. Catch, roll it to the other server, shuffle across, set, catch again.',
-        'Clip 3: three servers. Quick fire: catch, roll it to the next server, move into line, set, catch. Mix up the height.',
+        'Clip 3: three servers, a ball each. Quick fire: catch, throw it out of the way, move into line, set, catch. Keeper scores a point for each clean catch, servers score if it goes in. Swap after 6.',
         'Serve by hand to start (throw or bounce it), then side-foot volleys or kicks along the ground.',
         'Keep it catchable. Clean catches build confidence; add pace when the hands are safe.',
       ],
@@ -120,26 +119,26 @@
           {
             title: 'HIGH BALL: W CATCH',
             text: ['Chest height or above.', 'Thumbs and fingers make a *W* behind the ball.', 'Catch it *in front* of your face, then into your chest.'],
-            tags: { gk: 'W CATCH' }, timing: { move: 1.8 },
+            tags: { gk: 'W CATCH' }, timing: { move: 1.8, read: 3, hold: 3 },
+            hands: { at: [64, 4], shape: 'W', title: 'W CATCH', sub: 'Chest height and above' },
             passes: [{ to: 'gk', loft: 'float', start: 0.05, end: 0.55 }],
           },
           {
             title: 'LOW BALL: SCOOP',
             text: ['Roll it back. Now one *along the ground*.', 'Feet together *behind the ball*: nothing through your legs.', 'Little fingers together, palms up: *scoop* it into your chest.'],
-            tags: { gk: 'SCOOP' }, timing: { move: 2.6 },
+            tags: { gk: 'SCOOP' }, timing: { move: 2.6, read: 3, hold: 3 },
+            hands: { at: [64, 4], shape: 'scoop', title: 'SCOOP', sub: 'Along the ground' },
             passes: [{ to: 's1', start: 0, end: 0.35 }, { to: 'gk', start: 0.55, end: 0.9 }],
             moves: [{ id: 'gk', to: [C[0], C[1] - 1], start: 0.55, end: 0.85, arrow: false }],
           },
           {
             title: 'MIDDLE: BASKET',
             text: ['Stomach height.', 'Arms *under* the ball, palms up.', '*Cradle* it in and bend over it like a basket.'],
-            tags: { gk: 'BASKET' }, timing: { move: 2.6 },
+            tags: { gk: 'BASKET' }, timing: { move: 2.6, read: 3, hold: 3 },
+            hands: { at: [64, 4], shape: 'basket', title: 'BASKET', sub: 'Stomach height' },
             passes: [{ to: 's1', start: 0, end: 0.35 }, { to: 'gk', start: 0.55, end: 0.9 }],
             moves: [{ id: 'gk', to: C, start: 0.1, end: 0.4, arrow: false }],
           },
-          rt({ timing: { move: 2.2 }, passes: [{ to: 's1', start: 0, end: 0.35 }, { to: 'gk', loft: 'float', start: 0.55, end: 0.95 }] }),
-          rt({ timing: { move: 2 }, passes: [{ to: 's1', start: 0, end: 0.4 }, { to: 'gk', start: 0.55, end: 0.95 }] }),
-          rt({ timing: { move: 2, hold: 1 }, passes: [{ to: 's1', start: 0, end: 0.4 }, { to: 'gk', start: 0.55, end: 0.95 }] }),
         ],
         summary: ['High: *W catch*, in front of your face.', 'Low: *scoop*, feet together behind it.', 'Middle: *basket*, cradle it in.', 'Every catch: *into your chest*.'],
       }),
@@ -195,53 +194,58 @@
         video: 'videos/gk-handling-3-quick-fire.mp4',
         kicker: 'Clip 3 · 3 servers',
         title: 'Quick Fire',
-        tagline: 'Catch, roll it on, set again.',
-        intro: ['Three servers in an arc.', 'Serves come quickly, *mixed heights*.', 'Catch, roll it on, *set again*.'],
+        tagline: 'Catch, clear it, set again. Fast.',
+        intro: ['Three servers, *a ball each*.', 'Shots come *quickly*, mixed heights.', 'Catch, throw it out, *set again*.'],
+        timing: { arrows: 1.1, read: 1.1, hold: 0.8 },
         players: [
           { id: 'gk', team: 'k', label: 'GK', x: onArc([26, 38])[0], y: onArc([26, 38])[1] },
           { id: 's1', team: 'a', x: 26, y: 38 },
-          { id: 's2', team: 'a', x: 50, y: 30 },
-          { id: 's3', team: 'a', x: 74, y: 38 },
+          { id: 's2', team: 'a', x: 50, y: 30, ball: true },
+          { id: 's3', team: 'a', x: 74, y: 38, ball: true },
         ],
         ball: { owner: 's1' },
         steps: [
           {
             title: 'THE SET-UP',
-            text: ['Three servers in an arc.', 'Keeper starts in line with the first one.', 'Roll each catch to the *next* server.'],
-            tags: { gk: 'READY' },
+            text: ['Three servers, *a ball each*.', 'Keeper: a *point* for every clean catch.', 'Servers: a point if it goes in. Swap after 6.'],
+            tags: { gk: 'READY' }, timing: { read: 2.6, hold: 1.4 },
           },
           {
             title: 'LOW: SCOOP',
-            text: ['First one along the ground.', '*Scoop* it up, into your chest.'],
-            tags: { gk: 'SCOOP' }, timing: { move: 1.8 },
-            passes: [{ to: 'gk', start: 0.05, end: 0.5 }],
+            text: ['First one along the ground.', '*Scoop* it, into your chest.'],
+            tags: { gk: 'SCOOP' }, timing: { move: 1.2 },
+            passes: [{ to: 'gk', start: 0.05, end: 0.6 }],
           },
           {
-            title: 'ROLL IT ON, MOVE, SET',
-            text: ['Roll it to the next server.', 'Move into line with the *next* server.', '*Set* before they serve.'],
-            tags: { gk: 'SET' }, timing: { move: 2.4 },
-            passes: [{ to: 's2', start: 0, end: 0.4 }],
-            moves: [{ id: 'gk', to: onArc([50, 30]), start: 0.2, end: 0.85 }],
+            title: 'OUT, ACROSS, SET',
+            text: ['Throw it *out of the way*.', 'Move *straight away*: next ball is ready.', '*Set* before they shoot.'],
+            tags: { gk: 'SET' }, timing: { move: 1.3 },
+            ball: { to: [20, 73.5], start: 0, end: 0.4 },
+            moves: [{ id: 'gk', to: onArc([50, 30]), start: 0.15, end: 0.8 }],
           },
           {
             title: 'HIGH: W CATCH',
-            text: ['This one is *high*.', '*W catch*, in front of your face.'],
-            tags: { gk: 'W CATCH' }, timing: { move: 1.8 },
-            passes: [{ to: 'gk', loft: 'float', start: 0.1, end: 0.6 }],
+            text: ['Shot comes *as you set*.', '*W catch*, in front of your face.'],
+            tags: { gk: 'W CATCH' }, timing: { move: 1.2 },
+            ball: { give: 's2' },
+            passes: [{ to: 'gk', loft: 'float', start: 0, end: 0.6 }],
+          },
+          {
+            title: 'OUT, ACROSS, SET',
+            text: ['Out of the way, *across*, *set*.', 'Quick feet. Don\'t cross them.'],
+            tags: { gk: 'SET' }, timing: { move: 1.3 },
+            ball: { to: [80, 73.5], start: 0, end: 0.4 },
+            moves: [{ id: 'gk', to: onArc([74, 38]), start: 0.15, end: 0.8 }],
           },
           {
             title: 'MIDDLE: BASKET',
-            text: ['Roll it on, move across, *set*.', 'Stomach height: *basket*.', 'Dropped one? *Pounce* on it.'],
-            tags: { gk: 'BASKET' }, timing: { move: 3.4 },
-            passes: [{ to: 's3', start: 0, end: 0.35 }, { to: 'gk', start: 0.7, end: 0.95 }],
-            moves: [{ id: 'gk', to: onArc([74, 38]), start: 0.15, end: 0.6 }],
+            text: ['Stomach height: *basket*.', 'Dropped one? *Pounce* on it.'],
+            tags: { gk: 'BASKET' }, timing: { move: 1.2 },
+            ball: { give: 's3' },
+            passes: [{ to: 'gk', start: 0, end: 0.55 }],
           },
-          rt({ timing: { move: 2.6 }, passes: [{ to: 's1', start: 0, end: 0.45 }], moves: [{ id: 'gk', to: onArc([26, 38]), start: 0.2, end: 0.85 }] }),
-          rt({ timing: { move: 1.4 }, passes: [{ to: 'gk', loft: 'float', start: 0.05, end: 0.6 }] }),
-          rt({ timing: { move: 2.4 }, passes: [{ to: 's2', start: 0, end: 0.4 }], moves: [{ id: 'gk', to: onArc([50, 30]), start: 0.2, end: 0.85 }] }),
-          rt({ timing: { move: 1.4, hold: 1 }, passes: [{ to: 'gk', start: 0.05, end: 0.55 }] }),
         ],
-        summary: ['Pick the catch: *W, scoop or basket*.', 'Roll it on and *move into line*.', '*Set* before every serve.', 'Dropped it? *Pounce*.'],
+        summary: ['Pick the catch: *W, scoop or basket*.', 'Ball out of the way, *move straight away*.', '*Set* before every shot.', 'Keep score: make it a *game*.'],
       }),
     ],
   });

@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Distribution: Start the Attack (Goalkeeping · distribution)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts).
+ * SESSION: Distribution: Start the Attack (Goalkeeping · distribution)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * Our goal at the bottom, penalty box marked, play goes up the screen. 1: catch, then roll it (short) or throw it (longer).
  * 2: back-pass: first touch out of your feet, away from the presser, pass to the free centre-back. 3: game: keeper + 4 +
@@ -28,7 +28,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'gk-distribution',
-    draft: true,
     title: 'Distribution: Start the Attack',
     subtitle: 'Roll it, throw it, pass it, kick it',
     type: 'Technical',

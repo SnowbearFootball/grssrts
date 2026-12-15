@@ -711,6 +711,74 @@
     'AWAY!': { bg: '#2b2b2b', fg: '#fff' },
   };
 
+  // A close-up card showing a goalkeeper's hands: step.hands = { at: [x, y], shape: 'W' | 'scoop' | 'basket', title, sub }
+  // (at = top-left corner in pitch units). Gloves in orange, drawn as the keeper sees them.
+  function drawGlove(ctx, x, y, rot, flip, down) {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(rot); if (flip) ctx.scale(-1, 1); if (down) ctx.scale(1, -1);
+    ctx.fillStyle = '#d9622b'; ctx.strokeStyle = '#7a2f10'; ctx.lineWidth = 2;
+    const cap = (x1, y1, x2, y2, w) => {
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = w + 4; ctx.strokeStyle = '#7a2f10';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.lineWidth = w; ctx.strokeStyle = '#d9622b'; ctx.stroke(); ctx.restore();
+    };
+    // fingers (little finger on the outside, x negative), thumb on the inside (x positive)
+    cap(-10, -10, -12, -28, 7); cap(-3.5, -12, -4, -34, 7.5); cap(3.5, -12, 4, -35, 7.5); cap(10, -10, 11, -31, 7.5);
+    cap(12, 4, 23, -3, 8);
+    roundRect(ctx, -15, -14, 30, 30, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#16351f'; ctx.fillRect(-15, 10, 30, 6);
+    ctx.restore();
+  }
+  function drawCardBall(ctx, x, y, r) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#1f1f1f'; ctx.stroke();
+    ctx.fillStyle = '#1f1f1f';
+    const pent = (px, py, pr) => { ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; ctx[i ? 'lineTo' : 'moveTo'](px + pr * Math.cos(a), py + pr * Math.sin(a)); } ctx.closePath(); ctx.fill(); };
+    pent(x, y, r * 0.3);
+    ctx.restore();
+  }
+  function drawHandsCard(ctx, h, alpha) {
+    const [x, y] = toPx(h.at), w = 210, ht = 200, cx = x + w / 2, cy = y + 78;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    roundRect(ctx, x, y, w, ht, 14); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 3; ctx.strokeStyle = '#16351f'; ctx.stroke();
+    ctx.save(); roundRect(ctx, x, y, w, ht, 14); ctx.clip();
+    if (h.shape === 'W') {
+      drawCardBall(ctx, cx, cy - 2, 46);
+      drawGlove(ctx, cx - 25, cy + 4, -0.2, false, false);
+      drawGlove(ctx, cx + 25, cy + 4, 0.2, true, false);
+    } else if (h.shape === 'scoop') {
+      ctx.fillStyle = '#cfe7c4'; ctx.fillRect(x, cy + 44, w, 24);
+      ctx.strokeStyle = '#7aa86a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, cy + 44); ctx.lineTo(x + w, cy + 44); ctx.stroke();
+      drawCardBall(ctx, cx, cy + 2, 34);
+      drawGlove(ctx, cx - 14, cy + 22, 0.1, true, true);
+      drawGlove(ctx, cx + 14, cy + 22, -0.1, false, true);
+    } else if (h.shape === 'basket') {
+      roundRect(ctx, cx - 46, cy - 34, 92, 104, 18); ctx.fillStyle = '#2b2b2b'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy - 50, 19, 0, Math.PI * 2); ctx.fillStyle = '#e8c4a2'; ctx.fill();
+      drawCardBall(ctx, cx, cy + 6, 30);
+      ctx.lineCap = 'round';
+      [-1, 1].forEach(sd => {
+        ctx.beginPath(); ctx.moveTo(cx + sd * 44, cy - 24); ctx.quadraticCurveTo(cx + sd * 50, cy + 44, cx + sd * 4, cy + 44);
+        ctx.strokeStyle = '#555'; ctx.lineWidth = 17; ctx.stroke();
+        ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 13; ctx.stroke();
+      });
+      drawGlove(ctx, cx - 34, cy + 40, 1.35, false, false);
+      drawGlove(ctx, cx + 34, cy + 40, -1.35, true, false);
+    }
+    ctx.restore();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#d9622b'; ctx.font = `800 17px ${FONT}`;
+    ctx.fillText(h.title || '', cx, y + ht - 30);
+    ctx.fillStyle = '#16351f'; ctx.font = `600 13px ${FONT}`;
+    ctx.fillText(h.sub || '', cx, y + ht - 12);
+    ctx.restore();
+  }
+
   function drawTag(ctx, p, text, alpha, below) {
     if (alpha <= 0) return;
     const [x, y] = toPx(p);
@@ -2148,6 +2216,8 @@
       const kept = prevTags[id] === tags[id];   // with tagFlash, an unchanged label stays put instead of fading in again
       drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, clip.tagPlace === 'auto' ? p[1] < 10 : cp.team[id] === 'd');
     });
+
+    if (showStepFx && def.hands) drawHandsCard(ctx, def.hands, fxAlpha);
 
     }   // end of the pitch scene
 
