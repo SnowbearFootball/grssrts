@@ -1,7 +1,6 @@
 /*
- * SESSION (DRAFT): Shape: 7-a-Side (Defending · shape, U9–U10)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved
- * (index.html?drafts#shape-seven-a-side). Follows on from Shape: 5-a-Side (U8–U9) for the age group above.
+ * SESSION: Shape: 7-a-Side (Defending · shape, U9–U10)
+ * Newly written for GRSS | RTS (not from another provider). Follows on from Shape: 5-a-Side (U8–U9) for the age group above.
  *
  * Our team (blue, 2-3-1) defends the bottom goal. 1: Move Together: ball wide = shift across, near wide player presses,
  * far wide player tucks in, striker screens the pass back; ball back = squeeze up. 2: Narrow and Short: spread out
@@ -55,7 +54,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'shape-seven-a-side',
-    draft: true,
     title: 'Shape: 7-a-Side',
     subtitle: 'Move together, stay compact',
     type: 'Tactical',
@@ -95,13 +93,13 @@
       { word: 'Screen', meaning: 'Stand in the way of a pass so it can\'t be played.' },
     ],
     training: {
-      area: '7-a-side pitch (about 50 × 35 yards). Clip 3: a 10 × 10 yard square in the middle of the pitch, marked with cones.',
+      area: '7-a-side pitch (about 50 × 35 yards). Clip 3: a square in the middle of the pitch, marked with cones: about 10 × 10 yards; make it bigger or smaller to suit the age group and ability.',
       players: '7 v 7 (or the numbers you have, with a coach passing for the other team in clips 1 and 2).',
       equipment: 'Cones, bibs, balls, two goals.',
       setup: [
         'Clip 1: the coach (or the other team) passes it around. Our team moves together: ball wide, the near wide player presses, the far one tucks in; ball back, squeeze up.',
         'Clip 2: start spread out and see the gaps. Close them: narrow and short. When they go wide, that is a job done: press on the line.',
-        'Clip 3: a game with a 10 × 10 yard square in the middle of the pitch. If a player receives the ball inside the square (a pass or a dribble in) and his team scores in that same attack, with no touch from the other team, the goal counts double. One pass in is enough. If the defending team touches the ball, it is a normal goal again. So the defending team must stay compact and shut the square.',
+        'Clip 3: a game with a square (about 10 × 10 yards, sized to suit age and ability) in the middle of the pitch. If a player receives the ball inside the square (a pass or a dribble in) and his team scores in that same attack, with no touch from the other team, the goal counts double. One pass in is enough. If the defending team touches the ball, it is a normal goal again. So the defending team must stay compact and shut the square.',
         'No heading at these ages (FA guidance).',
       ],
     },

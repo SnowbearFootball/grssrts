@@ -1,7 +1,6 @@
 /*
- * SESSION (DRAFT): Press as a Pack: Pressing Triggers (Defending · pressing)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved
- * (index.html?drafts#pressing-triggers).
+ * SESSION: Press as a Pack: Pressing Triggers (Defending · pressing)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * 1: 4 v 3 + a target: blues stay compact and wait for a trigger (back to goal, slow pass, bad touch), then go as a
  * pack: press, cover, balance. 2: playing out from the keeper against a press: show it wide, the pass to the full-back
@@ -17,7 +16,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'pressing-triggers',
-    draft: true,
     title: 'Press as a Pack',
     subtitle: 'Wait for the trigger, then go together',
     type: 'Tactical',

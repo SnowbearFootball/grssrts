@@ -202,8 +202,20 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   react straight away. Owner's corrections: keepers in both goals; the end-zone three are never a flat line (depth for angles, drags the press out
   of shape); the keeper is a passing option whenever in possession (4 v 2 against the press; a note is enough, no need to animate it every time);
   if you can play through, do it (no extra passes). 3 clips: Through the Middle; Win It, Score Quickly; Lose It? React!
+  Four defending sessions newly written by Claude at the owner's request ("source 4"), approved 15 Dec 2026 (not from other providers):
+  Defending Crosses (Technical, U14+, id `defending-crosses`; penalty box + wide channels, coordinates laid out then spread by a `warp`
+  zoom in the file: Attack the Ball, Near Post Far Post, Clear and Break), Press as a Pack (Tactical, U13+, id `pressing-triggers`:
+  Spot the Trigger, Spring the Trap, Win It High), Stop the Dribbler (Game, U7–U9, id `stop-the-dribbler`: Hungry Sharks, Guard the Gate,
+  Help Your Mate), Shape: 7-a-Side (Tactical, U9–U10, id `shape-seven-a-side`: Move Together, Narrow and Short, Shut the Middle).
+  Owner's corrections: a 7-a-side game is 7 v 7 in every clip (keeper + 6 each; opponents play 2-3-1 too); our 7-a-side formation is
+  2-3-1; "through the middle" scoring uses a SQUARE in the centre (a long channel lets teams pass through its end and go down the wings):
+  receive in the square (pass or dribble) and score in the same attack with no defender touch = double, one pass in is enough; square
+  size depends on age and ability.
+- Heading (FA, England): no deliberate heading in matches U7–U11 (U11 from 2026–27), heading in matches from U12; no heading in training
+  U11 and under; U12–U13 very limited (one session a week, up to 5 headers a go, unopposed, light ball); U14–U16 one session a week, up to
+  10 headers each. Sessions with heading clearances are U14+.
 - 1 v 1 Moves (Home Ground Juniors: step-over, drag-back, Cruyff turn, feet view) was tried on branch `draft/one-v-one-moves` (never merged; it also has solo-engine extras: step-over, fake, feet follow, half turn). Owner: "not great, detail is lacking", left for now. Still on the Coming soon list.
-- Gaps to fill: more defending, younger ages (U6–U10), goalkeeping, more solo sessions.
+- Gaps to fill: goalkeeping, younger ages (U6–U10), more solo sessions (defending got four new sessions in Dec 2026).
 - Defending attempts: Defending Outnumbered was approved (recovery runs with a 2 v 1 and the zone rule had enough depth). Recovery Runs and Defend as a Back Four were rejected (too similar to Shoot & Recover and Splash & Ripple; removed).
   Intercepting Passes, Blocking Shots and The 5 Y's (waiting for better drawings) are on hold as hidden drafts (owner: "very basic"). Next defending ideas need more depth than a 1 v 1 basic.
 

@@ -1,7 +1,6 @@
 /*
- * SESSION (DRAFT): Stop the Dribbler (Defending · tackling, U7–U9)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved
- * (index.html?drafts#stop-the-dribbler).
+ * SESSION: Stop the Dribbler (Defending · tackling, U7–U9)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * Fun, game-based defending for young players. 1: Hungry Sharks: everyone dribbles, two sharks knock balls out
  * (get close, get low, watch the ball, pounce on the big touch). 2: Guard the Gate: 1 v 1 to small goals, go as the
@@ -17,7 +16,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'stop-the-dribbler',
-    draft: true,
     title: 'Stop the Dribbler',
     subtitle: 'Get close, get low, pounce',
     type: 'Game',

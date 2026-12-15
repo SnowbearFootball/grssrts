@@ -1,7 +1,6 @@
 /*
- * SESSION (DRAFT): Defending Crosses (Defending · crosses)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved
- * (index.html?drafts#defending-crosses).
+ * SESSION: Defending Crosses (Defending · crosses)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * Penalty box + a wide channel each side, goal + keeper. 1: 2 v 2 + a crosser: first contact is ours, clear it high,
  * wide and far, step out together. 2: 3 v 3, crossers both sides: near post / middle / far post, goal side, see ball
@@ -58,7 +57,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'defending-crosses',
-    draft: true,
     title: 'Defending Crosses',
     subtitle: 'First contact is ours',
     type: 'Technical',
