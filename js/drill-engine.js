@@ -695,6 +695,20 @@
     'PLAY OUT': { get bg() { return C.accent; }, fg: '#fff' },
     'STAY ON': { bg: '#16351f', fg: '#fff' },
     SWAP: { get bg() { return C.accent; }, fg: '#fff' },
+    'W CATCH': { bg: '#16351f', fg: '#fff' },
+    SCOOP: { bg: '#16351f', fg: '#fff' },
+    BASKET: { bg: '#16351f', fg: '#fff' },
+    'ROLL IT': { bg: '#16351f', fg: '#fff' },
+    'HIGH POINT': { bg: '#16351f', fg: '#fff' },
+    'CLOSE IN': { bg: '#16351f', fg: '#fff' },
+    SWEEP: { bg: '#16351f', fg: '#fff' },
+    DIVE: { get bg() { return C.accent; }, fg: '#fff' },
+    'PUSH IT WIDE': { get bg() { return C.accent; }, fg: '#fff' },
+    'THROW IT': { get bg() { return C.accent; }, fg: '#fff' },
+    'KICK IT': { get bg() { return C.accent; }, fg: '#fff' },
+    PUNCH: { get bg() { return C.accent; }, fg: '#fff' },
+    SPREAD: { get bg() { return C.accent; }, fg: '#fff' },
+    'AWAY!': { bg: '#2b2b2b', fg: '#fff' },
   };
 
   function drawTag(ctx, p, text, alpha, below) {
