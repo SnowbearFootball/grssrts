@@ -5,8 +5,8 @@
  *
  * Our team (blue, 2-3-1) defends the bottom goal. 1: Move Together: ball wide = shift across, near wide player presses,
  * far wide player tucks in, striker screens the pass back; ball back = squeeze up. 2: Narrow and Short: spread out
- * leaves gaps to play through; close the gaps; forced wide = job done; press on the line. 3: Game: a goal that comes
- * through the middle channel counts double, so stay compact; win it and break quickly.
+ * leaves gaps to play through; close the gaps; forced wide = job done; press on the line. 3: Game: a 10 x 10 yd square in
+ * the middle; receive in it and score in the same attack (no defender touch) = double. Stay compact; win it, break quickly.
  * Pitch units: x 0..100, y 0..75. Pitch drawn upright inside x 20..80.
  */
 (function () {
@@ -95,13 +95,13 @@
       { word: 'Screen', meaning: 'Stand in the way of a pass so it can\'t be played.' },
     ],
     training: {
-      area: '7-a-side pitch (about 50 × 35 yards). Clip 3: a central channel about 15 yards wide marked with cones.',
+      area: '7-a-side pitch (about 50 × 35 yards). Clip 3: a 10 × 10 yard square in the middle of the pitch, marked with cones.',
       players: '7 v 7 (or the numbers you have, with a coach passing for the other team in clips 1 and 2).',
       equipment: 'Cones, bibs, balls, two goals.',
       setup: [
         'Clip 1: the coach (or the other team) passes it around. Our team moves together: ball wide, the near wide player presses, the far one tucks in; ball back, squeeze up.',
         'Clip 2: start spread out and see the gaps. Close them: narrow and short. When they go wide, that is a job done: press on the line.',
-        'Clip 3: a game. A goal that comes from a pass through the middle channel counts double, so the defending team must stay compact.',
+        'Clip 3: a game with a 10 × 10 yard square in the middle of the pitch. If a player receives the ball inside the square (a pass or a dribble in) and his team scores in that same attack, with no touch from the other team, the goal counts double. One pass in is enough. If the defending team touches the ball, it is a normal goal again. So the defending team must stay compact and shut the square.',
         'No heading at these ages (FA guidance).',
       ],
     },
@@ -225,16 +225,16 @@
         kicker: 'Clip 3 · Game: 7 v 7',
         title: 'Shut the Middle',
         tagline: 'A goal through the middle counts double.',
-        intro: ['*7 v 7*. A shaded *middle channel*.', 'A goal through the middle counts *double*.', 'So stay *compact*: make them go wide.'],
+        intro: ['*7 v 7*. A *square* in the middle of the pitch.', 'Receive in the square, then score: *double*.', 'So stay *compact*: make them go wide.'],
         keyPhrase: { big: 'SHUT THE MIDDLE', small: 'Make them go wide' },
-        areas: [{ x: 41, y: 12, w: 18, h: 50, fill: 'rgba(217,98,43,0.12)' }],
+        areas: [{ x: 40, y: 27.5, w: 20, h: 20, fill: 'rgba(217,98,43,0.14)' }],
         players: ours(HIGH).concat(theirs()).concat([{ id: 'C', team: 'c', label: 'C', x: 88, y: 20, ball: true }]),
         ball: { owner: 'O1' },
         steps: [
-          { title: 'THE SET-UP', text: ['*7 v 7*. The shaded area is the *middle channel*.', 'A goal from a pass *through it* counts *double*.', 'Defend it: stay *compact*.'] },
+          { title: 'THE SET-UP', text: ['*7 v 7*, a *square* in the middle.', 'Red *receives in the square* and scores...', '...in the *same attack*: *double*.', 'A blue touch? Back to a *normal goal*.'] },
           {
             title: 'THEY LOOK FOR THE MIDDLE',
-            text: ['They want the pass *through the middle*.', '*Narrow and short*: shut it.', 'Striker and CM *screen*.'],
+            text: ['They want a pass *into the square*.', '*Narrow and short*: shut it.', 'Striker and CM *screen* the square.'],
             tags: { ST: 'SCREEN', CM: 'COMPACT' }, timing: { move: 2.6 },
             lanes: [{ from: 'O1', to: 'O4', blocked: true }],
             moves: [{ id: 'ST', to: [48, 25], start: 0.1, end: 0.8 }, { id: 'CM', to: [46, 40], start: 0.1, end: 0.8 }, { id: 'O4', to: [44, 35], start: 0, end: 0.6, arrow: false }],
@@ -283,7 +283,7 @@
           rt({ timing: { move: 1.6 }, moves: [{ id: 'ST', to: [54, 20], start: 0, end: 0.7 }, { id: 'O6', to: [60, 16], start: 0.2, end: 0.8 }], passes: [{ to: 'ST', start: 0.1, end: 0.6 }] }),
           rt({ timing: { move: 1.2, hold: 1 }, ball: { to: [48.5, -2.5], start: 0.05, end: 0.5 }, moves: [{ id: 'ok', to: [53, 3.5], start: 0.05, end: 0.5 }] }),
         ],
-        summary: ['A goal through the middle = *double*.', 'So: *narrow and short*, *screen* the middle.', 'Make them go *wide*, then *move together*.', 'Win it? *Break quickly*.'],
+        summary: ['Receive in the square, then score = *double*.', 'So: *narrow and short*, *screen* the square.', 'Make them go *wide*, then *move together*.', 'Win it? *Break quickly*.'],
       }),
     ],
   });
