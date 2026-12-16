@@ -332,5 +332,12 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   their teams, even if it's just playing a game". Don't suggest a warm-ups section again. Weave, Meet, Sprint stays in Attacking; the
   "Warm-ups" topic stays so Refine can find it. No "Warm up first" link on sessions.
 
+- Instagram (owner created it, Dec 2026): profile picture = green app-icon badge (assets/logo/grss-rts-instagram-1080.png; owner kept
+  green over cream). Posts use the LIGHT scheme (cream background, green text, orange key words; owner found all-green too heavy).
+  Reels 1080 x 1920: logo + title on cream, pitch cropped from the clip in a green frame, the step box below the same width with
+  normal-size text and margins. Swipe posts 1080 x 1350. Scripts: marketing/instagram/bg.js, slides.js; launch posts in
+  marketing/instagram/launch/. Plan: 3 posts a week (Tue session Reel, Thu coaching tip swipe post, Sat at-home Reel); week 1 =
+  Creating Space, "pass on angles", Inside, Outside. Same 5 hashtags; every post ends "Full session free at grssrts.co.uk, link in bio".
+
 - Installable web app (PWA) with clips saved for offline use at training; icons are ready. App stores later.
 - Per-session link previews for WhatsApp.
