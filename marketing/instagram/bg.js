@@ -7,7 +7,7 @@ body{margin:0;width:1080px;height:1920px;background:#f6eedd;font-family:M;color:
 .k{position:absolute;left:0;right:0;text-align:center;font-size:30px;letter-spacing:.14em;color:#d9622b}
 .t{position:absolute;left:60px;right:60px;text-align:center;font-size:54px;line-height:1.1}
 .t em{font-style:normal;color:#d9622b}
-.win{position:absolute;border-radius:22px;background:#16351f;border:5px solid #16351f;box-shadow:0 10px 30px rgba(22,53,31,.18)}`;
+.win{position:absolute;border-radius:22px;background:#1f402a;border:5px solid #1f402a;box-shadow:0 10px 30px rgba(22,53,31,.18)}`;
 const pages = {
   welcome: `<div class="logo">${logo}</div><div class="t" style="top:222px;font-size:62px">Watch it. <em>Coach it.</em> Play it.</div>`,
   rebounds: `<div class="logo">${logo}</div><div class="k" style="top:225px">SESSION OF THE WEEK · U8+</div><div class="t" style="top:270px">Shooting and Rebounds</div>`,
@@ -16,7 +16,7 @@ const pages = {
   for (const [n, h] of Object.entries(pages)) {
     fs.writeFileSync(process.argv[2] + '/bg.html', `<html><head><style>${css}</style></head><body>${h}
       <div class="win" style="left:87px;top:357px;width:906px;height:721px"></div>
-      <div class="win" style="left:137px;top:1097px;width:806px;height:572px"></div></body></html>`); await p.goto('file://' + process.argv[2] + '/bg.html');
+      <div class="win" style="left:87px;top:1097px;width:906px;height:663px"></div></body></html>`); await p.goto('file://' + process.argv[2] + '/bg.html');
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: process.argv[2] + '/bg-' + n + '.png' }); }
   await b.close(); })();
