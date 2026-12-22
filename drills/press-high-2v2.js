@@ -7,7 +7,7 @@
  * balls: play starts with their pass to the keeper, then 2 v 2; they score in the small goals. Reds (pairs) start between the
  * small goals, press high as a pair (press + cover, switch roles when the ball moves). Win it above the press line and score = 2
  * points; any other goal, either side = 1 point. Needs intensity.
- * Switch every 2 minutes: attackers become defenders and the other way round.
+ * Switch every 5 minutes: attackers become defenders and the other way round.
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom). About 1.7 units a yard; goal line at y 5.
  */
 (function () {
@@ -79,7 +79,7 @@
     topics: ['Pressing', 'Transition', 'Small-sided games'],
     squad: [9, 13],
     thumb: 'assets/thumbs/press-high-2v2.jpg',
-    summary: 'A 2 v 2 pressing game in a narrow zone. Reds sprint out as a pair: one presses, one covers, and they switch roles when the ball moves. Win it above the press line and score for 2 points. Any other goal is 1.',
+    summary: 'A 2 v 2 pressing game in a narrow zone. Reds sprint out as a pair: one presses, one covers, never square, and they switch roles when the ball moves. Win it above the press line and score for 2 points. Any other goal is 1.',
     keyPhrase: 'Press and cover',
     ages: { from: 10 },
 
@@ -89,7 +89,7 @@
         lead: 'One *presses*, one *covers*. Ball moves? *Switch roles*.',
         columns: [
           { heading: 'Press', items: ['Go *as the ball travels*', 'Fast to get there, *slow down* at the end', '*Get low*, side on, block the way forward'] },
-          { heading: 'Cover', items: ['*Behind* and to the *side*', 'See the *ball* and the *other attacker*', '*Talk*: "I\'m behind you!"'] },
+          { heading: 'Cover', items: ['*Behind* and to the *side*: never level', 'Caught *square*? One pass beats you both', 'See the *ball* and the *other attacker*', '*Talk*: "I\'m behind you!"'] },
         ],
         phrase: { big: 'PRESS AND COVER', small: 'Ball moves? Switch roles' },
       },
@@ -97,7 +97,7 @@
         title: 'Intensity and points',
         lead: 'First pass to the keeper: *go!*',
         columns: [
-          { heading: 'Intensity', items: ['*Sprint* out together', '*2 minutes*, then *switch* attackers and defenders', 'Win it? *Score quickly*'] },
+          { heading: 'Intensity', items: ['*Sprint* out together', '*5 minutes*, then *switch* attackers and defenders', 'Win it? *Score quickly*'] },
           { heading: 'Points', items: ['Reds win it *above the press line* and score: *2 points*', 'Any other goal, either side: *1 point*'] },
         ],
         phrase: { big: 'WIN IT HIGH', small: 'Above the press line and score = 2' },
@@ -107,6 +107,7 @@
       { word: 'Press line', meaning: 'The edge of the penalty box. Win the ball between this line and the big goal, then score, for 2 points.' },
       { word: 'Press', meaning: 'Close down the player on the ball quickly, to win it or stop them going forward.' },
       { word: 'Cover', meaning: 'Support your partner from behind and to the side, ready if they are beaten or the ball is passed.' },
+      { word: 'Square (flat)', meaning: 'Both defenders level, in a straight line across the pitch. One pass between them beats them both.' },
       { word: 'Switch roles', meaning: 'When the ball is passed, the covering player presses and the pressing player drops in to cover.' },
       { word: 'Goal-side', meaning: 'Between the ball and the goals you are defending.' },
     ],
@@ -118,10 +119,10 @@
         'Mark the zone with cones, using the width of the 6-yard box. The press line is the edge of the penalty box.',
         'Greens wait either side of the big goal with the balls. Reds wait between the two small goals.',
         'A green passes to the keeper to start. Two greens come in, two reds sprint out: 2 v 2.',
-        'Greens try to score in either small goal. Reds press high and try to win it above the press line.',
+        'Greens can use the keeper to make it 3 v 2. They try to score in either small goal. Reds press high and try to win it above the press line.',
         'Reds win it above the press line and score in the big goal: 2 points. Any other goal, for either side: 1 point.',
         'Ball dead? Next pairs go straight away. Keep the intensity high.',
-        'Every 2 minutes, switch: attackers become defenders and defenders become attackers.',
+        'Every 5 minutes everyone swaps: attackers become defenders and defenders become attackers.',
       ],
     },
     questions: [
@@ -129,6 +130,7 @@
       'Who is pressing? Who is covering?',
       'The ball moved: did you switch roles?',
       'Where should the covering player stand? Why?',
+      'Were you one up, one back, or caught square?',
       'You won it high: how quickly did you score?',
     ],
 
@@ -144,14 +146,14 @@
         keyPhrase: { big: 'PRESS AND COVER', small: 'Ball moves? Switch roles' },
         players: players('g3'),
         steps: [
-          { title: 'THE SET-UP', text: ['*Narrow zone*: the width of the 6-yard box.', '*Greens* score in the small goals.', '*Reds* score in the big goal.'] },
+          { title: 'THE SET-UP', text: ['*Narrow zone*: the width of the 6-yard box.', '*Greens* score in the small goals.', '*Reds* score in the big goal.', 'Greens can use the keeper: *3 v 2*.'] },
           {
             title: 'PASS TO THE KEEPER: GO!',
             text: ['A green passes to the *keeper*: that starts it.', 'Two greens come in to receive.', 'Reds *sprint out together*.'],
             tagPlace: 'auto', tags: { r1: 'GO!', r2: 'GO!' }, timing: { move: 3 },
             moves: [
               { id: 'g1', path: [[37, 8], [40, 18]], start: 0.15, end: 0.95 }, { id: 'g2', path: [[63, 9], [60, 21]], start: 0.05, end: 0.9 },
-              { id: 'r1', to: [46, 39], start: 0.05, end: 1, ease: 'linear' }, { id: 'r2', to: [54, 40], start: 0.05, end: 1, ease: 'linear' },
+              { id: 'r1', to: [46, 38], start: 0.05, end: 1, ease: 'linear' }, { id: 'r2', to: [54, 43], start: 0.05, end: 1, ease: 'linear' },
             ],
             passes: [{ to: 'gk', start: 0, end: 0.3 }],
           },
@@ -161,17 +163,17 @@
             tags: { r1: 'PRESS', r2: 'COVER' }, timing: { move: 2.8 },
             moves: [
               { id: 'r1', path: [[45, 31], [42.5, 23.5]], start: 0.05, end: 0.9, ease: 'out' },
-              { id: 'r2', to: [50, 31], start: 0.1, end: 0.9 },
+              { id: 'r2', to: [50, 32], start: 0.1, end: 0.9 },
             ],
             passes: [{ to: 'g1', start: 0.02, end: 0.45 }],
           },
           {
             title: 'BALL MOVES: SWITCH ROLES',
-            text: ['Ball goes across: *switch*.', 'Cover goes to *press*, as the ball travels.', 'Press drops in to *cover*. *Talk!*'],
+            text: ['Ball goes across: *switch*.', 'Cover goes to *press*, as the ball travels.', 'Press drops in to *cover*: one up, one back.'],
             tags: { r2: 'PRESS', r1: 'COVER' }, timing: { move: 2.8 },
             moves: [
               { id: 'r2', path: [[55, 29], [58, 26]], start: 0.05, end: 0.85, ease: 'out' },
-              { id: 'r1', to: [49.5, 30], start: 0.1, end: 0.9 },
+              { id: 'r1', to: [49.5, 33.5], start: 0.1, end: 0.9 },
               { id: 'g1', to: [40, 21], start: 0.4, end: 0.9, arrow: false },
             ],
             passes: [{ to: 'g2', start: 0.02, end: 0.45 }],
@@ -192,7 +194,7 @@
             tags: { r1: 'RUN' }, timing: { move: 2.2 },
             moves: [
               { id: 'r1', to: [47.5, 17], start: 0, end: 0.8 },
-              { id: 'g1', to: [42.5, 19.5], start: 0.3, end: 1, arrow: false }, { id: 'g2', to: [61, 20], start: 0.4, end: 1, arrow: false },
+              { id: 'g1', to: [40, 16.5], start: 0.3, end: 1, arrow: false }, { id: 'g2', to: [61, 20], start: 0.4, end: 1, arrow: false },
               { id: 'gk', to: [49, 9.5], start: 0.2, end: 0.8, arrow: false },
             ],
             passes: [{ to: 'r1', start: 0.2, end: 0.8 }],
@@ -210,83 +212,99 @@
             ].concat(NEXT_UP) }),
             rt(T, { collect: ['g1'], ball: { give: 'g4' }, timing: { move: 2.8 }, passes: [{ to: 'gk', start: 0, end: 0.3 }], moves: [
               { id: 'g4', path: [[63, 8], [60, 18]], start: 0.15, end: 0.95 }, { id: 'g3', path: [[37, 9], [40, 21]], start: 0.05, end: 0.9 },
-              { id: 'r3', to: [46, 40], start: 0.05, end: 1, ease: 'linear' }, { id: 'r4', to: [54, 39], start: 0.05, end: 1, ease: 'linear' },
+              { id: 'r3', to: [46, 43], start: 0.05, end: 1, ease: 'linear' }, { id: 'r4', to: [54, 38], start: 0.05, end: 1, ease: 'linear' },
             ].concat(JOG_BACK) }),
             rt(T, { timing: { move: 1.6 }, passes: [{ to: 'g4', start: 0, end: 0.45 }], moves: [
-              { id: 'r4', path: [[55, 31], [57.5, 23.5]], start: 0, end: 0.95, ease: 'out' }, { id: 'r3', to: [50, 31], start: 0.05, end: 0.95 },
+              { id: 'r4', path: [[55, 31], [57.5, 23.5]], start: 0, end: 0.95, ease: 'out' }, { id: 'r3', to: [50, 32], start: 0.05, end: 0.95 },
             ].concat(JOIN_QUEUE) }),
             rt(T, { timing: { move: 1.5 }, passes: [{ to: 'g3', start: 0, end: 0.5 }], moves: [
-              { id: 'r3', path: [[45, 29], [42.5, 26]], start: 0, end: 0.9, ease: 'out' }, { id: 'r4', to: [51, 28], start: 0.05, end: 0.95 },
+              { id: 'r3', path: [[45, 29], [42.5, 25.5]], start: 0, end: 0.9, ease: 'out' }, { id: 'r4', to: [51, 32], start: 0.05, end: 0.95 },
               { id: 'g4', to: [61, 21], start: 0.3, end: 1 },
             ] }),
-            rt(T, { timing: { move: 0.9 }, ball: { pass: 'r4', start: 0, end: 0.7 }, moves: [{ id: 'r4', to: [52, 22.5], start: 0, end: 0.75 }, { id: 'r3', to: [45, 24], start: 0.3, end: 1 }] }),
+            rt(T, { timing: { move: 1.2 }, ball: { pass: 'r4', start: 0.15, end: 0.75 }, moves: [{ id: 'r4', to: [52, 22.5], start: 0, end: 0.75 }, { id: 'r3', to: [45, 24], start: 0.3, end: 1 }] }),
             rt(T, { timing: { move: 0.9 }, moves: [
               { id: 'r4', to: [52, 17], ease: 'linear' }, { id: 'r3', to: [44.5, 18] }, { id: 'g4', to: [58, 19] }, { id: 'g3', to: [40, 19] }, { id: 'gk', to: [51, 9.5] },
             ] }),
             rt(T, { timing: { move: 1.3, hold: 1.6 }, ball: { to: [45.5, 2.8], start: 0, end: 0.4 }, moves: [{ id: 'gk', to: [48.5, 7.5], start: 0, end: 0.4 }, { id: 'r3', to: [44, 12], start: 0, end: 0.7 }] }),
           ])(['Next pairs, straight away: *full intensity*.', 'Press, cover, *switch*, win it, score.', '*2 points* again.']),
         ],
-        summary: ['First pass: *sprint out together*.', 'One *presses*, one *covers*.', 'Ball moves? *Switch roles*.', 'Win it above the press line and score: *2 points*.', '*2 minutes*, then *switch* teams.'],
+        summary: ['First pass: *sprint out together*.', 'One *presses*, one *covers*.', 'Ball moves? *Switch roles*.', 'Win it above the press line and score: *2 points*.', '*5 minutes*, then *switch* teams.'],
       }),
 
       // ---------------- 2: played through, 1 point ----------------
       Object.assign({}, common, {
         id: 'beaten-recover',
         video: 'videos/press-high-2v2-2.mp4',
-        kicker: 'Clip 2 · 1 point',
-        title: 'Played Through? Recover',
-        tagline: 'Win it below the press line: a goal is 1 point.',
-        intro: ['Greens play *past the press line*.', 'Reds *sprint back* goal-side, still a pair.', 'From here a goal is *1 point*, either side.'],
-        keyPhrase: { big: 'GET GOAL-SIDE', small: 'Then press and cover again' },
+        kicker: 'Clip 2 · One up, one back',
+        title: 'Don\'t Get Caught Square',
+        tagline: 'Flat and level? One pass between you beats you both.',
+        intro: ['The danger: both reds *level*, in a flat line.', 'One pass *between them* and they\'re out.', 'Stay *one up, one back*.'],
+        keyPhrase: { big: 'ONE UP, ONE BACK', small: 'Never flat, never square' },
         legendTeams: [{ label: 'Greens', color: G }, { label: 'Reds', color: R }],
         players: players('g4'),
         steps: [
-          { title: 'THE SET-UP', text: ['Same game. This time the greens *beat the press*.', 'Any goal that isn\'t from a high win: *1 point*.'] },
+          { title: 'THE SET-UP', text: ['Same game.', 'Greens can use the *keeper* to make it *3 v 2*.', 'Watch the reds\' *shape* as the ball moves.'] },
           {
             title: 'GO: PRESS HIGH',
             text: ['Pass to the keeper: reds *sprint out together*.'],
             tagPlace: 'auto', tags: { r1: 'GO!', r2: 'GO!' }, timing: { move: 3 },
             moves: [
               { id: 'g1', path: [[37, 9], [40, 22]], start: 0.15, end: 0.95 }, { id: 'g2', path: [[63, 9], [60, 19]], start: 0.05, end: 0.9 },
-              { id: 'r1', to: [46, 40], start: 0.05, end: 1, ease: 'linear' }, { id: 'r2', to: [54, 39], start: 0.05, end: 1, ease: 'linear' },
+              { id: 'r1', to: [46, 43], start: 0.05, end: 1, ease: 'linear' }, { id: 'r2', to: [54, 38], start: 0.05, end: 1, ease: 'linear' },
             ],
             passes: [{ to: 'gk', start: 0, end: 0.3 }],
           },
           {
-            title: 'PRESS AND COVER',
-            text: ['One *presses*, one *covers*.', 'As the ball travels.'],
+            title: 'GOOD: ONE UP, ONE BACK',
+            text: ['One *presses*, one *covers* behind.', 'No way through the middle.'],
             tags: { r2: 'PRESS', r1: 'COVER' }, timing: { move: 2.6 },
             moves: [
-              { id: 'r2', path: [[55, 31], [57.5, 24.5]], start: 0.05, end: 0.9, ease: 'out' }, { id: 'r1', to: [49.5, 32], start: 0.1, end: 0.9 },
-              { id: 'g1', to: [39, 26], start: 0.3, end: 0.9, arrow: false },
+              { id: 'r2', path: [[55, 31], [57.5, 24.5]], start: 0.05, end: 0.9, ease: 'out' }, { id: 'r1', to: [49.5, 33], start: 0.1, end: 0.9 },
             ],
             passes: [{ to: 'g2', start: 0.02, end: 0.45 }],
           },
           {
-            title: 'ONE-TWO: PLAYED THROUGH',
-            text: ['Ball moves, cover goes to press: too late.', 'A quick *one-two* and they\'re past the *press line*.', 'Don\'t stand and watch: *sprint back*.'],
-            tags: { g1: 'ONE-TWO', r2: 'RECOVER', r1: 'RECOVER' }, timing: { move: 3.4 },
+            title: '3 V 2 WITH THE KEEPER',
+            text: ['Greens go *back to the keeper* and out the other side.', 'Cover goes to *press*...', '...but his partner *doesn\'t drop in*.'],
+            tags: { r1: 'PRESS' }, timing: { move: 3.4 },
             moves: [
-              { id: 'g2', path: [[64.5, 25], [63.5, 42]], start: 0.05, end: 0.85 },
-              { id: 'r1', path: [[43.5, 24.5], [47, 44]], start: 0.02, end: 1 },
-              { id: 'r2', path: [[57, 34], [57, 48]], start: 0.42, end: 1 },
+              { id: 'g1', to: [39, 20], start: 0.05, end: 0.6 }, { id: 'g2', to: [62, 22], start: 0.35, end: 0.9, arrow: false },
+              { id: 'r1', path: [[44, 30], [40, 27]], start: 0.35, end: 0.98, ease: 'out' }, { id: 'r2', to: [57, 27], start: 0.4, end: 0.9, arrow: false },
             ],
-            passes: [{ to: 'g1', start: 0.02, end: 0.28 }, { to: 'g2', start: 0.34, end: 0.8 }],
+            passes: [{ to: 'gk', start: 0.02, end: 0.3 }, { to: 'g1', start: 0.4, end: 0.75 }],
           },
           {
-            title: 'GOAL-SIDE, THEN SLOW HIM DOWN',
-            text: ['Get *goal-side* of the ball.', 'Slow him down, *block the small goal*.', 'Partner gets back to *cover*.'],
-            tags: { r2: 'GOAL-SIDE', r1: 'COVER' }, timing: { move: 2.8 },
+            title: 'CAUGHT SQUARE',
+            text: ['*Stop!* Both reds are *level*: a flat line.', 'Big *gap* between them, *nobody covering*.', 'This is the real danger.'],
+            tags: { r1: 'SQUARE', r2: 'SQUARE' }, timing: { read: 3, hold: 2 },
+            lines: [{ a: [40, 27], b: [57, 27] }],
+            zones: [{ at: [48.5, 27], r: 5 }],
+          },
+          {
+            title: 'PLAYED BETWEEN THEM',
+            text: ['*One pass* beats them both.', 'Don\'t stand and watch: *sprint back*.'],
+            tags: { r1: 'RECOVER', r2: 'RECOVER' }, timing: { move: 3.2 },
             moves: [
-              { id: 'g2', to: [62.5, 47.5], start: 0, end: 0.8 }, { id: 'r2', to: [59.5, 53], start: 0, end: 0.8 },
-              { id: 'r1', to: [47, 54], start: 0, end: 0.9 }, { id: 'g1', path: [[37.5, 36], [40, 47]], start: 0, end: 0.95 },
+              { id: 'g2', path: [[64, 29], [59, 41]], start: 0, end: 0.68 },
+              { id: 'r2', path: [[53, 37], [56.5, 48]], start: 0.45, end: 1 },
+              { id: 'r1', path: [[41, 38], [46.5, 54]], start: 0.3, end: 1 },
+            ],
+            passes: [{ to: 'g2', start: 0.08, end: 0.62 }],
+          },
+          {
+            title: 'FIX IT: ONE UP, ONE BACK',
+            text: ['Get *goal-side*. Nearest red slows him down.', 'Partner drops *behind and to the side*.', '*Not level*: now there\'s no pass between them.'],
+            tags: { r2: 'PRESS', r1: 'COVER' }, timing: { move: 2.8 }, face: { g2: [62, 70] },
+            moves: [
+              { id: 'g2', to: [62, 46.5], start: 0, end: 0.8 }, { id: 'r2', to: [59.5, 51.5], start: 0, end: 0.8 },
+              { id: 'r1', to: [49.5, 58], start: 0, end: 0.9 }, { id: 'g1', path: [[37.5, 34], [40, 47]], start: 0, end: 0.95 },
             ],
           },
           {
             title: 'READ THE PASS: WON IT',
             text: ['No way through, so he passes *across*.', 'Cover *reads it* and steps in.', 'Below the press line: worth *1 point*.'],
             tags: { r1: 'WON IT!' }, timing: { move: 2 },
-            moves: [{ id: 'r1', to: [50.5, 48.5], start: 0.05, end: 0.6, ease: 'out' }, { id: 'r2', to: [57, 47], start: 0.45, end: 1, arrow: false }],
+            moves: [{ id: 'r1', to: [50.5, 48.5], start: 0, end: 0.6, ease: 'out' }, { id: 'r2', to: [57, 47], start: 0.45, end: 1, arrow: false }],
             ball: { pass: 'r1', start: 0.1, end: 0.6, arrow: false },
           },
           {
@@ -299,7 +317,7 @@
             ],
           },
           {
-            title: 'PASS AND SHOOT: 1 POINT',
+            title: 'PLAY HIM IN: 1 POINT',
             text: ['Pass into his run, *shoot* on target.', '*1 point*.'],
             tags: { r2: '1 POINT' }, timing: { move: 2.2 },
             passes: [{ to: 'r2', start: 0.02, end: 0.6 }],
@@ -313,8 +331,8 @@
             moves: [{ id: 'gk', to: [49, 7.5], start: 0.05, end: 0.42, arrow: false }],
           },
           {
-            title: '2 MINUTES UP: SWITCH',
-            text: ['Every *2 minutes*, swap teams.', '*Attackers become defenders*, and the other way round.', 'Leave the balls by the big goal.'],
+            title: '5 MINUTES UP: SWITCH',
+            text: ['Every *5 minutes*, everyone swaps.', '*Attackers become defenders*, and the other way round.', 'Leave the balls by the big goal.'],
             timing: { move: 5 }, looseBalls: BALLS,
             moves: [
               { id: 'g5', path: [[20, 14], [20, 66], [30, 75.3], [46.5, 75.3]], start: 0.12, end: 1 },
@@ -332,29 +350,31 @@
               { id: 'gk', to: [50, 8.5], start: 0.1, end: 0.6, arrow: false },
             ],
           },
-          // real time with the teams swapped: reds attack the small goals, greens press
+          // real time with the teams swapped: greens press, always staggered, and cut out the pass between them
           ...((T) => [
             rt(T, { ball: { give: 'r1' }, looseBalls: BALLS.slice(1), timing: { stepIn: 0.4, move: 2.8 }, passes: [{ to: 'gk', start: 0, end: 0.3 }],
               face: { r2: [63, 40], g1: [46.5, 5], g2: [53.5, 5] }, moves: [
-              { id: 'r1', path: [[37, 8], [40, 18]], start: 0.15, end: 0.95 }, { id: 'r2', path: [[63, 9], [60, 23]], start: 0.05, end: 0.9 },
-              { id: 'g1', to: [46, 39], start: 0.05, end: 1, ease: 'linear' }, { id: 'g2', to: [54, 40], start: 0.05, end: 1, ease: 'linear' },
+              { id: 'r1', path: [[37, 8], [40, 18]], start: 0.15, end: 0.95 }, { id: 'r2', path: [[63, 9], [60, 22]], start: 0.05, end: 0.9 },
+              { id: 'g1', to: [46, 38], start: 0.05, end: 1, ease: 'linear' }, { id: 'g2', to: [54, 43], start: 0.05, end: 1, ease: 'linear' },
               { id: 'r3', to: [37, 1.2], start: 0.5, end: 1 }, { id: 'r4', to: [63, 1.2], start: 0.5, end: 1 }, { id: 'r5', to: [31, 1.2], start: 0.55, end: 1 }, { id: 'r6', to: [69, 1.2], start: 0.55, end: 1 },
             ] }),
-            rt(T, { timing: { move: 1.6 }, passes: [{ to: 'r1', start: 0, end: 0.45 }], moves: [
-              { id: 'g1', path: [[45, 31], [42.5, 23.5]], start: 0, end: 0.95, ease: 'out' }, { id: 'g2', to: [51, 32], start: 0.05, end: 0.95 }, { id: 'r2', to: [61, 27], start: 0.2, end: 1 },
+            rt(T, { timing: { move: 1.7 }, passes: [{ to: 'r1', start: 0, end: 0.45 }], moves: [
+              { id: 'g1', path: [[45, 31], [42.5, 23.5]], start: 0, end: 0.95, ease: 'out' }, { id: 'g2', to: [50, 33], start: 0.05, end: 0.95 }, { id: 'r2', to: [61, 21], start: 0.2, end: 1 },
               { id: 'g3', to: [46.5, 66.3] }, { id: 'g4', to: [53.5, 66.3] }, { id: 'g5', to: [46.5, 70.8] }, { id: 'g6', to: [53.5, 70.8] },
             ] }),
-            rt(T, { timing: { move: 2.4 }, passes: [{ to: 'r2', start: 0, end: 0.28 }, { to: 'r1', start: 0.34, end: 0.8 }], moves: [
-              { id: 'r1', path: [[35.5, 24], [37, 43]], start: 0.05, end: 0.85 }, { id: 'g2', path: [[56.5, 25.5], [53, 45]], start: 0.02, end: 1 }, { id: 'g1', path: [[43, 34], [43, 49]], start: 0.42, end: 1 },
+            rt(T, { timing: { move: 2.2 }, passes: [{ to: 'gk', start: 0, end: 0.28 }, { to: 'r2', start: 0.36, end: 0.75 }], moves: [
+              { id: 'g2', path: [[56, 31], [60.5, 27]], start: 0.25, end: 0.98, ease: 'out' }, { id: 'g1', to: [49.5, 35], start: 0, end: 0.7 }, { id: 'r1', to: [38, 21], start: 0.3, end: 1 },
             ] }),
-            rt(T, { timing: { move: 1.7 }, moves: [
-              { id: 'r1', path: [[37, 47], [36.5, 50.5]] }, { id: 'g1', to: [40.5, 55] }, { id: 'g2', to: [49, 53.5] }, { id: 'r2', path: [[62, 40], [61, 49]] },
+            rt(T, { timing: { move: 1.4 }, ball: { pass: 'g1', start: 0.15, end: 0.7 }, moves: [
+              { id: 'g1', to: [50, 32.5], start: 0.1, end: 0.7 }, { id: 'r1', path: [[36.5, 30], [41, 38]], start: 0, end: 1 }, { id: 'g2', to: [59, 25.5], start: 0.6, end: 1 },
             ] }),
-            rt(T, { timing: { move: 1.2 }, passes: [{ to: 'r2', start: 0, end: 0.75 }], moves: [{ id: 'r2', to: [62, 55], start: 0, end: 0.8 }, { id: 'g2', to: [55, 57.5], start: 0.1, end: 1 }] }),
-            rt(T, { timing: { move: 1, hold: 1.8 }, ball: { to: [62.3, 65], start: 0, end: 0.45 }, moves: [{ id: 'g2', to: [57.5, 59], start: 0, end: 0.5 }] }),
-          ])(['Teams swapped: *greens press*, *reds attack*.', 'Reds play through and *move it* quickly.', 'Small goal: *1 point*.']),
+            rt(T, { timing: { move: 1.6 }, passes: [{ to: 'g2', start: 0.1, end: 0.75 }], moves: [
+              { id: 'g2', to: [54.5, 17.5], start: 0, end: 0.85 }, { id: 'g1', to: [48, 24], start: 0.2, end: 1 }, { id: 'r2', to: [60, 18.5], start: 0.3, end: 1 }, { id: 'r1', to: [43, 31], start: 0.2, end: 1 }, { id: 'gk', to: [51.5, 9.5], start: 0.2, end: 0.9 },
+            ] }),
+            rt(T, { timing: { move: 1.3, hold: 1.8 }, ball: { to: [46, 2.8], start: 0, end: 0.4 }, moves: [{ id: 'gk', to: [49, 7.5], start: 0, end: 0.4 }, { id: 'g1', to: [46.5, 15], start: 0, end: 0.8 }] }),
+          ])(['Teams swapped: *greens press*, *reds attack*.', 'Keeper used, ball switched: still *one up, one back*.', 'Ball between them? *Cover cuts it out*: 2 points.']),
         ],
-        summary: ['Played through? *Sprint back* goal-side.', 'Slow them down, *press and cover* again.', 'Win it below the line and score: *1 point*.', '*2 minutes*, then *switch*: attackers become defenders.'],
+        summary: ['Never *level*, never *flat*.', 'One pass between you beats you *both*.', 'Ball moves? One goes, *one drops in behind*.', 'Beaten? *Sprint back*, then one up, one back.', '*5 minutes*, then *everyone swaps*.'],
       }),
     ],
   });

@@ -551,6 +551,7 @@
     'GO!': { get bg() { return C.accent; }, fg: '#fff' },
     'BREAK OUT': { get bg() { return C.accent; }, fg: '#fff' },
     PRESS: { get bg() { return C.accent; }, fg: '#fff' },
+    SQUARE: { get bg() { return C.danger; }, fg: '#fff' },
     'WON IT!': { get bg() { return C.accent; }, fg: '#fff' },
     IN: { bg: '#16351f', fg: '#fff' },
     UP: { bg: '#16351f', fg: '#fff' },
