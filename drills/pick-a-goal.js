@@ -5,6 +5,7 @@
  * 20 yd square, two small goals at each end. Dribble in, look up, pick the open goal.
  * 1: Trick and Turn (defender follows = turn to the other goal; doesn't follow = keep going). 2: Win It? Score! (the defender
  * guards both goals, wins it on a big touch and scores at the other end). Greens and blues take turns to start with the ball.
+ * 3: 2 v 2 (the next step, a short clip): same goals, now you can turn or pass.
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom). The square is centred on (50, 36).
  */
 (function () {
@@ -17,6 +18,8 @@
   const again = (s, who, fn, text, move) => {
     const o = { title: 'IN REAL TIME', text, noArrows: true, timing: { stepIn: 0.01, arrows: 0, read: 0, hold: 0, move } };
     if (s.moves) o.moves = s.moves.map(m => Object.assign({}, m, { id: who[m.id] }, m.to ? { to: fn(m.to) } : {}, m.path ? { path: m.path.map(fn) } : {}));
+    if (s.passes) o.passes = s.passes.map(q => Object.assign({}, q, { to: who[q.to] }));
+    if (s.face) o.face = Object.fromEntries(Object.entries(s.face).map(([id, q]) => [who[id], fn(q)]));
     if (s.ball) o.ball = Object.assign({}, s.ball, s.ball.pass ? { pass: who[s.ball.pass] } : {}, s.ball.to ? { to: fn(s.ball.to) } : {});
     return o;
   };
@@ -170,6 +173,59 @@
   const W3 = { G1: 'B2', B1: 'G2' };
   const rt2 = ['Now a *green* wins it...', '...and scores at the *other end*.'];
 
+  // ---------------- clip 3 (short) ----------------
+  const spread = {
+    title: 'SPREAD OUT',
+    text: ['One green *dribbles*.', 'The other goes *wide*.'],
+    tags: { G2: 'GO WIDE' }, tagPlace: 'below', timing: { move: 2.4 },
+    moves: [
+      { id: 'G1', to: [44, 43], end: 0.95 }, { id: 'G2', to: [64, 45], end: 0.9 },
+      { id: 'B1', to: [44, 31], start: 0.1, end: 0.95, arrow: false }, { id: 'B2', to: [53, 24], start: 0.1, end: 0.95, arrow: false },
+    ],
+  };
+  const both = {
+    title: 'GO AT ONE GOAL',
+    text: ['*Head up*. Watch the defenders.', 'They *both* come across.', 'So where is the *space*?'],
+    tags: { G1: 'HEAD UP' }, tagPlace: 'below', zones: [{ at: TR, r: 6 }], timing: { move: 2.2 },
+    moves: [
+      { id: 'G1', to: [39, 38], end: 0.9 }, { id: 'G2', to: [66, 40], start: 0.1, end: 0.95, arrow: false },
+      { id: 'B1', to: [39, 28], start: 0.1, end: 0.95 }, { id: 'B2', to: [47, 21], start: 0.15, end: 0.95 },
+    ],
+  };
+  const passIt = {
+    title: 'FRIEND FREE? PASS!',
+    text: ['*Pass* in front of your friend.', 'Nobody free? *Turn* or *keep going*.'],
+    tags: { G2: 'FREE' }, tagPlace: 'below', face: { G1: [66, 29] }, timing: { move: 2.4 },
+    moves: [
+      { id: 'G2', to: [66, 27], start: 0.1, end: 0.85 },
+      { id: 'B2', to: [55, 19.5], start: 0.4, end: 1, arrow: false }, { id: 'B1', to: [43, 27], start: 0.4, end: 1, arrow: false },
+    ],
+    passes: [{ to: 'G2', start: 0.15, end: 0.75 }],
+  };
+  const score4 = {
+    title: 'SCORE!',
+    text: ['*Dribble* in and *score*.'],
+    tags: { G2: 'SCORE' }, tagPlace: 'below', timing: { move: 2 },
+    ball: { to: TR, start: 0.45, end: 0.75 },
+    moves: [
+      { id: 'G2', to: [66, 19], start: 0, end: 0.45 }, { id: 'B2', to: [59, 16], start: 0, end: 0.8, arrow: false },
+      { id: 'G1', to: [44, 33], start: 0, end: 0.8, arrow: false }, { id: 'B1', to: [47, 22], start: 0, end: 0.8, arrow: false },
+    ],
+  };
+  const rt3 = ['Next four go. *Blues* start.', '*Spread out*, *look up*, *pick a goal*.'];
+  const swap3 = {
+    title: 'IN REAL TIME', text: rt3, noArrows: true, timing: { stepIn: 0.01, arrows: 0, read: 0, hold: 0, move: 3.2 },
+    collect: ['G2'], ball: { give: 'B4' },
+    moves: [
+      { id: 'B4', to: [56, 14], start: 0, end: 0.3 }, { id: 'B3', to: [38, 16], start: 0, end: 0.3 },
+      { id: 'G4', to: [55, 54], start: 0, end: 0.3 }, { id: 'G3', to: [44, 58], start: 0, end: 0.3 },
+      { id: 'B1', path: [[49, 14], [46, 5]], start: 0.35, end: 0.9 }, { id: 'B2', path: [[61, 10], [58.5, 5.5], [54, 5]], start: 0.2, end: 0.8 },
+      { id: 'G1', path: [[24, 42], [20, 50], [20, 62], [26, 69], [40, 69], [46, 67]], start: 0, end: 1, ease: 'linear' },
+      { id: 'G2', path: [[73, 15], [80, 22], [80, 60], [74, 69], [60, 69], [54, 67]], start: 0, end: 1, ease: 'linear' },
+    ],
+  };
+  const W4 = { G1: 'B4', G2: 'B3', B1: 'G4', B2: 'G3' };
+
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'pick-a-goal',
@@ -181,7 +237,7 @@
     topics: ['Dribbling', 'Small-sided games'],
     squad: [4, 12],
     thumb: 'assets/thumbs/pick-a-goal.jpg',
-    summary: 'A quick 1 v 1 game with two small goals at each end. Dribble in, look up and pick the open goal. If the defender follows you, turn and go for the other one. If the defender wins it, they score at the other end.',
+    summary: 'A quick 1 v 1 game with two small goals at each end. Dribble in, look up and pick the open goal. If the defender follows you, turn and go for the other one. If the defender wins it, they score at the other end. Then try it 2 v 2.',
     keyPhrase: 'Look up, pick a goal',
     ages: { from: 7, to: 9 },
 
@@ -225,7 +281,7 @@
         'Take turns: greens start with the ball, then blues. Everyone attacks and everyone defends.',
         'Mix up who plays who, so everyone gets some close games.',
         'Too hard to score? Make the pitch wider, or let the defender start further back. Too easy? Make it narrower.',
-        'Next step: 2 v 2 with the same goals. Now you can turn, or pass to a friend.',
+        'Next step: 2 v 2 with the same goals. Now you can turn, keep going, or pass to a friend.',
       ],
     },
     questions: [
@@ -234,6 +290,7 @@
       'When did you look up?',
       'Defending: how do you guard two goals at once?',
       'When is a good time to win the ball?',
+      '2 v 2: is your friend free? When would you pass?',
     ],
 
     clips: [
@@ -270,6 +327,28 @@
           again(meet, W3, turn, rt2, 1.7), again(guard, W3, turn, rt2, 1.4), again(win, W3, turn, rt2, 1.2), again(pick, W3, turn, rt2, 1.9), again(score3, W3, turn, rt2, 1.5),
         ],
         summary: ['Get out *fast*, then *slow down*.', '*Guard* both goals.', 'Big touch? *Win it*.', 'Look up and *score*.'],
+      }),
+      Object.assign({}, common, {
+        id: 'two-v-two',
+        video: 'videos/pick-a-goal-3.mp4',
+        kicker: 'Clip 3 · Next step',
+        title: 'Now Try 2 v 2',
+        tagline: 'Same goals. Now you can pass too.',
+        intro: ['Same pitch, *same goals*.', 'Now you have a *friend*.', '*Turn*, *keep going* or *pass*?'],
+        keyPhrase: { big: 'PICK A GOAL', small: 'Turn, keep going or pass' },
+        timing: { intro: 3, read: 1.4, hold: 1.4, outro: 4 },
+        players: [
+          { id: 'G1', team: 'a', x: 44, y: 58 }, { id: 'G2', team: 'a', x: 62, y: 56, ball: true },   // G2's ball: shown once he fetches it
+          { id: 'G3', team: 'a', x: 46, y: 67 }, { id: 'G4', team: 'a', x: 54, y: 67 },
+          { id: 'B1', team: 'd', x: 45, y: 18 }, { id: 'B2', team: 'd', x: 56, y: 14 },
+          { id: 'B3', team: 'd', x: 46, y: 5 }, { id: 'B4', team: 'd', x: 54, y: 5, ball: true },
+        ],
+        steps: [
+          { title: '2 V 2', text: ['*Two* greens, *two* blues.', 'Greens score at the *top*.'], looseBalls: [[54, 8.7]] },
+          spread, both, passIt, score4, swap3,
+          again(spread, W4, turn, rt3, 1.7), again(both, W4, turn, rt3, 1.4), again(passIt, W4, turn, rt3, 1.5), again(score4, W4, turn, rt3, 1.5),
+        ],
+        summary: ['*Spread out*.', 'Friend free? *Pass*.', 'Not free? *Turn* or *keep going*.'],
       }),
     ],
   });
