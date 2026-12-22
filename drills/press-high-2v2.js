@@ -73,13 +73,13 @@
     id: 'press-high-2v2',
     draft: true,
     title: '2 v 2: Press High',
-    subtitle: 'Defend as a pair, win it above the press line',
+    subtitle: 'Defend as a pair, then 1 v 1',
     type: 'Game',
     category: 'defending',
-    topics: ['Pressing', 'Transition', 'Small-sided games'],
+    topics: ['Pressing', 'Tackling', 'Transition', 'Small-sided games'],
     squad: [9, 13],
     thumb: 'assets/thumbs/press-high-2v2.jpg',
-    summary: 'A 2 v 2 pressing game in a narrow zone. Reds sprint out as a pair: one presses, one covers, never square, and they switch roles when the ball moves. Win it above the press line and score for 2 points. Any other goal is 1.',
+    summary: 'A 2 v 2 pressing game in a narrow zone. Reds sprint out as a pair: one presses, one covers, never square, and they switch roles when the ball moves. Win it above the press line and score for 2 points. Any other goal is 1. Extension: 1 v 1, with a small goal and a dribble gate to defend.',
     keyPhrase: 'Press and cover',
     ages: { from: 10 },
 
@@ -102,8 +102,18 @@
         ],
         phrase: { big: 'WIN IT HIGH', small: 'Above the press line and score = 2' },
       },
+      {
+        title: 'Extension: 1 v 1',
+        lead: 'He can *shoot* or *dribble*. Work out the *bigger danger*.',
+        columns: [
+          { heading: 'Shot at the small goal', items: ['Can come from *anywhere*, any time', 'So *block it first*: get on the line to the goal', 'Close enough to block, *side on*, low'] },
+          { heading: 'Dribble through the gate', items: ['He has to *run it there*: you have more time', '*Slide across* with him, stay goal-side', '*Don\'t dive in*: wait for the heavy touch'] },
+        ],
+        phrase: { big: 'BLOCK THE SHOT FIRST', small: 'Then deal with the dribble' },
+      },
     ],
     keywords: [
+      { word: 'Dribble gate', meaning: 'Two cones. The attacker scores by dribbling the ball through them, not passing it.' },
       { word: 'Press line', meaning: 'The edge of the penalty box. Win the ball between this line and the big goal, then score, for 2 points.' },
       { word: 'Press', meaning: 'Close down the player on the ball quickly, to win it or stop them going forward.' },
       { word: 'Cover', meaning: 'Support your partner from behind and to the side, ready if they are beaten or the ball is passed.' },
@@ -113,8 +123,8 @@
     ],
     training: {
       area: 'A narrow zone, as wide as the 6-yard box (20 yards on a full-size pitch), from the goal line to about 15 yards past the penalty box. Smaller on a smaller pitch.',
-      players: 'A keeper plus 8 to 12 players: greens in pairs either side of the big goal, reds in pairs between the small goals.',
-      equipment: 'One big goal, two small goals, cones for the zone, bibs, plenty of balls.',
+      players: 'A keeper plus 8 to 12 players: greens in pairs either side of the big goal, reds in pairs between the small goals. The 1 v 1 needs two keepers.',
+      equipment: 'One big goal, two small goals, cones for the zone and gates, bibs, plenty of balls. Extension: two more goals for the keepers.',
       setup: [
         'Mark the zone with cones, using the width of the 6-yard box. The press line is the edge of the penalty box.',
         'Greens wait either side of the big goal with the balls. Reds wait between the two small goals.',
@@ -123,6 +133,8 @@
         'Reds win it above the press line and score in the big goal: 2 points. Any other goal, for either side: 1 point.',
         'Ball dead? Next pairs go straight away. Keep the intensity high.',
         'Every 5 minutes everyone swaps: attackers become defenders and defenders become attackers.',
+        'Extension, 1 v 1: two games side by side, one each side of the main goal, which isn\'t used. Each has a goal and keeper at the top, and a small goal with an angled dribble gate next to it at the bottom.',
+        'The keeper plays to the attacker. He scores in the small goal, or by dribbling through the gate. If the defender wins it, he scores past the keeper.',
       ],
     },
     questions: [
@@ -131,6 +143,7 @@
       'The ball moved: did you switch roles?',
       'Where should the covering player stand? Why?',
       'Were you one up, one back, or caught square?',
+      '1 v 1: which was the bigger danger, the shot or the dribble? Why?',
       'You won it high: how quickly did you score?',
     ],
 
@@ -376,6 +389,123 @@
         ],
         summary: ['Never *level*, never *flat*.', 'One pass between you beats you *both*.', 'Ball moves? One goes, *one drops in behind*.', 'Beaten? *Sprint back*, then one up, one back.', '*5 minutes*, then *everyone swaps*.'],
       }),
+
+      // ---------------- 3: extension, 1 v 1 with two threats ----------------
+      // Owner's second drawing: main goal not used. A 1 v 1 each side of it: goal + keeper at the top, small goal at the bottom,
+      // and an angled dribble gate (two cones) next to the small goal. Keeper plays to the attacker, who can shoot in the small goal
+      // or dribble through the gate. Defender: block the shot first (danger from anywhere), then deal with the dribble.
+      (() => {
+        const m = ([x, y]) => [100 - x, y];
+        const Q = { a: [[25.5, 1.2], [30, 1.2], [34.5, 1.2], [8, 1.2]], d: [[34, 62.5], [31, 67], [37, 67], [34, 71.5]] };
+        const P = [{ id: 'gL', team: 'k', label: 'GK', x: 17, y: 8.5 }, { id: 'gR', team: 'k', label: 'GK', x: 83, y: 8.5, dim: true }];
+        Q.a.forEach((q, i) => { P.push({ id: 'a' + (i + 1), team: 'a', x: q[0], y: q[1] }); P.push({ id: 'b' + (i + 1), team: 'a', x: m(q)[0], y: q[1], dim: true }); });
+        Q.d.forEach((q, i) => { P.push({ id: 'd' + (i + 1), team: 'd', x: q[0], y: q[1] }); P.push({ id: 'e' + (i + 1), team: 'd', x: m(q)[0], y: q[1], dim: true }); });
+        const side = f => [
+          { a: f([3, 5]), b: f([3, 63]), dash: true }, { a: f([3, 63]), b: f([22, 63]) }, { a: f([33, 5]), b: f([33, 52]), dash: true },
+          { a: f([22, 63]), b: f([33, 52]), dash: true, label: 'DRIBBLE' },
+        ];
+        const lit = {}; P.forEach(p => { if (p.dim) lit[p.id] = false; });
+        const GOAL = [12, 63], GATE = [27.5, 57.5];
+        const T = ['Both sides go *at the same time*.', 'Left: shot *blocked*, defender breaks and scores.', 'Right: beaten, and he\'s *through the gate*.'];
+        return Object.assign({}, common, {
+          id: 'two-threats',
+          video: 'videos/press-high-2v2-3.mp4',
+          kicker: 'Clip 3 · Extension: 1 v 1',
+          title: '1 v 1: Two Threats',
+          tagline: 'He can shoot or dribble. Which is the bigger danger?',
+          intro: ['On your own now: *1 v 1*.', 'Attacker can *shoot* in the small goal...', '...or *dribble* through the gate.'],
+          keyPhrase: { big: 'BLOCK THE SHOT FIRST', small: 'Then deal with the dribble' },
+          legendTeams: [{ label: 'Attackers', color: G }, { label: 'Defenders', color: R }],
+          miniGoals: [{ at: [17, 2.9], angle: 0, scale: 1.2 }, { at: [83, 2.9], angle: 0, scale: 1.2 }, { at: [12, 64.8], angle: 180 }, { at: [88, 64.8], angle: 180 }],
+          marks: common.marks.concat([{ x: 43, y: 0.2, w: 14, h: 4.8 }]),
+          areas: [],
+          edges: side(p => p).concat(side(m)),
+          players: P,
+          ball: { owner: 'gL' }, ball2: { owner: 'gR' },
+          steps: [
+            { title: 'THE SET-UP', text: ['A *1 v 1* each side. The main goal isn\'t used.', 'Attacker scores in the *small goal*, or dribbles through the *gate*.', 'Defender wins it: score past the *keeper*.'], dim: lit },
+            {
+              title: 'KEEPER PLAYS IT OUT',
+              text: ['We\'ll watch the *left side*.', 'Defender goes *as the ball travels*.', '*Curve* your run: get between ball and small goal.'],
+              tagPlace: 'auto', tags: { d1: 'CLOSE DOWN' }, timing: { move: 3 }, dim: Object.keys(lit).reduce((o, k) => (o[k] = true, o), {}),
+              moves: [
+                { id: 'a1', path: [[24, 10], [18, 25]], start: 0, end: 0.75 },
+                { id: 'd1', path: [[25, 50], [17.5, 36]], start: 0.15, end: 1, ease: 'out' },
+              ],
+              passes: [{ to: 'a1', start: 0.25, end: 0.75 }],
+            },
+            {
+              title: 'TWO THREATS',
+              text: ['*Shot*: he can score from here, right now.', '*Dribble*: he has to run it all the way to the gate.', 'So the *shot* is the bigger danger.'],
+              face: { a1: [16, 60] }, timing: { read: 3.4, hold: 2 },
+              lines: [{ a: [17.6, 28], b: GOAL, label: 'SHOT', color: R, labelAt: [13.2, 54] }, { a: [18.6, 28], b: GATE, label: 'DRIBBLE', labelAt: [24.6, 47] }],
+            },
+            {
+              title: 'BLOCK THE SHOT FIRST',
+              text: ['*Slow down*, small steps, get low.', 'Close enough to *block*, on the line to the goal.', '*Side on*: show him the long way, to the gate.'],
+              tags: { d1: 'BLOCK' }, timing: { move: 2.4 },
+              moves: [{ id: 'd1', to: [16.8, 31.5], start: 0, end: 0.85, ease: 'out' }],
+              lines: [{ a: [16.2, 35], b: GOAL, label: 'NO SHOT', color: '#6b7280', labelAt: [13.4, 53] }],
+            },
+            {
+              title: 'NOW HE DRIBBLES',
+              text: ['He heads for the *gate*. *Slide across* with him.', 'Stay between him and *both* targets.', 'Still close enough to *block* if he shapes to shoot.'],
+              tags: { d1: 'SIDE ON' }, timing: { move: 3 }, face: { a1: [24, 60] },
+              moves: [
+                { id: 'a1', path: [[22, 31], [24, 40]], start: 0, end: 0.95 },
+                { id: 'd1', path: [[19.5, 37], [22.8, 45.5]], start: 0.03, end: 0.95 },
+              ],
+            },
+            {
+              title: 'BE PATIENT: WIN IT',
+              text: ['*Don\'t dive in*. Make him take another touch.', 'Heavy touch? *Front foot*, win it.'],
+              tags: { d1: 'WON IT!' }, timing: { move: 2 },
+              moves: [{ id: 'a1', to: [26.5, 42], start: 0, end: 0.45, arrow: false }, { id: 'd1', to: [22.5, 42], start: 0.2, end: 0.6, ease: 'out' }],
+              ball: { pass: 'd1', start: 0.2, end: 0.55, arrow: false },
+            },
+            {
+              title: 'BREAK AND SCORE',
+              text: ['Won it? *Go*, straight at the other goal.'],
+              tags: { d1: 'GO!' }, timing: { move: 2.4 },
+              moves: [{ id: 'd1', path: [[21, 32], [19, 21]], start: 0, end: 0.95 }, { id: 'a1', to: [25, 28], start: 0.2, end: 1, arrow: false }, { id: 'gL', to: [17.5, 9.5], start: 0.2, end: 0.9, arrow: false }],
+            },
+            {
+              title: 'SHOOT',
+              text: ['On target, past the *keeper*.', 'Next pair goes *straight away*.'],
+              tags: { d1: 'SHOOT' }, shot: [13.5, 3], timing: { move: 1.7 },
+              ball: { to: [13.5, 3], start: 0.05, end: 0.45 },
+              moves: [{ id: 'gL', to: [16, 7.8], start: 0.05, end: 0.45, arrow: false }],
+            },
+            rt(T, { dim: lit, timing: { stepIn: 0.4, move: 2.4 }, moves: [
+              { id: 'a1', path: [[35.5, 18], [36, 8]] }, { id: 'd1', path: [[30, 24], [37, 34]] },
+              { id: 'a2', to: [25.5, 1.2], start: 0.2, end: 0.8 }, { id: 'a3', to: [30, 1.2], start: 0.3, end: 0.9 },
+              { id: 'd2', to: [34, 62.5], start: 0.2, end: 0.8 }, { id: 'd3', to: [31, 67], start: 0.3, end: 0.9 }, { id: 'd4', to: [37, 67], start: 0.4, end: 1 },
+              { id: 'gL', to: [17, 8.5], start: 0, end: 0.7 },
+            ] }),
+            rt(T, { ball: { give: 'gL' }, collect: [], timing: { move: 2.7 }, face: { a2: [14, 60], b1: [80, 60] },
+              passes: [{ to: 'a2', start: 0.2, end: 0.65 }], passes2: [{ to: 'b1', start: 0.2, end: 0.65 }], moves: [
+                { id: 'a1', to: [34.5, 1.2], end: 0.5 }, { id: 'd1', path: [[40, 50], [41, 68], [34, 71.5]], ease: 'linear' },
+                { id: 'a2', path: [[23, 10], [17, 24]], start: 0, end: 0.68 }, { id: 'd2', path: [[25, 50], [16, 36]], start: 0.12, end: 1, ease: 'out' },
+                { id: 'b1', path: [[76, 10], [82, 24]], start: 0, end: 0.68 }, { id: 'e1', path: [[75, 50], [82.5, 35]], start: 0.12, end: 1, ease: 'out' },
+              ] }),
+            rt(T, { timing: { move: 1.3 }, face: { b1: [80, 60] }, moves: [
+              { id: 'a2', to: [14.5, 27] }, { id: 'd2', to: [14.2, 32.5], start: 0, end: 0.9 },
+              { id: 'b1', to: [86, 31.5] }, { id: 'e1', to: [86, 38], start: 0.1, end: 1 },
+            ] }),
+            rt(T, { timing: { move: 1.1 }, ball: { pass: 'd2', start: 0.15, end: 0.5 }, face: { b1: [74, 56] }, moves: [
+              { id: 'd2', to: [14.4, 31.5], start: 0, end: 0.4 }, { id: 'b1', to: [80, 38.5] }, { id: 'e1', to: [84.5, 42.5], start: 0.25, end: 1 },
+            ] }),
+            rt(T, { timing: { move: 1.6 }, moves: [
+              { id: 'd2', path: [[18.5, 27], [18, 20]] }, { id: 'a2', to: [13.5, 22.5], start: 0.3, end: 1 },
+              { id: 'b1', path: [[76, 47], [74, 53]] }, { id: 'e1', to: [79, 51.5] }, { id: 'gL', to: [17.5, 9.5] },
+            ] }),
+            rt(T, { timing: { move: 1.3, hold: 2 }, ball: { to: [20.8, 3], start: 0, end: 0.4 }, moves: [
+              { id: 'gL', to: [18, 7.8], start: 0, end: 0.4 }, { id: 'b1', to: [71.3, 61], start: 0, end: 0.7 }, { id: 'e1', to: [76.5, 55], start: 0, end: 0.7 },
+            ] }),
+          ],
+          summary: ['Two threats: *shot* or *dribble*.', '*Block the shot first*: it can come from anywhere.', 'Side on, *slide across*, cover the gate too.', '*Don\'t dive in*. Win it, go and score.'],
+        });
+      })(),
     ],
   });
 })();
