@@ -228,6 +228,15 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   Owner's corrections: simple technique clips (e.g. three catches) don't need a real-time run-through and must SHOW the
   technique (close-up card); keeper can't hold a shot = strong arms and strong hands, push it away from goal, never back
   into the striker following up.
+  2 v 2: Press High (defending, Game, U10+, owner's own plan; id `press-high-2v2`): narrow zone the width of the 6-yard box, from the goal line to about
+  15 yds past the penalty box; press line = edge of the penalty box. Greens queue either side of the big goal, one passes to the keeper to start (reds sprint
+  out on that pass), two greens in v two reds from between the two small goals; keeper can make it 3 v 2. Win it above the press line and score = 2 points,
+  any other goal = 1; everyone swaps every 5 minutes. 3 clips: Win It High (press, cover, switch roles), Don't Get Caught Square, 1 v 1: Two Targets to
+  Defend (extension: a 1 v 1 each side of the unused main goal, goal + keeper at the top, small goal and an angled dribble gate at the bottom, 1 point each;
+  defender wins it = score past the keeper). Owner's corrections: a defending pair must never be flat / square (level, in a line): the real danger is the
+  ball played between them, so always one up, one back, even when recovering; 1 v 1 with two targets: get closer to block the goal but don't over-commit, be
+  ready to recover against the dribble (either way is fine, don't say "show him one way"); quick game, rotate fast, each side restarts on its own, never
+  waits for the other. Engine: `looseBalls` on a step leaves spare balls on the ground (teams swapping ends).
 - Heading (FA, England): no deliberate heading in matches U7–U11 (U11 from 2026–27), heading in matches from U12; no heading in training
   U11 and under; U12–U13 very limited (one session a week, up to 5 headers a go, unopposed, light ball); U14–U16 one session a week, up to
   10 headers each. Sessions with heading clearances are U14+.
