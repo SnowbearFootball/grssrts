@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Dribble, Shoot, Defend (Attacking · dribbling, shooting and 1 v 1)
- * From the owner's own hand-drawn plan (U8+). draft: true keeps it off the site until approved (index.html?drafts#dribble-shoot-defend).
+ * SESSION: Dribble, Shoot, Defend (Attacking · dribbling, shooting and 1 v 1)
+ * From the owner's own hand-drawn plan (U8+).
  *
  * Two queues, a ball each, one goal with a keeper. Number 1 weaves up through 5 cones (the first two are red) and shoots.
  * Number 2 sets off when number 1 is through the red cones (or at the same time: depends on speed / ability), weaves DOWN
@@ -12,10 +12,10 @@
   const G = '#2fbf7f', B = '#3b82f6', RED = '#e5484d', INK = '#26352b';
 
   // ---- cones: line 1 goes up towards the goal, line 2 comes down away from it
-  const L1 = [[26.5, 53], [29.5, 46], [32.5, 39], [35.5, 32], [38.5, 25]];
+  const L1 = [[18.5, 53], [21.5, 46], [24.5, 39], [27.5, 32], [30.5, 25]];
   const L2 = [[77, 28], [73.2, 34.2], [69.4, 40.4], [65.6, 46.6], [61.8, 52.8], [58, 59]];
   // ---- queues (front first)
-  const Q1 = [[22.5, 60], [18.5, 65.5], [13, 69.5], [6.5, 70.5], [4, 64]];
+  const Q1 = [[14.5, 60], [19, 65], [23, 70], [16.5, 71.5], [10, 70]];
   const Q2 = [[82, 21.5], [87, 17], [92, 12.5], [95.5, 7], [89.5, 5]];
   const GK = [50, 4.5];
 
@@ -29,7 +29,7 @@
   }
   const W1 = weave(L1, 1);                                                // right of the first red cone, then left...
   const W2 = weave(L2, 1);                                                // goal side of the first cone, round the last one
-  const SHOT1 = [44.5, 18.5];                                             // number 1 shoots from here
+  const SHOT1 = [39.5, 18];                                             // number 1 shoots from here
   const p1Red = W1.slice(0, 16);                                          // through the two red cones
   const p1Rest = W1.slice(16);
   const p2First = W2.slice(0, 26), p2Next = W2.slice(26, 46);
@@ -77,7 +77,7 @@
       moves: [
         { id: 'a1', to: SHOT1, end: 0.45, ease: 'linear' },
         { id: 'b1', path: p2Next, ease: 'linear' },
-        { id: 'gk', to: [46.5, 5], start: 0, end: 0.45, arrow: false },
+        { id: 'gk', to: [45, 5], start: 0, end: 0.45, arrow: false },
       ],
       ball: { to: [54.5, -2], start: 0.47, end: 0.72 },
     },
@@ -103,16 +103,16 @@
       title: 'MOVE THE DEFENDER', text: ['Attacker: go *one way*...', '...to *move the defender*...', '...*away from the space* you want to attack.'],
       tagPlace: 'team', tags: { b1: 'SHIFT IT', a1: 'FOLLOWS' }, timing: { move: 1.8 }, zones: [{ at: [60, 27], r: 6.5, label: 'Space' }],
       moves: [
-        { id: 'b1', to: [42.5, 36] },
-        { id: 'a1', to: [44, 26], start: 0.08 },
+        { id: 'b1', to: [40, 36] },
+        { id: 'a1', to: [42, 26], start: 0.08 },
       ],
     },
     {
       title: 'ATTACK THE SPACE', text: ['*Change direction*, quick feet...', '...into the *space* you have made.'],
       tagPlace: 'team', tags: { b1: 'GO!' }, timing: { move: 1.9 }, zones: [{ at: [60, 27], r: 6.5, label: 'Space' }],
       moves: [
-        { id: 'b1', path: [[46, 35.2], [54, 30.5], [59, 25.5], [59, 19]], ease: 'linear' },
-        { id: 'a1', path: [[45, 25], [52, 22.5]], start: 0.3, arrow: false },
+        { id: 'b1', path: [[44, 35.2], [54, 30.5], [59, 25.5], [59, 19]], ease: 'linear' },
+        { id: 'a1', path: [[43.5, 25], [52, 22.5]], start: 0.3, arrow: false },
         { id: 'gk', to: [55.5, 5.5], start: 0.35, arrow: false },
       ],
     },
@@ -137,7 +137,7 @@
       label: { a1: '', b1: '', a2: '1', b2: '2' },
       moves: [
         { id: 'a1', path: [[66, 5]].concat(arrive(Q2, 4)), end: 0.8, ease: 'linear' },
-        { id: 'b1', path: [[24, 12], [11, 28], [6, 48]].concat(arrive(Q1, 4)), ease: 'linear' },
+        { id: 'b1', path: [[20, 12], [9, 28], [4.5, 48], [4, 62]].concat(arrive(Q1, 4)), ease: 'linear' },
       ].concat([1, 2, 3, 4].flatMap(i => [
         { id: 'a' + (i + 1), path: arrive(Q1, i - 1, W1[0]), start: 0.1, end: 0.55, arrow: false },
         { id: 'b' + (i + 1), path: arrive(Q2, i - 1, W2[0]), start: 0.1, end: 0.55, arrow: false },
@@ -172,7 +172,7 @@
   const real = [
     rt(t1, { moves: [lin('a2', p1Red)] }),
     rt(t2 + tShot, {
-      moves: [lin('a2', run2, { end: t2 / (t2 + tShot) }), lin('b2', cut(0, d2)), { id: 'gk', to: [46.5, 5], start: 0.45, end: t2 / (t2 + tShot), arrow: false }],
+      moves: [lin('a2', run2, { end: t2 / (t2 + tShot) }), lin('b2', cut(0, d2)), { id: 'gk', to: [45, 5], start: 0.45, end: t2 / (t2 + tShot), arrow: false }],
       ball: { to: [54.5, -2], start: t2 / (t2 + tShot), end: 1 },
     }),
     rt(t3, {
@@ -194,7 +194,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'dribble-shoot-defend',
-    draft: true,
     title: 'Dribble, Shoot, Defend',
     subtitle: 'Weave, finish, then turn and defend 1 v 1',
     type: 'Technical',
@@ -263,7 +262,7 @@
         plain: true, ballAhead: true, playerScale: 0.88,
         goals: [[50, 'top']], goalScale: 1.8,
         cones: L1.map((at, i) => ({ at, color: i < 2 ? RED : INK })).concat(L2.map(at => ({ at, color: INK }))),
-        dims: [{ a: [33.5, 0.5], b: [33.5, 25], label: '10 yds' }],
+        dims: [{ a: [25.5, 0.5], b: [25.5, 25], label: '10 yds' }],
         facing: { a: -1, d: 1, k: 1 }, tagPlace: 'auto',
         legendTeams: [{ label: 'Queue 1', color: G }, { label: 'Queue 2', color: B }],
         keyPhrase: { big: 'SHOOT, THEN DEFEND', small: 'Turn straight away and get between the ball and the goal' },

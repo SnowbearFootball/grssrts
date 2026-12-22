@@ -164,6 +164,12 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   Out the way: away from goal on your own side, back to your own cone. Then pair 2 (cones 2 & 4): longer pass down the line, winger ideally touches
   down the line and crosses (shoots only if the pass is under-hit or the touch goes inside; partner then follows in); the partner never gets ahead of
   the ball, times it and moves onto the cross. Then reset: next four step up; rotate roles and cones (text only). Engine: `cones: [{ at, label }]` numbers a cone.
+  Dribble, Shoot, Defend (attacking, Technical, U8+, owner's own plan; id `dribble-shoot-defend`; ONE clip): two queues, a ball each, goal + keeper.
+  Number 1 weaves up 5 cones (first two red), an extra touch, shoots, then turns to defend. Number 2 sets off when 1 is through the red cones (or
+  together: speed / ability), weaves down 6 cones, round the last one, 1 v 1. Goal or defender wins it = job done; fetch your ball, join the OTHER
+  queue. U8s: last cone about 10 yds from goal; cone gaps wider for younger / less able, tighter for older / better. Owner: keep number 1's cones out
+  to the left so they aren't in front of goal in the 1 v 1. Engine: `ballAhead: true` on a clip keeps the ball in front of a dribbler whichever way
+  they run; `collect`, `label` and `tagPlace` on a step (see the cheat sheet).
   Up, Back, Through: Variation (attacking, Technical, U11+, owner's own plan; id `up-back-through-goal`; ONE clip: owner said two clips of the same
   pattern on each side showed the same thing): whole pitch laid sideways, keeper added; cones A (by own goal, queue there, a ball each), B (edge of
   the box), C and D on each wing near halfway, shooting zone round the far box. Up: A firm into B (checks off then shows); back: soft set into A's path;
