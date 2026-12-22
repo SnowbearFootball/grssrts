@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): 2 v 2: Press High (Defending · pressing in pairs)
- * From the owner's own plan "Game Like: 2 v 2" (U10+). draft: true keeps it off the site until approved (index.html?drafts#press-high-2v2).
+ * SESSION: 2 v 2: Press High (Defending · pressing in pairs)
+ * From the owner's own plan "Game Like: 2 v 2" (U10+), plus his second drawing for the 1 v 1 extension.
  *
  * Narrow zone: the width of the 6-yard box, from the goal line out past the penalty box. Big goal + keeper at the top, two small
  * goals at the bottom. Press line = the edge of the penalty box. Greens (attackers) queue either side of the big goal with the
@@ -71,7 +71,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'press-high-2v2',
-    draft: true,
     title: '2 v 2: Press High',
     subtitle: 'Defend as a pair, then 1 v 1',
     type: 'Game',
