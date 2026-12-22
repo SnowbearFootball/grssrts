@@ -138,6 +138,11 @@
         state.ball2 = { owner: def.ball2.give };
         if (!state.used.includes(def.ball2.give)) state.used.push(def.ball2.give);
       }
+      // def.collect: [ids]: these players have fetched their ball: it is back at their feet, and the goal is cleared
+      if (def.collect) {
+        state.spent = [];
+        state.used = state.used.filter(id => !def.collect.includes(id));
+      }
       // def.noArrows: play the step straight through with no arrows (e.g. a real-time run-through at the end)
       const hasArrows = !def.noArrows && (moves.some(m => m.arrow !== false) || (def.ball && def.ball.arrow !== false) || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length));
       const hasMotion = moves.length > 0 || !!def.ball || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length);
@@ -175,6 +180,12 @@
         else if (def.ball.to) endState.ball = { owner: null, at: def.ball.to.slice() };
       }
       const step = { def, index, start: t, total, phases, startState, endState };
+      // clip.ballAhead: remember which way each player ends up facing, so the next step starts from there
+      if (clip.ballAhead) moves.forEach(m => {
+        endState.face = endState.face || {};
+        endState.face[m.id] = headingAt(step, m.id, 1) || (startState.face || {})[m.id];
+        if (!endState.face[m.id]) delete endState.face[m.id];
+      });
       t += total;
       state = endState;
       return step;
@@ -193,7 +204,31 @@
     return alongPath([from].concat(m.path || [m.to]), k);
   }
 
-  function ballOffset(cp, id, step) {
+  // clip.ballAhead: a dribbler's ball stays in front of them, in the direction they are running (weaves, turns).
+  // Returns the running direction [dx, dy], turning smoothly from the way they faced at the start of the step.
+  function headingAt(step, id, u) {
+    const m = (step.def.moves || []).find(mm => mm.id === id);
+    if (!m) return null;
+    const pts = [step.startState.pos[id]].concat(m.path || [m.to]);
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) total += dist(pts[i - 1], pts[i]);
+    if (total < 0.5) return null;
+    const s = m.start != null ? m.start : 0, e = m.end != null ? m.end : 1;
+    const d = EASE[m.ease || 'inOut'](clamp((u - s) / (e - s))) * total;
+    const a = alongPath(pts, Math.max(0, d - 1.2) / total), b = alongPath(pts, Math.min(total, d + 1.2) / total);
+    let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const f = step.startState.face && step.startState.face[id], turn = Math.min(4, total);
+    if (f && d < turn) {
+      const a0 = Math.atan2(f[1], f[0]);
+      const diff = Math.atan2(Math.sin(ang - a0), Math.cos(ang - a0));
+      ang = a0 + diff * (d / turn);
+    }
+    return [Math.cos(ang), Math.sin(ang)];
+  }
+
+  function ballOffset(cp, id, step, u) {
+    const hd = cp.clip.ballAhead && step && headingAt(step, id, u);
+    if (hd) return [hd[0] * (R_U + 1.3), hd[1] * (R_U + 1.3)];
     const fc = step && step.startState.face && step.startState.face[id];
     if (fc) return [fc[0] * (R_U + 1.3), fc[1] * (R_U + 1.3)];
     // attackers face down the pitch, defenders face up it (a clip can override with facing: { a: -1 })
@@ -205,7 +240,7 @@
 
   function attached(cp, step, id, u) {
     const p = playerPos(step, id, u);
-    const o = ballOffset(cp, id, step);
+    const o = ballOffset(cp, id, step, u);
     return [p[0] + o[0], p[1] + o[1]];
   }
 
@@ -2195,7 +2230,9 @@
       const k = m ? clamp((u - (m.start != null ? m.start : 0)) / ((m.end != null ? m.end : 1) - (m.start != null ? m.start : 0))) : u;
       return mixHex(teamColor(cp, team), teamColor(cp, next), k);
     };
-    clip.players.forEach(p => drawPlayer(ctx, playerPos(step, p.id, u), p.team, dimOf(p) ? 0.4 : 1, p.label, colorOf(p)));
+    // a step can change a player's label from then on with label: { id: '1' } (e.g. the next in the queue becomes number 1)
+    const labelOf = p => cp.steps.reduce((l, st) => (st.index <= step.index && st.def.label && p.id in st.def.label ? st.def.label[p.id] : l), p.label);
+    clip.players.forEach(p => drawPlayer(ctx, playerPos(step, p.id, u), p.team, dimOf(p) ? 0.4 : 1, labelOf(p), colorOf(p)));
     // ball
     if (clip.ball) {
       const bp = ballPos(cp, step, u), lift = ballLift(cp, step, u);
@@ -2214,7 +2251,7 @@
     Object.keys(tags).forEach(id => {
       const p = playerPos(step, id, u);
       const kept = prevTags[id] === tags[id];   // with tagFlash, an unchanged label stays put instead of fading in again
-      drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, clip.tagPlace === 'auto' ? p[1] < 10 : cp.team[id] === 'd');
+      drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, (def.tagPlace || clip.tagPlace) === 'auto' ? p[1] < 10 : cp.team[id] === 'd');
     });
 
     if (showStepFx && def.hands) drawHandsCard(ctx, def.hands, fxAlpha);

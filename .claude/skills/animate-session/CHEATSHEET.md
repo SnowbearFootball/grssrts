@@ -26,6 +26,7 @@ Read this instead of `js/drill-engine.js`. Start from `starter.js` (same folder)
 | `arc: { cx, cy, rx, ry }` | GK positioning arc. |
 | `teamColors`, `facing` | `{ g:'#2fbf7f' }`; `facing: { g:-1 }` (-1 up the screen, 1 down, or 'left'/'right'). |
 | `legend: { a:'Attackers' }` or `legendTeams: [{label,color}]` | Top-bar key. |
+| `ballAhead: true` | Dribblers keep the ball in front of them, whichever way they run (weaves, turns). |
 | `kicker`, `title`, `tagline`, `intro: [3 lines]`, `summary: [3 lines]` | Title card and end card. Keep `title` short. Wrap words in `*stars*` to highlight. |
 | `keyPhrase: { big, small }` | Box in the side panel. |
 
@@ -43,6 +44,9 @@ Read this instead of `js/drill-engine.js`. Start from `starter.js` (same folder)
 | `dim: { id: true/false }` | Fade players in/out (waves, rotations). |
 | `lanes: [{ from, to, blocked? }]` | Passing lane line (✕ if blocked). |
 | `zones: [{ at:[x,y], r }]` | Circle highlight. |
+| `collect: ['a1']` | These players have fetched their ball: it's back at their feet and the goal is cleared. |
+| `label: { a2: '1' }` | Change a player's label from then on (next in the queue). |
+| `tagPlace: 'team'` / `'auto'` | Label below blue players / above everyone, for this step only. |
 | `noArrows: true` | Real-time run-through step (no arrows or labels). Every clip ends with these, timing `{ stepIn: 0.01, arrows: 0, read: 0, hold: 0, move: ~1.6 }`; they count as one step dot. |
 
 ## Common tags (already exist)
