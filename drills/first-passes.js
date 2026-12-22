@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): First Passes (Attacking · passing, U7–U9)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts#first-passes).
+ * SESSION: First Passes (Attacking · passing, U7–U9)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * A 20 yd square with small gates (two cones). 1: Through the Gate (pairs, one ball: pass through a gate, then move to a new one;
  * keep the ball and wait for a free gate, never force it). 2: Gates Game (3 v 3, four gates: pass through any gate to a friend =
@@ -44,7 +44,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'first-passes',
-    draft: true,
     title: 'First Passes',
     subtitle: 'Pass through the gate, then move',
     type: 'Technical',
