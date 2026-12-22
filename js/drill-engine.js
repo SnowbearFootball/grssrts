@@ -690,6 +690,7 @@
     'GUARD THE GOAL': { bg: '#16351f', fg: '#fff' },
     DRIBBLE: { get bg() { return C.accent; }, fg: '#fff' },
     'GET BACK': { get bg() { return C.accent; }, fg: '#fff' },
+    SHUT: { bg: '#6b7280', fg: '#fff' },
     POUNCE: { get bg() { return C.accent; }, fg: '#fff' },
     HELP: { bg: '#3b9ae1', fg: '#fff' },
     'KEEPER!': { bg: '#2b2b2b', fg: '#fff' },
