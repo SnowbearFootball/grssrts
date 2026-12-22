@@ -3,7 +3,8 @@
  * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved (index.html?drafts#first-passes).
  *
  * A 20 yd square with small gates (two cones). 1: Through the Gate (pairs, one ball: pass through a gate, then move to a new one;
- * gate busy = find another). 2: Gates Game (3 v 3, four gates: pass through any gate to a friend = 1 point; gate shut = look again).
+ * keep the ball and wait for a free gate, never force it). 2: Gates Game (3 v 3, four gates: pass through any gate to a friend =
+ * 1 point, not the same gate twice in a row; owner's rule: defenders can't stand in a gate, they get between the ball and the gate).
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom). 3 units = 1 yard.
  */
 (function () {
@@ -69,7 +70,7 @@
         title: 'Which gate?',
         lead: '*Look up*. Find a gate that\'s *open*.',
         columns: [
-          { heading: 'With the ball', items: ['Gate open? *Pass!*', 'Gate shut? *Turn away*', 'Look for *another one*'] },
+          { heading: 'With the ball', items: ['Gate open? *Pass!*', 'Not open? *Keep the ball*', '*Don\'t force it*. Look again'] },
           { heading: 'Without the ball', items: ['Get to the *other side* of a gate', 'Can your friend *see you*?', '*Keep moving*'] },
         ],
         phrase: { big: 'OTHER SIDE OF THE GATE', small: 'Give your friend someone to pass to' },
@@ -79,7 +80,7 @@
       { word: 'Gate', meaning: 'Two cones with a gap in the middle. You pass the ball through the gap.' },
       { word: 'Inside of your foot', meaning: 'The flat side of your foot, by the arch. It gives you the straightest pass.' },
       { word: 'First touch', meaning: 'The touch you use to control the ball when it gets to you.' },
-      { word: 'Shut', meaning: 'Somebody is standing in the gate, so the ball can\'t get through.' },
+      { word: 'Don\'t force it', meaning: 'If no gate is open, keep the ball and wait. Don\'t pass just to get rid of it.' },
       { word: 'Pass, then move', meaning: 'As soon as the ball leaves your foot, go somewhere new.' },
     ],
     training: {
@@ -89,11 +90,12 @@
       setup: [
         'Put out six gates, each 2 to 3 yards wide. You need more gates than pairs.',
         'Through the Gate: pass through a gate to your friend. Then both move and find a new gate.',
-        'Two pairs at the same gate? One pair finds another.',
+        'No free gate yet? Keep the ball close, head up, and wait for one. Don\'t rush it.',
         'How many gates can you do in one minute? Have a rest, then try to beat it.',
         'Gates Game: take away the two side gates. Play 3 v 3 with one ball.',
         'Pass through any gate to a friend = 1 point. Both teams can use every gate. Play carries on after a point.',
         'You can\'t score in the same gate twice in a row.',
+        'Defenders can\'t stand in a gate. They stop passes by getting between the ball and the gate.',
         'Ball goes out? The other team passes or dribbles it back in.',
         'Easier: wider gates, or an extra player who helps the team with the ball. Harder: narrower gates, or use your other foot.',
       ],
@@ -103,6 +105,7 @@
       'What do you do as soon as you have passed?',
       'Where should your first touch go?',
       'How did you know which gate was open?',
+      'No gate open? What can you do with the ball?',
       'Your friend has the ball. Where can you stand to help?',
     ],
 
@@ -113,9 +116,9 @@
         video: 'videos/first-passes-1.mp4',
         kicker: 'Clip 1 · In pairs',
         title: 'Through the Gate',
-        tagline: 'Pass through a gate, then find a new one.',
-        intro: ['*Two friends*, one ball.', '*Pass* through a gate.', 'Then *move* and find a *new gate*.'],
-        keyPhrase: { big: 'PASS, THEN MOVE', small: 'Find a new gate' },
+        tagline: 'Pass, move, and find a free gate.',
+        intro: ['*Two friends*, one ball.', '*Pass* through a gate.', 'Then *move* and find a *free gate*.'],
+        keyPhrase: { big: 'PASS, THEN MOVE', small: 'Find a free gate' },
         edges: [gA, gB, gC, gD, gE, gF].map(g => g.edge),
         teamColors: { p: P },
         legendTeams: [{ label: 'Pair 1', color: G }, { label: 'Pair 2', color: B }, { label: 'Pair 3', color: P }],
@@ -138,23 +141,31 @@
             passes: [{ to: 'G2', start: 0.15, end: 0.75 }], passes2: [{ to: 'B2', start: 0.2, end: 0.8 }], passes3: [{ to: 'V2', start: 0.1, end: 0.7 }],
           },
           {
-            title: 'PASS, THEN MOVE',
-            text: ['Passed it? *Move!*', 'Your friend *dribbles* to a new gate.', 'You get to the *other side* of it.'],
-            tags: { G1: 'RUN', G2: 'DRIBBLE' }, tagPlace: 'below', timing: { move: 3.6 },
+            title: 'NO RUSH',
+            text: ['Passed it? *Move* with your friend.', 'Keep the ball *close*, head *up*.', 'Look for a *free gate*.'],
+            tags: { G2: 'HEAD UP' }, tagPlace: 'below', timing: { move: 3.4 },
             moves: [
-              drib('G2', [[52, 11.5], [62, 9]], gB.out, gB.in, { start: 0.05, end: 0.95 }),
-              run('G1', [[37, 17.7], gB.in], { start: 0, end: 0.9 }),
-              drib('B2', [[65, 47]], gD.in, gD.out, { start: 0.05, end: 0.9, arrow: false }),
-              run('B1', [[72, 37], [76.5, 49], gD.out], { start: 0, end: 0.9, arrow: false }),
-              drib('V2', [[24, 53]], gF.in, gF.out, { start: 0.05, end: 0.9, arrow: false }),
-              run('V1', [[38, 42], [35, 33], gF.out], { start: 0, end: 0.9, arrow: false }),
+              run('G2', [[47, 28], [53, 29]], { start: 0.05, end: 0.95 }),
+              run('G1', [[37, 17.7], [44, 17], [50, 17]], { start: 0, end: 0.95 }),
+              run('B2', [[64, 42], [60, 46]], { start: 0.05, end: 0.95, arrow: false }), run('B1', [[65, 31], [63, 36]], { start: 0, end: 0.9, arrow: false }),
+              run('V2', [[25.5, 53], [31, 46]], { start: 0.05, end: 0.95, arrow: false }), run('V1', [[42, 43]], { start: 0, end: 0.9, arrow: false }),
+            ],
+          },
+          {
+            title: 'FREE GATE? GO!',
+            text: ['There\'s one! *Nobody* is using it.', 'One on *each side* of the gate.', 'Now you\'re ready to *pass*.'],
+            tags: { G1: 'RUN', G2: 'DRIBBLE' }, tagPlace: 'below', zones: [{ at: [64, 17], r: 7 }], timing: { move: 2.8 },
+            moves: [
+              drib('G2', [], gB.in, gB.out, { start: 0.1, end: 0.9 }), run('G1', [[57, 10], [64, 8.8], gB.out], { start: 0, end: 0.95 }),
+              drib('B2', [], gD.in, gD.out, { start: 0.1, end: 0.8, arrow: false }), run('B1', [[66, 45], [73, 50], gD.out], { start: 0, end: 0.95, arrow: false }),
+              drib('V2', [], gF.in, gF.out, { start: 0.1, end: 0.8, arrow: false }), run('V1', [[37, 32], gF.out], { start: 0, end: 0.9, arrow: false }),
             ],
           },
           {
             title: 'LOOK, THEN PASS',
-            text: ['*Look up*. Is your friend *ready*?', '*Pass* through the new gate.', 'Friend: *on your toes*, soft touch.'],
-            tags: { G2: 'HEAD UP' }, timing: { move: 2 },
-            face: { G1: gB.out, B1: gD.in, V1: gF.in },
+            text: ['Is your friend *ready*?', '*Pass* through the gate.', 'Friend: *on your toes*, soft touch.'],
+            tags: { G2: 'HEAD UP' }, tagPlace: 'below', timing: { move: 2 },
+            face: { G1: gB.in, B1: gD.in, V1: gF.in },
             passes: [{ to: 'G1', start: 0.15, end: 0.75 }], passes2: [{ to: 'B1', start: 0.1, end: 0.7 }], passes3: [{ to: 'V1', start: 0.2, end: 0.8 }],
           },
           {
@@ -162,8 +173,8 @@
             text: ['Green wants *this gate*...', '...but purple got there *first*.', '*Head up*, so you don\'t bump!'],
             tags: { G1: 'HEAD UP' }, tagPlace: 'below', zones: [{ at: [36, 17], r: 7 }], timing: { move: 3 },
             moves: [
-              run('G1', [[54, 27], [51, 26]], { start: 0.05, end: 0.85 }),
-              run('G2', [[71.5, 22], [62, 30]], { start: 0, end: 0.9, arrow: false }),
+              run('G1', [[64, 17], [57, 23], [51, 26]], { start: 0.1, end: 0.95 }),
+              run('G2', [[62, 31]], { start: 0, end: 0.6, arrow: false }),
               drib('V1', [[24, 22], [23, 13]], gA.out, gA.in, { start: 0, end: 0.7 }),
               run('V2', [[36, 38], [41, 30], gA.in], { start: 0, end: 0.75 }),
               drib('B1', [[62, 65.2], [48, 60]], gE.in, gE.out, { start: 0.05, end: 0.95, arrow: false }),
@@ -171,51 +182,51 @@
             ],
           },
           {
-            title: 'BUSY? FIND ANOTHER',
-            text: ['*Turn away*. Look for a *free gate*.', 'There\'s one!', '*Both* of you go.'],
-            tags: { G1: 'TURN' }, tagPlace: 'below', zones: [{ at: [72, 37], r: 7 }], timing: { move: 3 },
+            title: 'DON\'T FORCE IT',
+            text: ['*Turn away* and *keep the ball*.', '*Wait* for a gate to be free.', 'There\'s one! *Both* of you go.'],
+            tags: { G1: 'TURN' }, tagPlace: 'below', zones: [{ at: [72, 37], r: 7 }], timing: { move: 3.8 },
             moves: [
               drib('G1', [[49, 34], [58, 45], [66, 48]], gC.out, gC.in, { start: 0, end: 0.95 }),
-              run('G2', [gC.in], { start: 0.1, end: 0.8 }),
+              run('G2', [gC.in], { start: 0.35, end: 0.95 }),
               run('B2', [[33, 64], [30, 62]], { start: 0.6, end: 1, arrow: false }),
               run('V1', [[27, 10], [26, 13]], { start: 0.6, end: 1, arrow: false }),
               run('V2', [[46, 24], [44, 22]], { start: 0.2, end: 0.9, arrow: false }),
             ],
             passes2: [{ to: 'B2', start: 0.2, end: 0.55 }], passes3: [{ to: 'V2', start: 0.1, end: 0.5 }],
           },
-          // ---- real time: three gates each ----
+          // ---- real time: keep the ball, wait for a free gate, then go ----
           {
-            title: 'IN REAL TIME', text: ['Now at *game speed*.', '*Pass*, then *move*.'], noArrows: true, timing: Object.assign({}, RT, { move: 3 }),
-            passes: [{ to: 'G2', start: 0.05, end: 0.28 }],
+            title: 'IN REAL TIME', text: ['Now at *game speed*.', 'Ball *close*, head *up*, no rush.'], noArrows: true, timing: Object.assign({}, RT, { move: 4 }),
+            passes: [{ to: 'G2', start: 0.04, end: 0.2 }],
             moves: [
-              run('G1', [[65, 47.5], gD.in], { start: 0.12, end: 0.7 }),
-              drib('G2', [[72, 37], [77, 50]], gD.out, gD.in, { start: 0.3, end: 0.95 }),
-              drib('B2', [[22, 52]], gF.in, gF.out, { start: 0, end: 0.6 }),
-              run('B1', [[40, 40], [34, 31], gF.out], { start: 0, end: 0.65 }),
-              drib('V2', [[52, 24]], gB.in, gB.out, { start: 0, end: 0.6 }),
-              run('V1', [[37, 8.6], [54, 9], gB.out], { start: 0, end: 0.9 }),
+              run('G1', [[72, 37], [77, 50], gD.out], { start: 0.1, end: 0.85 }),
+              drib('G2', [[61, 40], [53, 42]], gD.in, gD.out, { start: 0.22, end: 0.95 }),
+              drib('B2', [[22, 52]], gF.in, gF.out, { start: 0, end: 0.5 }),
+              run('B1', [[40, 40], [34, 31], gF.out], { start: 0, end: 0.55 }),
+              drib('V2', [[45, 31], [53, 30]], gB.in, gB.out, { start: 0, end: 0.75 }),
+              run('V1', [[37, 8.6], [54, 9], gB.out], { start: 0, end: 0.85 }),
             ],
-            passes2: [{ to: 'B1', start: 0.7, end: 0.92 }],
+            passes2: [{ to: 'B1', start: 0.62, end: 0.8 }],
           },
           {
-            title: 'IN REAL TIME', text: ['First touch *towards the next gate*.', '*Head up* all the time.'], noArrows: true, timing: Object.assign({}, RT, { move: 3.2 }),
-            passes: [{ to: 'G1', start: 0.05, end: 0.28 }], passes3: [{ to: 'V1', start: 0.02, end: 0.25 }],
+            title: 'IN REAL TIME', text: ['Gate busy? *Keep the ball*.', 'Free? *Both* of you go.'], noArrows: true, timing: Object.assign({}, RT, { move: 4.4 }),
+            passes: [{ to: 'G1', start: 0.04, end: 0.2 }], passes3: [{ to: 'V1', start: 0.02, end: 0.18 }],
             moves: [
-              drib('G1', [[52, 47], [46, 48]], gE.in, gE.out, { start: 0.3, end: 0.9 }),
-              run('G2', [[60, 65.5], [44, 65], gE.out], { start: 0.12, end: 0.95 }),
-              run('B2', [[36, 40], [40, 30], gA.in], { start: 0, end: 0.75 }),
-              drib('B1', [[23, 24], [23, 12]], gA.out, gA.in, { start: 0.05, end: 0.75 }),
-              drib('V1', [[77, 18]], gC.in, gC.out, { start: 0.28, end: 0.75 }),
-              run('V2', [[62, 32], [65, 42], gC.out], { start: 0.1, end: 0.8 }),
+              drib('G1', [[72.5, 51], [61, 48], [50, 46]], gE.in, gE.out, { start: 0.2, end: 0.95 }),
+              run('G2', [[48, 60], [44, 64.8], gE.out], { start: 0.08, end: 0.8 }),
+              run('B2', [[28, 37], [23.5, 24], [23.5, 15], gA.out], { start: 0, end: 0.75 }),
+              drib('B1', [[38, 37], [44, 31]], gA.in, gA.out, { start: 0.05, end: 0.85 }),
+              drib('V1', [[77, 18]], gC.in, gC.out, { start: 0.2, end: 0.7 }),
+              run('V2', [[60, 30], [64, 41], gC.out], { start: 0.08, end: 0.75 }),
             ],
           },
           {
             title: 'IN REAL TIME', text: ['How many gates in *one minute?*', 'Then try to *beat it*.'], noArrows: true, timing: Object.assign({}, RT, { move: 1.6, hold: 1.4 }),
-            face: { G2: gE.in, B2: gA.out, V2: gC.in },
+            face: { G2: gE.in, B2: gA.in, V2: gC.in },
             passes: [{ to: 'G2', start: 0.12, end: 0.6 }], passes2: [{ to: 'B2', start: 0.05, end: 0.5 }], passes3: [{ to: 'V2', start: 0.2, end: 0.7 }],
           },
         ],
-        summary: ['*Inside* of your foot.', '*Pass*, then *move*.', 'Gate busy? Find *another*.', 'How many in *one minute*?'],
+        summary: ['*Inside* of your foot.', '*Pass*, then *move*.', '*Wait* for a free gate.', '*Don\'t force it*.'],
       }),
 
       // ---------------- 2: 3 v 3 ----------------
@@ -235,7 +246,7 @@
         ],
         ball: { owner: 'G1' },
         steps: [
-          { title: 'THE SET-UP', text: ['*3 v 3* with *one ball*.', '*Four gates*. Everyone can use them all.', 'Pass through one to a friend = *1 point*.'], face: { G1: [50, 30] } },
+          { title: 'THE SET-UP', text: ['*Four gates*. Both teams can use them all.', 'Pass through one to a friend = *1 point*.', 'Defenders *can\'t stand* in a gate.'], face: { G1: [50, 30] } },
           {
             title: 'SPREAD OUT',
             text: ['One *dribbles*.', 'Friends: *move away* from the ball.', 'Now there\'s *space*.'],
@@ -270,20 +281,20 @@
             moves: [
               run('G2', [[37, 8.8], [46, 14], [47, 26], [45, 39]], { start: 0, end: 0.95 }),
               run('G1', [[37, 41], [25, 50], gE.out], { start: 0, end: 0.8 }),
-              run('B1', [[43, 38], [38, 50], [36.5, 56.3]], { start: 0.1, end: 0.95, arrow: false }),
+              run('B1', [[43, 38], [38.5, 51]], { start: 0.1, end: 0.95, arrow: false }),
               run('B2', [[30, 27], [35, 34]], { start: 0.2, end: 1, arrow: false }),
               run('B3', [[58, 36]], { start: 0.2, end: 0.95, arrow: false }), run('G3', [[73, 40]], { start: 0.1, end: 0.95, arrow: false }),
             ],
           },
           {
-            title: 'GATE SHUT? LOOK AGAIN',
-            text: ['A blue is *in the gate*. It\'s *shut*.', 'Don\'t pass. *Turn away*.', 'Which gate is *open*?'],
-            tags: { B1: 'SHUT', G2: 'TURN' }, tagPlace: 'auto', zones: [{ at: [64, 57], r: 7 }], timing: { move: 3 },
+            title: 'DON\'T FORCE IT',
+            text: ['A blue is *in the way*.', '*Keep the ball* and turn away.', 'Look again. Which gate is *open*?'],
+            tags: { B1: 'BLOCK', G2: 'TURN' }, tagPlace: 'auto', zones: [{ at: [64, 57], r: 7 }], timing: { move: 3 },
             moves: [
               drib('G2', [[47, 43]], [54, 48], gD.out, { start: 0.05, end: 0.95 }),
               run('G3', [[76, 52], gD.out], { start: 0, end: 0.85 }),
               run('B3', [[62, 42]], { start: 0.3, end: 1, arrow: false }), run('B2', [[46, 39]], { start: 0.2, end: 1, arrow: false }),
-              run('G1', [[31, 63.5]], { start: 0.3, end: 1, arrow: false }), run('B1', [[36, 57]], { start: 0.4, end: 1, arrow: false }),
+              run('G1', [[31, 63.5]], { start: 0.3, end: 1, arrow: false }), run('B1', [[43, 51]], { start: 0.3, end: 1, arrow: false }),
             ],
           },
           {
@@ -291,7 +302,7 @@
             text: ['*Pass* through the open gate.', 'Another point: that\'s *two*.'],
             tags: { G3: '1 POINT' }, tagPlace: 'below', timing: { move: 1.8 }, face: { G3: [54, 48] },
             passes: [{ to: 'G3', start: 0.12, end: 0.65 }],
-            moves: [run('B3', [[68, 47]], { start: 0.15, end: 1, arrow: false }), run('B2', [[51, 38]], { start: 0.1, end: 1, arrow: false }), run('B1', [[40, 49]], { start: 0.3, end: 1, arrow: false }), run('G2', [[55, 45]], { start: 0.4, end: 1, arrow: false })],
+            moves: [run('B3', [[68, 47]], { start: 0.15, end: 1, arrow: false }), run('B2', [[51, 38]], { start: 0.1, end: 1, arrow: false }), run('B1', [[45, 48]], { start: 0.3, end: 1, arrow: false }), run('G2', [[55, 45]], { start: 0.4, end: 1, arrow: false })],
           },
           {
             title: 'BLUES WIN IT',
@@ -352,7 +363,7 @@
             moves: [run('B1', [[30, 47]], { start: 0, end: 0.9 }), run('B2', [[41, 45]], { start: 0, end: 0.9 }), run('B3', [[53, 47]], { start: 0, end: 0.9 }), run('G1', [[47, 53]], { start: 0.4, end: 1 }), run('G2', [[66, 49]], { start: 0, end: 0.9 })],
           },
         ],
-        summary: ['*Spread out*.', 'Get to the *other side* of a gate.', 'Shut? *Look again*.', '*Pass*, then *move*.'],
+        summary: ['*Spread out*.', 'Get to the *other side* of a gate.', 'Blocked? *Keep it*, look again.', '*Pass*, then *move*.'],
       }),
     ],
   });
