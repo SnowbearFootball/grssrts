@@ -4,7 +4,8 @@
  *
  * A ball each in a 20 yd square with a coloured "home" (5 yd box) in every corner. 1: Home Time (dribble about, coach
  * calls, dribble into a home, foot on the ball; a different home every time). 2: Shut the Door (two guards with no ball
- * shut a home by standing in it: look up, turn away, find an open one, 1 point a home; guards keep moving, no tackling).
+ * shut a home by standing in it: look up, turn away, find an open one, 1 point a home; guards keep moving
+ * and can tackle outside the homes: win the ball = swap jobs; foot on the ball in a home = safe).
  * Pitch units: x 0..100 (left → right), y 0..75 (top → bottom). 3 units = 1 yard.
  */
 (function () {
@@ -62,8 +63,8 @@
         title: 'Is the door shut?',
         lead: 'A guard in the home? It\'s *shut*.',
         columns: [
-          { heading: 'Dribblers', items: ['*Look* before you go', 'Shut? *Turn away*', 'Open? *Go, go, go!*'] },
-          { heading: 'Guards', items: ['Stand in a home to *shut it*', 'Count to *5*, then *move*', 'No tackling'] },
+          { heading: 'Dribblers', items: ['*Look* before you go', 'Shut? *Turn away*', 'Open? *Go!* You\'re *safe* at home'] },
+          { heading: 'Guards', items: ['Stand in a home to *shut it*', 'Count to *5*, then *move*', 'Come out and *tackle*. Win it? *Swap jobs*'] },
         ],
         phrase: { big: 'SHUT? TURN AWAY', small: 'Find an open home' },
       },
@@ -73,6 +74,7 @@
       { word: 'Little touches', meaning: 'Small taps, so the ball stays close to your feet.' },
       { word: 'Head up', meaning: 'Look around you while you dribble, not just at the ball.' },
       { word: 'Shut', meaning: 'A guard is standing in that home, so you can\'t use it.' },
+      { word: 'Safe', meaning: 'Your foot is on the ball in a home, so a guard can\'t tackle you.' },
     ],
     training: {
       area: 'A 20 × 20 yard square, with a 5 yard box (a home) in each corner. Make it bigger for more players.',
@@ -80,9 +82,10 @@
       equipment: 'A ball each, cones in four colours, two bibs.',
       setup: [
         'Home Time: everyone dribbles in the square. Shout "Home time!" and they dribble into a home and stop the ball. A different home every time.',
-        'Shut the Door: two guards shut a home by standing in it. They count to 5, then move to another one. No tackling.',
-        'Stop the ball in an open home = 1 point. How many in one minute? Then swap the guards.',
-        'Easier: bigger homes, or one guard. Harder: weaker foot only, or guards can tackle outside the homes.',
+        'Shut the Door: two guards shut a home by standing in it. They count to 5, then move to another one.',
+        'Guards can come out and tackle. Win the ball? Swap jobs (and the bib). Foot on the ball in a home = safe.',
+        'Stop the ball in an open home = 1 point. How many in one minute? Then pick two new guards.',
+        'Easier: bigger homes, one guard, or no tackling to start with. Harder: weaker foot only, or three guards.',
         'More fun: call a colour, or call two colours so it doesn\'t get too crowded.',
       ],
     },
@@ -156,15 +159,15 @@
         kicker: 'Clip 2',
         title: 'Shut the Door',
         tagline: 'Door shut? Turn away and find an open one.',
-        intro: ['Two *guards*, no ball.', 'A guard in a home *shuts the door*.', '*1 point* for every open home.'],
+        intro: ['Two *guards*, no ball.', 'A guard in a home *shuts the door*.', 'Guards can *tackle* too!'],
         keyPhrase: { big: 'SHUT? TURN AWAY', small: 'Find an open home' },
         legendTeams: [{ label: 'Dribblers', color: G }, { label: 'Guards', color: B }],
         players: [
-          { id: 'P1', team: 'a', x: 50, y: 37 }, { id: 'P2', team: 'a', x: 62, y: 33, ball: true },
+          { id: 'P1', team: 'a', x: 50, y: 37, ball: true }, { id: 'P2', team: 'a', x: 62, y: 33 },
           { id: 'P3', team: 'a', x: 40, y: 45, ball: true }, { id: 'P4', team: 'a', x: 57, y: 48, ball: true },
           { id: 'B1', team: 'd', x: 28, y: 16 }, { id: 'B2', team: 'd', x: 72, y: 58 },
         ],
-        ball: { owner: 'P1' },
+        ball: { owner: 'P2' },   // the ball that gets won
         steps: [
           { title: 'THE SET-UP', text: ['A guard stands in a home: it\'s *shut*.', 'Red and orange are *shut*.', 'Yellow and purple are *open*.'], tags: { B1: 'SHUT', B2: 'SHUT' } },
           {
@@ -181,34 +184,56 @@
           },
           {
             title: 'STOP IT: 1 POINT',
-            text: ['*Foot on the ball* in an open home.', 'That\'s *1 point*.', 'Now find a *different home*.'],
+            text: ['*Foot on the ball* in an open home.', 'That\'s *1 point*, and you\'re *safe*.', 'Next, find a *different home*.'],
             tags: { P1: '1 POINT', P3: '1 POINT' },
           },
           {
-            title: 'GUARDS MOVE',
-            text: ['Guards count to *5*, then *move*.', 'They shut a *different* door.', 'No tackling.'],
-            tags: { B1: 'GO!', B2: 'GO!' }, timing: { move: 3.4 },
+            title: 'GUARDS CAN TACKLE',
+            text: ['Not home yet? *Watch out!*', 'A guard can come out and *tackle*.', 'Keep the ball *close*.'],
+            tags: { B2: 'GO!' }, tagPlace: 'below', timing: { move: 2.8 },
             moves: [
-              { id: 'P1', path: [[66, 25], [60, 30]], start: 0, end: 0.7, arrow: false }, { id: 'P3', path: [[36, 49], [40, 44]], start: 0, end: 0.7, arrow: false },
-              { id: 'P2', to: [66, 44], start: 0, end: 0.9, arrow: false }, { id: 'P4', to: [42, 33], start: 0, end: 0.9, arrow: false },
-              { id: 'B1', path: [[50, 13], [71, 16]], start: 0.15, end: 1 }, { id: 'B2', path: [[50, 61], [29, 58]], start: 0.15, end: 1 },
+              { id: 'P2', to: [63, 42], start: 0, end: 0.6 }, { id: 'B2', to: [65, 50], start: 0.15, end: 0.65, ease: 'out' },
+              { id: 'P4', to: [44, 36], start: 0, end: 0.9, arrow: false },
+            ],
+            ball: { pass: 'B2', start: 0.55, end: 0.75, arrow: false },
+          },
+          {
+            title: 'WON IT? SWAP JOBS',
+            text: ['The guard is now a *dribbler*.', 'Lost it? Now you\'re a *guard*.', 'Go and *shut a door!*'],
+            tags: { P2: 'GO!' }, team: { B2: 'a', P2: 'd' }, timing: { move: 3 },
+            moves: [
+              { id: 'B2', path: [[58, 48], [57, 39]], start: 0, end: 0.9 }, { id: 'P2', path: [[70, 46], [72, 57]], start: 0.1, end: 0.95 },
+              { id: 'P4', to: [45, 32], start: 0, end: 0.9, arrow: false },
+            ],
+          },
+          {
+            title: 'GUARDS MOVE',
+            text: ['Guards count to *5*, then *move*.', 'They shut a *different* door.'],
+            tags: { B1: 'GO!', P2: 'GO!' }, timing: { move: 3.4 },
+            moves: [
+              { id: 'P1', path: [[66, 25], [60, 29]], start: 0, end: 0.7, arrow: false }, { id: 'P3', path: [[36, 49], [40, 44]], start: 0, end: 0.7, arrow: false },
+              { id: 'B2', to: [66, 44], start: 0, end: 0.9, arrow: false }, { id: 'P4', to: [42, 33], start: 0, end: 0.9, arrow: false },
+              { id: 'B1', path: [[50, 13], [71, 16]], start: 0.15, end: 1 }, { id: 'P2', path: [[50, 61], [29, 58]], start: 0.15, end: 1 },
             ],
           },
           {
             title: 'WHICH ARE OPEN NOW?',
             text: ['Yellow and purple are *shut*.', 'So red and orange are *open*.', 'Keep *looking up*.'],
-            tags: { B1: 'SHUT', B2: 'SHUT' }, timing: { move: 3.2 },
+            tags: { B1: 'SHUT', P2: 'SHUT' }, timing: { move: 3.2 },
             moves: [
               { id: 'P4', to: [32, 13], start: 0, end: 0.85 }, { id: 'P3', to: [29, 21], start: 0.1, end: 0.95 },
-              { id: 'P2', to: [69, 61], start: 0, end: 0.75 }, { id: 'P1', to: [74, 53], start: 0.1, end: 0.95 },
+              { id: 'B2', to: [69, 61], start: 0, end: 0.75 }, { id: 'P1', to: [74, 53], start: 0.1, end: 0.95 },
             ],
           },
-          rt(['Now at *game speed*.', '*Look up*: which are open?'], { P4: [[46, 17]], P3: [[42, 30]], P2: [[55, 56]], P1: [[60, 42]], B1: [[75, 34], [73, 57]], B2: [[25, 38], [28, 17]] }),
-          rt(['Find an *open home*.', '*Foot on the ball*: 1 point.'], { P4: [[69, 13]], P1: [[72, 21]], P2: [[32, 61]], P3: [[29, 53]] }, { move: 2.2, stop: true }),
-          rt(['Guards *move*...', '...so *look again*.'], { P4: [[55, 17]], P1: [[60, 32]], P2: [[46, 56]], P3: [[41, 43]], B1: [[76, 36], [73, 17]], B2: [[24, 36], [27, 58]] }),
-          rt(['How many homes in *one minute?*', 'Then *swap the guards*.'], { P4: [[32, 13]], P3: [[29, 21]], P2: [[68, 61]], P1: [[74, 53]] }, { move: 2.2, hold: 1.2, stop: true }),
+          rt(['Now at *game speed*.', '*Look up*: which are open?'], { P4: [[46, 17]], P3: [[42, 30]], B2: [[55, 56]], P1: [[60, 42]], B1: [[75, 34], [73, 57]], P2: [[25, 38], [28, 17]] }),
+          rt(['Find an *open home*.', '*Foot on the ball*: 1 point.'], { P4: [[69, 13]], P1: [[72, 21]], B2: [[32, 61]], P3: [[29, 53]] }, { move: 2.2, stop: true }),
+          rt(['Guards *move*...', '...so *look again*.'], { P4: [[55, 17]], P1: [[60, 32]], B2: [[46, 56]], P3: [[41, 43]], B1: [[76, 36], [73, 17]], P2: [[24, 36], [27, 58]] }),
+          Object.assign(rt(['*Tackle!* The guard wins it.', '*Swap jobs* and keep playing.'], { P4: [[50, 20]], P1: [[64, 38]], B2: [[45, 60]], P3: [[39, 37]], P2: [[37.5, 60]] }, { move: 1.5 }),
+            { ball: { pass: 'P2', start: 0.75, end: 0.95, arrow: false } }),
+          Object.assign(rt(['How many homes in *one minute?*', 'Then pick *two new guards*.'], { P4: [[32, 13]], P3: [[29, 21]], P2: [[30, 57]], P1: [[73, 55]], B2: [[56, 51]] }, { move: 2.2, hold: 1.2, stop: true }),
+            { team: { P2: 'a', B2: 'd' } }),
         ],
-        summary: ['*Look up* before you go.', 'Shut? *Turn away*.', 'Open? *Dribble in*, foot on the ball.', 'Guards: count to 5, then *move*.'],
+        summary: ['*Look up* before you go.', 'Shut? *Turn away*.', 'Open? *Dribble in*, foot on the ball.', 'Guards: *tackle!* Win it, *swap jobs*.'],
       }),
     ],
   });
