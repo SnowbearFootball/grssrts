@@ -542,6 +542,7 @@
   };
 
   const TAG_STYLE = {
+    'TOO FAR OFF': { get bg() { return C.danger; }, fg: '#fff' },
     SPLASH: { get bg() { return C.accent; }, fg: '#fff' },
     RIPPLE: { bg: C.defend, fg: '#fff' },
     DANGER: { get bg() { return C.danger; }, fg: '#fff' },
@@ -2026,7 +2027,7 @@
         ctx.strokeStyle = 'rgba(22,53,31,0.4)'; ctx.lineWidth = 2.5; ctx.setLineDash(e.dash ? [10, 8] : []);
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         ctx.restore();
-        [a, b].forEach(p => { corners[Math.round(p[0]) + ',' + Math.round(p[1])] = p; });
+        [a, b].forEach(p => { corners[Math.round(p[0]) + ',' + Math.round(p[1])] = [p[0], p[1], e.cone]; });
       });
       // optional label on a line: { label: 'OFFSIDE LINE', labelAt: 0.85 } (fraction along the line)
       clip.edges.filter(e => e.label).forEach(e => {
@@ -2041,9 +2042,9 @@
         ctx.fillText(e.label, mx, my + 1);
         ctx.restore();
       });
-      Object.values(corners).forEach(([cx, cy]) => {
+      Object.values(corners).forEach(([cx, cy, cone]) => {   // cone: '#e5484d' on an edge colours its cones (e.g. a gate)
         ctx.beginPath(); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx + 6, cy + 5); ctx.lineTo(cx - 6, cy + 5); ctx.closePath();
-        ctx.fillStyle = '#e5b52b'; ctx.fill();
+        ctx.fillStyle = cone || '#e5b52b'; ctx.fill();
       });
     }
 
