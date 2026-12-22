@@ -1,5 +1,5 @@
 /*
- * SESSION: Pick a Goal (Attacking · 1 v 1 game, U7–U9) (DRAFT)
+ * SESSION: Pick a Goal (Attacking · 1 v 1 game, U7–U9)
  * Newly written for GRSS | RTS (not from another provider).
  *
  * 20 yd square, two small goals at each end. Dribble in, look up, pick the open goal.
@@ -229,7 +229,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'pick-a-goal',
-    draft: true,
     title: 'Pick a Goal',
     subtitle: '1 v 1 with two goals to aim at',
     type: 'Game',
