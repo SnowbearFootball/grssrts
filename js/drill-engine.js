@@ -542,6 +542,7 @@
   };
 
   const TAG_STYLE = {
+    '3 POINTS': { get bg() { return C.accent; }, fg: '#fff' },
     'TOO FAR OFF': { get bg() { return C.danger; }, fg: '#fff' },
     SPLASH: { get bg() { return C.accent; }, fg: '#fff' },
     RIPPLE: { bg: C.defend, fg: '#fff' },
