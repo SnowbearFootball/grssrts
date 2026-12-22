@@ -246,7 +246,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   3-a-Side: Spread Out (attacking, Game, U6–U7, id `three-a-side`, newly written by
   Claude from an agreed idea, approved first time 22 Dec 2026): 3 v 3, no keepers, small goals, about 20 x 15 yds; start from the goal line, opponents back to their own half, score only
   from the other half (FA 3v3 rules). 2 clips: Make a Triangle; Lost It? Get Back! Real time = the same pattern turned round for the blues.
-  Engine: `tagPlace: 'below'`. Other young-age ideas offered: First Passes (U7–U9),
+  Engine: `tagPlace: 'below'`. Other young-age ideas offered:
   5-a-side: Play Out from the Keeper (U8–U9), First Rondo 4 v 1 (U9–U10).
   Dribble Home (attacking, Game, U6–U8, id `dribble-home`, newly written by Claude from an agreed idea, approved 22 Dec 2026): a ball each,
   20 yd square, a coloured 5 yd "home" in each corner. 2 clips: Home Time (coach shouts, dribble into a home, foot on the ball, a different
@@ -256,6 +256,11 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   square, two small goals each end, no keepers; the attacker dribbles straight in (no feed pass), over halfway to shoot, defender wins it =
   score at the other end; greens then blues start, back to your own line, 4 to 6 players a pitch. 3 clips: Which Goal Is Open? (they follow =
   turn, they don't = keep going); Win It? Score!; Now Try 2 v 2 (short, added at the owner's request: both defenders come across = pass).
+  First Passes (attacking, Technical, U7–U9, id `first-passes`, newly written by Claude from an agreed idea, approved 22 Dec 2026): 20 yd square,
+  small gates 2 to 3 yds wide. 2 clips: Through the Gate (pairs, six gates: pass through, both move, keep the ball close and head up until a gate is
+  free, then one each side); The Gates Game (3 v 3, four gates, pass through any gate to a friend = 1 point, not the same gate twice in a row).
+  Owner's corrections: defenders can't stand in a gate (they get between the ball and the gate); wait for a free gate, don't force or rush it.
+  Engine: `foot` on a step shows a close-up card of an inside-of-the-foot pass.
 - Heading (FA, England): no deliberate heading in matches U7–U11 (U11 from 2026–27), heading in matches from U12; no heading in training
   U11 and under; U12–U13 very limited (one session a week, up to 5 headers a go, unopposed, light ball); U14–U16 one session a week, up to
   10 headers each. Sessions with heading clearances are U14+.

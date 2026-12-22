@@ -44,6 +44,7 @@ Read this instead of `js/drill-engine.js`. Start from `starter.js` (same folder)
 | `dim: { id: true/false }` | Fade players in/out (waves, rotations). |
 | `lanes: [{ from, to, blocked? }]` | Passing lane line (✕ if blocked). |
 | `zones: [{ at:[x,y], r }]` | Circle highlight. |
+| `foot: { at:[x,y], title, sub }` | Close-up card of a pass with the inside of the foot, seen from above (loops). About 29 x 25 units; `at` = top-left corner. |
 | `collect: ['a1']` | These players have fetched their ball: it's back at their feet and the goal is cleared. |
 | `looseBalls: [[x,y], ...]` | Nobody has a waiting ball any more; the spares lie at these spots (e.g. teams swapping ends, see `press-high-2v2.js`). |
 | `label: { a2: '1' }` | Change a player's label from then on (next in the queue). |
