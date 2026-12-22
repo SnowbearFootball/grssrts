@@ -1404,6 +1404,35 @@
     ctx.restore();
   }
 
+  // A close-up card showing a pass with the inside of the foot, seen from above: step.foot = { at: [x, y], title, sub }
+  // (at = top-left corner in pitch units). It plays on a loop: standing foot beside the ball, passing foot turned square, push.
+  function drawFootCard(ctx, h, alpha, time) {
+    const [x, y] = toPx(h.at), w = 210, ht = 178, k = 0.42, cx = x + w / 2 + 14, cy = y + 58;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    roundRect(ctx, x, y, w, ht, 14); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 3; ctx.strokeStyle = '#16351f'; ctx.stroke();
+    ctx.save();
+    roundRect(ctx, x + 2, y + 2, w - 4, ht - 4, 12); ctx.clip();
+    ctx.fillStyle = '#e6efe0'; ctx.fillRect(x, y, w, ht - 50);
+    const q = (time % 2.4) / 2.4;                                    // 0-0.3 swing in, 0.3-0.55 on the ball, then the ball goes
+    const inK = EASE.out(clamp(q / 0.3)), go = EASE.pass(clamp((q - 0.5) / 0.35)), push = clamp((q - 0.5) / 0.15);
+    const c = squareContact('R'), [ox, oy] = soloPx([0, 0]);
+    ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-ox, -oy);
+    drawFoot(ctx, 'L', { p: plantSpot('R', [0, 0]), a: 0 }, null);
+    drawFoot(ctx, 'R', { p: [c.off[0], c.off[1] + 0.35 * (1 - inK) - 0.12 * push], a: c.a }, q > 0.22 ? { part: 'inside' } : null);
+    if (go < 1) drawSoloBall(ctx, [0, -2.2 * go]);
+    ctx.restore();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#d9622b'; ctx.font = `800 14px ${FONT}`;
+    ctx.fillText(h.title || '', x + w / 2, y + ht - 28);
+    ctx.fillStyle = '#16351f'; ctx.font = `600 13px ${FONT}`;
+    ctx.fillText(h.sub || '', x + w / 2, y + ht - 11);
+    ctx.restore();
+  }
+
   function drawSoloBall(ctx, p) {
     const [x, y] = soloPx(p);
     drawSoloBallPx(ctx, x, y, SOLO.r * SOLO.unit);
@@ -2270,6 +2299,7 @@
     });
 
     if (showStepFx && def.hands) drawHandsCard(ctx, def.hands, fxAlpha);
+    if (showStepFx && def.foot) drawFootCard(ctx, def.foot, fxAlpha, t - step.start);
 
     }   // end of the pitch scene
 
