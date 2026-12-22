@@ -58,7 +58,7 @@
   // ---- the explained go (a1 and b1)
   const explain = [
     {
-      title: 'THE SET-UP', text: ['Two queues, *a ball each*. Keeper in goal.', '*Number 1* starts by the two *red cones*.', '*Number 2* starts at the top, nearer the goal.'],
+      title: 'THE SET-UP', text: ['Two queues, *a ball each*. Keeper in goal.', 'U8s: last cone about *10 yards* from goal.', 'Cones *wider* for younger or less able, *tighter* for older or better players.'], timing: { read: 4 },
       face: lookAt, tags: { a1: 'READY', b1: 'READY' },
     },
     {
@@ -72,7 +72,7 @@
       moves: [{ id: 'a1', path: p1Rest, ease: 'linear' }, { id: 'b1', path: p2First, ease: 'linear' }],
     },
     {
-      title: 'SHOOT', text: ['Number 1: out of the cones and *shoot*.', 'A *good firm strike*, on target.', 'Number 2 keeps *dribbling*.'],
+      title: 'SHOOT', text: ['Out of the cones: *an extra touch*, then *shoot*.', 'A *good firm strike*, on target.', 'Number 2 keeps *dribbling*.'],
       tags: { a1: 'SHOOT' }, timing: { move: 2.4 },
       moves: [
         { id: 'a1', to: SHOT1, end: 0.45, ease: 'linear' },
@@ -123,8 +123,8 @@
       ball: { to: [46, -2], start: 0.05, end: 0.4 },
     },
     {
-      title: 'SWAP QUEUES', text: ['Both *fetch your ball*...', '...then join the back of the *other queue*.', 'So everyone *shoots, defends and attacks*.'],
-      timing: { read: 1.2, hold: 0.2, move: 1.5 },
+      title: 'SWAP QUEUES', text: ['Goal, or the *defender wins it*? *Job done*.', 'Both *fetch your ball*...', '...then join the back of the *other queue*.'],
+      timing: { read: 2.2, hold: 0.2, move: 1.5 },
       moves: [
         { id: 'a1', path: [[54, 14], [57.5, 7.5]], end: 0.65 },
         { id: 'b1', path: [[52, 18], [42.5, 7.5]], start: 0.3 },
@@ -221,7 +221,7 @@
         lead: 'The attacker tries to *move the defender*. The defender stays *in the way*.',
         columns: [
           { heading: 'Attacker', items: ['*Move the defender* away from the space you want', 'Change direction and go quickly', 'Finish with a firm shot'] },
-          { heading: 'Defender', items: ['Get back quickly', 'Keep *between the ball and the goal*', 'Watch the ball, not the feet'] },
+          { heading: 'Defender', items: ['Get back quickly', 'Keep *between the ball and the goal*', 'Win the ball: *job done*'] },
         ],
         phrase: { big: 'MOVE THEM, THEN GO', small: 'Go one way to make space the other way' },
       },
@@ -232,16 +232,17 @@
       { word: '1 v 1', meaning: 'One attacker against one defender.' },
     ],
     training: {
-      area: 'In front of one goal. Adjust the distances for age',
+      area: 'In front of one goal. U8s: last cone of line 1 about 10 yards out, for an extra touch and a shot. Adjust for age and ability',
       players: '6 to 12 in two queues, plus a goalkeeper',
       equipment: 'A goal, 11 cones (2 of them red), a ball each',
       setup: [
         'Line 1: five cones going up towards goal, the first two red. Line 2: six cones coming down away from goal.',
+        'Cone gaps: wider for younger or less able players, tighter for older or better players.',
         'Number 1 dribbles in and out of the cones and shoots.',
         'Number 2 sets off when number 1 is through the red cones, or at the same time. It depends on speed and ability.',
         'Number 2 dribbles down the cones, goes round the last one and attacks the goal.',
         'After shooting, number 1 turns and defends: 1 v 1.',
-        'Fetch your ball and join the other queue.',
+        'A goal, or the defender wins it: job done. Both fetch your ball and join the other queue.',
       ],
     },
     questions: [
@@ -262,6 +263,7 @@
         plain: true, ballAhead: true, playerScale: 0.88,
         goals: [[50, 'top']], goalScale: 1.8,
         cones: L1.map((at, i) => ({ at, color: i < 2 ? RED : INK })).concat(L2.map(at => ({ at, color: INK }))),
+        dims: [{ a: [33.5, 0.5], b: [33.5, 25], label: '10 yds' }],
         facing: { a: -1, d: 1, k: 1 }, tagPlace: 'auto',
         legendTeams: [{ label: 'Queue 1', color: G }, { label: 'Queue 2', color: B }],
         keyPhrase: { big: 'SHOOT, THEN DEFEND', small: 'Turn straight away and get between the ball and the goal' },
