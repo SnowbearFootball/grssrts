@@ -1,5 +1,5 @@
 /*
- * SESSION (DRAFT): Dribble Home (Attacking · dribbling, U6–U8)
+ * SESSION: Dribble Home (Attacking · dribbling, U6–U8)
  * Newly written for GRSS | RTS (not from another provider).
  *
  * A ball each in a 20 yd square with a coloured "home" (5 yd box) in every corner. 1: Home Time (dribble about, coach
@@ -37,7 +37,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'dribble-home',
-    draft: true,
     title: 'Dribble Home',
     subtitle: 'Little touches, head up, find a home',
     type: 'Game',
