@@ -686,6 +686,10 @@
     SUPPORT: { bg: '#3b9ae1', fg: '#fff' },
     TARGET: { bg: '#2fbf7f', fg: '#fff' },
     SPIN: { get bg() { return C.accent; }, fg: '#fff' },
+    'SPREAD OUT': { bg: '#16351f', fg: '#fff' },
+    'GUARD THE GOAL': { bg: '#16351f', fg: '#fff' },
+    DRIBBLE: { get bg() { return C.accent; }, fg: '#fff' },
+    'GET BACK': { get bg() { return C.accent; }, fg: '#fff' },
     POUNCE: { get bg() { return C.accent; }, fg: '#fff' },
     HELP: { bg: '#3b9ae1', fg: '#fff' },
     'KEEPER!': { bg: '#2b2b2b', fg: '#fff' },
@@ -2257,11 +2261,11 @@
     if (clip.ball2 && step.startState.ball2) drawBall(ctx, ballPos(cp, ball2Step(step), u));
     if (clip.ball3 && step.startState.ball3) drawBall(ctx, ballPos(cp, ball2Step(step, 3), u));
     // tags on top
-    // labels sit below defenders, above everyone else; clip.tagPlace 'auto': above, unless near the top edge
+    // labels sit below defenders, above everyone else; clip.tagPlace 'auto': above, unless near the top edge; 'below': all below
     Object.keys(tags).forEach(id => {
       const p = playerPos(step, id, u);
       const kept = prevTags[id] === tags[id];   // with tagFlash, an unchanged label stays put instead of fading in again
-      drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, (def.tagPlace || clip.tagPlace) === 'auto' ? p[1] < 10 : cp.team[id] === 'd');
+      drawTag(ctx, p, tags[id], kept ? 1 : fxAlpha, (def.tagPlace || clip.tagPlace) === 'below' ? true : (def.tagPlace || clip.tagPlace) === 'auto' ? p[1] < 10 : cp.team[id] === 'd');
     });
 
     if (showStepFx && def.hands) drawHandsCard(ctx, def.hands, fxAlpha);

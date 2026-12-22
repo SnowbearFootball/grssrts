@@ -212,7 +212,7 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   Defending Crosses (Technical, U14+, id `defending-crosses`; penalty box + wide channels, coordinates laid out then spread by a `warp`
   zoom in the file: Attack the Ball, Near Post Far Post, Clear and Break), Press as a Pack (Tactical, U13+, id `pressing-triggers`:
   Spot the Trigger, Spring the Trap, Win It High), Stop the Dribbler (Game, U7–U9, id `stop-the-dribbler`: Hungry Sharks, Guard the Gate,
-  Help Your Mate), Shape: 7-a-Side (Tactical, U9–U10, id `shape-seven-a-side`: Move Together, Narrow and Short, Shut the Middle).
+  Help Your Mate), Shape: 7-a-Side (Tactical, U10–U11 (was U9–U10; 7 v 7 is U10–U11 from 2026–27), id `shape-seven-a-side`: Move Together, Narrow and Short, Shut the Middle).
   Owner's corrections: a 7-a-side game is 7 v 7 in every clip (keeper + 6 each; opponents play 2-3-1 too); our 7-a-side formation is
   2-3-1; "through the middle" scoring uses a SQUARE in the centre (a long channel lets teams pass through its end and go down the wings):
   receive in the square (pass or dribble) and score in the same attack with no defender touch = double, one pass in is enough; square
@@ -243,6 +243,11 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   "stand off = a point to them" (it depends where on the pitch they are); play carries on after a gate, so gate + cross + goal = 3 points; after a
   goal, restart from that keeper. Engine: `cone` on an `edges` line colours its cones. Keep labels to the
   session's own topic (owner had a BACK POST label taken off a pressing clip).
+  3-a-Side: Spread Out (attacking, Game, U6–U7, id `three-a-side`, newly written by
+  Claude from an agreed idea, approved first time 22 Dec 2026): 3 v 3, no keepers, small goals, about 20 x 15 yds; start from the goal line, opponents back to their own half, score only
+  from the other half (FA 3v3 rules). 2 clips: Make a Triangle; Lost It? Get Back! Real time = the same pattern turned round for the blues.
+  Engine: `tagPlace: 'below'`. Other young-age ideas offered: Dribble Home (U6–U8), Pick a Goal (1 v 1, U7–U9), First Passes (U7–U9),
+  5-a-side: Play Out from the Keeper (U8–U9), First Rondo 4 v 1 (U9–U10).
 - Heading (FA, England): no deliberate heading in matches U7–U11 (U11 from 2026–27), heading in matches from U12; no heading in training
   U11 and under; U12–U13 very limited (one session a week, up to 5 headers a go, unopposed, light ball); U14–U16 one session a week, up to
   10 headers each. Sessions with heading clearances are U14+.
