@@ -237,11 +237,12 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   ball played between them, so always one up, one back, even when recovering; 1 v 1 with two targets: get closer to block the goal but don't over-commit, be
   ready to recover against the dribble (either way is fine, don't say "show him one way"); quick game, rotate fast, each side restarts on its own, never
   waits for the other. Engine: `looseBalls` on a step leaves spare balls on the ground (teams swapping ends).
-  DRAFT, not approved yet: Pressing: 5 Gates Game (defending, Game, U11+, owner's own plan and title; id `press-five-gates`; 2 clips: Stop the
+  Pressing: 5 Gates Game (defending, Game, U11+, owner's own plan and title; id `press-five-gates`; 2 clips: Stop the
   Dribble, Press as a Team): a NORMAL 7 v 7 on half a pitch (size and formation can vary) with five dribble gates added. Goal = 2, dribble (not pass)
   through a gate = 1, both teams, any gate. The gates are the TRIGGERS to press and stop them coming forward. Owner's corrections: don't say
   "stand off = a point to them" (it depends where on the pitch they are); play carries on after a gate, so gate + cross + goal = 3 points; after a
-  goal, restart from that keeper. Engine: `cone` on an `edges` line colours its cones.
+  goal, restart from that keeper. Engine: `cone` on an `edges` line colours its cones. Keep labels to the
+  session's own topic (owner had a BACK POST label taken off a pressing clip).
 - Heading (FA, England): no deliberate heading in matches U7–U11 (U11 from 2026–27), heading in matches from U12; no heading in training
   U11 and under; U12–U13 very limited (one session a week, up to 5 headers a go, unopposed, light ball); U14–U16 one session a week, up to
   10 headers each. Sessions with heading clearances are U14+.

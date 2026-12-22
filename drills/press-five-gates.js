@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): Pressing: 5 Gates Game (Defending · pressing game)
- * From the owner's own plan "Pressing as a team" (U11+). draft: true keeps it off the site until approved.
+ * SESSION: Pressing: 5 Gates Game (Defending · pressing game)
+ * From the owner's own plan "Pressing as a team" (U11+).
  *
  * 7 v 7 including keepers, big goal each end, five dribble gates (G) on the pitch, as drawn: one near each corner, one in the middle.
  * Goal in a big goal = 2 points, dribble through a gate = 1 point. Stop the dribble with a high press, block central
@@ -43,7 +43,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'press-five-gates',
-    draft: true,
     title: 'Pressing: 5 Gates Game',
     subtitle: '7 v 7: the gates are your triggers to press',
     type: 'Game',
