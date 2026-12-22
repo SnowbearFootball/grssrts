@@ -1,5 +1,5 @@
 /*
- * SESSION: Shape: 7-a-Side (Defending · shape, U9–U10)
+ * SESSION: Shape: 7-a-Side (Defending · shape, U10–U11)
  * Newly written for GRSS | RTS (not from another provider). Follows on from Shape: 5-a-Side (U8–U9) for the age group above.
  *
  * Our team (blue, 2-3-1) defends the bottom goal. 1: Move Together: ball wide = shift across, near wide player presses,
@@ -63,7 +63,7 @@
     thumb: 'assets/thumbs/shape-seven-a-side.jpg',
     summary: 'Defending shape for 7-a-side (2-3-1): the whole team moves across with the ball, the far side tucks in, the striker screens. Stay narrow and short so they can\'t play through the middle; forcing play wide is a job done.',
     keyPhrase: 'Ball moves, we all move',
-    ages: { from: 9, to: 10 },
+    ages: { from: 10, to: 11 },
 
     cards: [
       {

@@ -47,7 +47,7 @@ Read this instead of `js/drill-engine.js`. Start from `starter.js` (same folder)
 | `collect: ['a1']` | These players have fetched their ball: it's back at their feet and the goal is cleared. |
 | `looseBalls: [[x,y], ...]` | Nobody has a waiting ball any more; the spares lie at these spots (e.g. teams swapping ends, see `press-high-2v2.js`). |
 | `label: { a2: '1' }` | Change a player's label from then on (next in the queue). |
-| `tagPlace: 'team'` / `'auto'` | Label below blue players / above everyone, for this step only. |
+| `tagPlace: 'team'` / `'auto'` | Label below blue players / above everyone, for this step only. `'below'` puts every label underneath (teams attacking up the screen: labels never cover the ball). Also works on a clip. |
 | `noArrows: true` | Real-time run-through step (no arrows or labels). Every clip ends with these, timing `{ stepIn: 0.01, arrows: 0, read: 0, hold: 0, move: ~1.6 }`; they count as one step dot. |
 
 ## Common tags (already exist)
