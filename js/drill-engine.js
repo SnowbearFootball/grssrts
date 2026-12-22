@@ -143,6 +143,11 @@
         state.spent = [];
         state.used = state.used.filter(id => !def.collect.includes(id));
       }
+      // def.looseBalls: [[x, y], ...]: nobody has a ball at their feet any more; the spare balls lie at these spots (e.g. teams swapping ends)
+      if (def.looseBalls) {
+        state.spent = def.looseBalls.map(b => b.slice());
+        state.used = clip.players.map(p => p.id);
+      }
       // def.noArrows: play the step straight through with no arrows (e.g. a real-time run-through at the end)
       const hasArrows = !def.noArrows && (moves.some(m => m.arrow !== false) || (def.ball && def.ball.arrow !== false) || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length));
       const hasMotion = moves.length > 0 || !!def.ball || !!(def.passes && def.passes.length) || !!(def.passes2 && def.passes2.length) || !!(def.passes3 && def.passes3.length);
@@ -634,6 +639,7 @@
     'GOAL-SIDE': { bg: '#16351f', fg: '#fff' },
     'ONE-TWO': { bg: '#16351f', fg: '#fff' },
     '1 POINT': { get bg() { return C.accent; }, fg: '#fff' },
+    '2 POINTS': { get bg() { return C.accent; }, fg: '#fff' },
     'AROUND THE CORNER': { bg: '#16351f', fg: '#fff' },
     BACK: { bg: '#16351f', fg: '#fff' },
     'FIRST TIME': { get bg() { return C.accent; }, fg: '#fff' },
