@@ -184,7 +184,7 @@
           {
             title: 'CROSS IT',
             text: ['*Cross* while they\'re still getting back.', 'One to the *front*, one to the *back post*, one on the *edge*.'],
-            tags: { BR: 'CROSS', BL: 'BACK POST' }, timing: { move: 2.6 },
+            tags: { BR: 'CROSS' }, timing: { move: 2.6 },
             passes: [{ to: 'BF', start: 0.25, end: 0.72 }],
             moves: [
               { id: 'BF', path: [[58, 14], [52, 11.5]], start: 0.15, end: 0.75 }, { id: 'BL', to: [40, 12], start: 0, end: 0.85 }, { id: 'BM', to: [60, 24], start: 0.05, end: 0.9 },
