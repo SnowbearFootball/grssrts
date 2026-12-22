@@ -243,8 +243,8 @@ automatically. An older project "grssrts" (no Git connection) is not used: secre
   "stand off = a point to them" (it depends where on the pitch they are); play carries on after a gate, so gate + cross + goal = 3 points; after a
   goal, restart from that keeper. Engine: `cone` on an `edges` line colours its cones. Keep labels to the
   session's own topic (owner had a BACK POST label taken off a pressing clip).
-  DRAFT, waiting for the owner's OK (branch `draft/three-a-side`): 3-a-Side: Spread Out (attacking, Game, U6–U7, id `three-a-side`, newly written by
-  Claude from an agreed idea): 3 v 3, no keepers, small goals, about 20 x 15 yds; start from the goal line, opponents back to their own half, score only
+  3-a-Side: Spread Out (attacking, Game, U6–U7, id `three-a-side`, newly written by
+  Claude from an agreed idea, approved first time 22 Dec 2026): 3 v 3, no keepers, small goals, about 20 x 15 yds; start from the goal line, opponents back to their own half, score only
   from the other half (FA 3v3 rules). 2 clips: Make a Triangle; Lost It? Get Back! Real time = the same pattern turned round for the blues.
   Engine: `tagPlace: 'below'`. Other young-age ideas offered: Dribble Home (U6–U8), Pick a Goal (1 v 1, U7–U9), First Passes (U7–U9),
   5-a-side: Play Out from the Keeper (U8–U9), First Rondo 4 v 1 (U9–U10).

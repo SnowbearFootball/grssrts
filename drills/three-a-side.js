@@ -1,6 +1,6 @@
 /*
- * SESSION (DRAFT): 3-a-Side: Spread Out (Attacking · small-sided game, U6–U7)
- * Newly written for GRSS | RTS (not from another provider). draft: true keeps it off the site until approved.
+ * SESSION: 3-a-Side: Spread Out (Attacking · small-sided game, U6–U7)
+ * Newly written for GRSS | RTS (not from another provider).
  *
  * 3 v 3 (the U7 match format from 2026-27): no keepers, a small goal each end, start from the goal line, score from the
  * other half. 1: Make a Triangle (spread out, dribble into space, someone comes = pass, score).
@@ -171,7 +171,6 @@
   window.SESSIONS = window.SESSIONS || [];
   window.SESSIONS.push({
     id: 'three-a-side',
-    draft: true,
     title: '3-a-Side: Spread Out',
     subtitle: 'Make a triangle',
     type: 'Game',
